@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAV Entrance Exam - Class 5 Practice Sets (SET-1 to SET-10)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Oriya for crisp Odia rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Oriya', 'sans-serif'],
+                        odia: ['Noto Sans Oriya', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Oriya', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .odia-text {
+            font-family: 'Noto Sans Oriya', 'Inter', sans-serif;
+            line-height: 1.65;
+        }
+        /* Custom scrollbar for navigator & modal */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .option-btn {
+            transition: all 0.15s ease-in-out;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header & Set Selector -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+                        OAV
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+                            OAV Entrance Exam – Class 5
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                            Practice Sets (SET-1 to SET-10) • Full Marks: 60 • Time: 2 Hours
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timer & Mode Controls -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div class="flex items-center bg-slate-100 rounded-xl px-3 py-1.5 border border-slate-200 gap-2">
+                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-slate-800">02:00:00</span>
+                        <button id="timer-toggle-btn" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">
+                            Pause
+                        </button>
+                        <button id="timer-reset-btn" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-50" title="Reset Timer">
+                            ↺
+                        </button>
+                    </div>
+
+                    <button id="mode-toggle-btn" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100">
+                        Mode: Practice (Instant)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Set Tabs (SET-1 to SET-10) -->
+            <div class="mt-3 pt-2 border-t border-slate-100 overflow-x-auto pb-1">
+                <div id="set-tabs" class="flex items-center gap-1.5 min-w-max">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Left Content: Questions Area -->
+        <section class="flex-1 min-w-0">
+            
+            <!-- Set Info Banner & Action Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 id="current-set-title" class="text-lg font-bold text-slate-900">SET-1</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 odia-text">
+                        ପ୍ରତ୍ୟେକ ପ୍ରଶ୍ନର ତଳେ ତାହାର ଚାରିଟି ବିକଳ୍ପ ଉତ୍ତର ଦିଆଯାଇଛି । ଠିକ୍ ଉତ୍ତରଟି ବାଛନ୍ତୁ ।
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="view-key-btn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                        🔑 Answer Key
+                    </button>
+                    <button id="reset-set-btn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+                        Reset Set
+                    </button>
+                    <button id="submit-set-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm">
+                        Submit Set
+                    </button>
+                </div>
+            </div>
+
+            <!-- Score Result Panel (Shown after Submit) -->
+            <div id="result-panel" class="hidden bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-5 mb-5 text-white shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <p class="text-indigo-100 text-xs uppercase tracking-wider font-semibold">Set Evaluation Summary</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">
+                            Score: <span id="score-total">0</span> / 60
+                        </h3>
+                        <p class="text-indigo-100 text-sm mt-1">
+                            Accuracy: <strong id="score-accuracy">0%</strong> • Answered: <strong id="score-answered">0</strong>/60
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+                            <div class="text-[11px] text-indigo-100 font-medium">English</div>
+                            <div id="score-eng" class="font-bold text-base">0/15</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+                            <div class="text-[11px] text-indigo-100 font-medium">Math</div>
+                            <div id="score-math" class="font-bold text-base">0/15</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+                            <div class="text-[11px] text-indigo-100 font-medium">Science</div>
+                            <div id="score-sci" class="font-bold text-base">0/15</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+                            <div class="text-[11px] text-indigo-100 font-medium">Social Sci</div>
+                            <div id="score-ssc" class="font-bold text-base">0/15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <button data-subject="ALL" class="subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm">
+                    All (60)
+                </button>
+                <button data-subject="English" class="subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+                    English (1–15)
+                </button>
+                <button data-subject="Mathematics" class="subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+                    Mathematics (16–30)
+                </button>
+                <button data-subject="Science" class="subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+                    Science (31–45)
+                </button>
+                <button data-subject="Social Science" class="subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+                    Social Science (46–60)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Right Sidebar: Question Navigator (1–60) -->
+        <aside class="w-full lg:w-72 shrink-0">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm lg:sticky lg:top-32">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-slate-900 text-sm">Question Navigator</h3>
+                    <span id="nav-progress" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">0/60</span>
+                </div>
+                
+                <!-- Legend -->
+                <div class="flex flex-wrap gap-2 text-[11px] text-slate-600 mb-3 pb-3 border-b border-slate-100">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span> Unanswered</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600"></span> Answered</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Correct</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Wrong</span>
+                </div>
+
+                <!-- 1-60 Grid -->
+                <div id="navigator-grid" class="grid grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-[420px] overflow-y-auto pr-1">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Answer Key Modal -->
+    <div id="answer-key-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 id="modal-key-title" class="font-bold text-slate-900 text-lg">Answer Key – SET-1</h3>
+                    <p class="text-xs text-slate-500">Official answer grid for questions 1 to 60</p>
+                </div>
+                <button id="close-key-modal" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold">
+                    ✕
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <div id="answer-key-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation / Info Toast -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg">
+    </div>
+
+    <script>
+        // ============================================================
+        // Inline SVG Generators for Math Diagrams
+        // ============================================================
+        const SVGS = {
+            clock3: `
+                <svg viewBox="0 0 140 140" class="w-32 h-32 mx-auto my-2">
+                    <circle cx="70" cy="70" r="62" fill="#fff" stroke="#334155" stroke-width="3"/>
+                    <circle cx="70" cy="70" r="3" fill="#0f172a"/>
+                    <text x="70" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">12</text>
+                    <text x="118" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">3</text>
+                    <text x="70" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">6</text>
+                    <text x="22" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">9</text>
+                    <!-- Minute hand to 12 -->
+                    <line x1="70" y1="70" x2="70" y2="28" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Hour hand to 3 -->
+                    <line x1="70" y1="70" x2="104" y2="70" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Right angle arc -->
+                    <path d="M 70 54 L 86 54 L 86 70" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                </svg>`,
+            clock6: `
+                <svg viewBox="0 0 140 140" class="w-32 h-32 mx-auto my-2">
+                    <circle cx="70" cy="70" r="62" fill="#fff" stroke="#334155" stroke-width="3"/>
+                    <circle cx="70" cy="70" r="3" fill="#0f172a"/>
+                    <text x="70" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">12</text>
+                    <text x="118" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">3</text>
+                    <text x="70" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">6</text>
+                    <text x="22" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">9</text>
+                    <!-- Minute hand to 12 -->
+                    <line x1="70" y1="70" x2="70" y2="28" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Hour hand to 6 -->
+                    <line x1="70" y1="70" x2="70" y2="108" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+            cutCornerRect: `
+                <svg viewBox="0 0 220 150" class="w-52 h-auto mx-auto my-2">
+                    <polygon points="40,20 150,20 150,55 185,55 185,120 40,120" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+                    <text x="18" y="74" font-size="11" font-weight="600" fill="#0f172a">8 cm</text>
+                    <text x="112" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">10 cm</text>
+                </svg>`,
+            twoSquares: `
+                <svg viewBox="0 0 220 110" class="w-52 h-auto mx-auto my-2">
+                    <rect x="20" y="20" width="85" height="65" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+                    <rect x="105" y="20" width="85" height="65" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+                    <text x="62" y="57" text-anchor="middle" font-size="11" font-weight="600" fill="#4f46e5">5 cm</text>
+                    <line x1="20" y1="100" x2="105" y2="100" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="62" y="96" text-anchor="middle" font-size="10" fill="#334155">5 cm</text>
+                </svg>`,
+            angle40: `
+                <svg viewBox="0 0 240 120" class="w-56 h-auto mx-auto my-2">
+                    <line x1="20" y1="75" x2="220" y2="75" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="65" y1="20" x2="175" y2="110" stroke="#334155" stroke-width="2.5"/>
+                    <text x="10" y="79" font-size="12" font-weight="700" fill="#0f172a">A</text>
+                    <text x="224" y="79" font-size="12" font-weight="700" fill="#0f172a">B</text>
+                    <text x="58" y="16" font-size="12" font-weight="700" fill="#0f172a">C</text>
+                    <text x="178" y="114" font-size="12" font-weight="700" fill="#0f172a">D</text>
+                    <text x="116" y="94" font-size="12" font-weight="700" fill="#0f172a">O</text>
+                    <text x="90" y="68" font-size="11" font-weight="700" fill="#4f46e5">40°</text>
+                    <text x="135" y="62" font-size="12" font-weight="700" fill="#dc2626">?</text>
+                </svg>`,
+            tShape: `
+                <svg viewBox="0 0 220 180" class="w-48 h-auto mx-auto my-2">
+                    <rect x="40" y="25" width="130" height="26" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+                    <rect x="92" y="51" width="26" height="100" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+                    <text x="105" y="17" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">10 cm</text>
+                    <text x="180" y="42" font-size="11" font-weight="600" fill="#0f172a">2 cm</text>
+                    <text x="128" y="105" font-size="11" font-weight="600" fill="#0f172a">8 cm</text>
+                    <text x="105" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">2 cm</text>
+                </svg>`,
+            steppedPolygon: `
+                <svg viewBox="0 0 220 175" class="w-48 h-auto mx-auto my-2">
+                    <polygon points="40,25 80,25 80,65 120,65 120,105 160,105 160,145 40,145" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+                    <text x="60" y="18" text-anchor="middle" font-size="10" font-weight="600">2 cm</text>
+                    <text x="20" y="90" text-anchor="middle" font-size="10" font-weight="600">6 cm</text>
+                    <text x="100" y="162" text-anchor="middle" font-size="10" font-weight="600">6 cm</text>
+                    <text x="176" y="130" font-size="10" font-weight="600">2 cm</text>
+                </svg>`,
+            equilateral5: `
+                <svg viewBox="0 0 180 140" class="w-40 h-auto mx-auto my-2">
+                    <polygon points="90,15 30,115 150,115" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+                    <text x="90" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">5 cm</text>
+                </svg>`,
+            angle110: `
+                <svg viewBox="0 0 240 110" class="w-56 h-auto mx-auto my-2">
+                    <line x1="20" y1="85" x2="220" y2="85" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="120" y1="85" x2="155" y2="20" stroke="#334155" stroke-width="2.5"/>
+                    <text x="10" y="89" font-size="12" font-weight="700">A</text>
+                    <text x="224" y="89" font-size="12" font-weight="700">B</text>
+                    <text x="158" y="18" font-size="12" font-weight="700">C</text>
+                    <text x="116" y="102" font-size="12" font-weight="700">O</text>
+                    <text x="78" y="72" font-size="11" font-weight="700" fill="#4f46e5">110°</text>
+                    <text x="135" y="74" font-size="12" font-weight="700" fill="#dc2626">?</text>
+                </svg>`,
+            angle105: `
+                <svg viewBox="0 0 240 110" class="w-56 h-auto mx-auto my-2">
+                    <line x1="20" y1="85" x2="220" y2="85" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="120" y1="85" x2="155" y2="20" stroke="#334155" stroke-width="2.5"/>
+                    <text x="10" y="89" font-size="12" font-weight="700">A</text>
+                    <text x="224" y="89" font-size="12" font-weight="700">B</text>
+                    <text x="158" y="18" font-size="12" font-weight="700">C</text>
+                    <text x="116" y="102" font-size="12" font-weight="700">O</text>
+                    <text x="78" y="72" font-size="11" font-weight="700" fill="#4f46e5">105°</text>
+                    <text x="135" y="74" font-size="12" font-weight="700" fill="#dc2626">?</text>
+                </svg>`,
+            rect15x10: `
+                <svg viewBox="0 0 240 155" class="w-56 h-auto mx-auto my-2">
+                    <rect x="35" y="25" width="170" height="105" fill="#c7d2fe" stroke="#334155" stroke-width="2.5"/>
+                    <rect x="75" y="52" width="90" height="50" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="700">15 cm</text>
+                    <text x="16" y="82" text-anchor="middle" font-size="11" font-weight="700">10 cm</text>
+                    <text x="120" y="68" text-anchor="middle" font-size="10" font-weight="600">8 cm</text>
+                    <text x="88" y="82" font-size="10" font-weight="600">4 cm</text>
+                </svg>`,
+            shadedTri: `
+                <svg viewBox="0 0 210 140" class="w-48 h-auto mx-auto my-2">
+                    <rect x="35" y="20" width="130" height="90" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+                    <polygon points="35,110 165,110 165,20" fill="#818cf8" fill-opacity="0.5" stroke="#334155" stroke-width="2"/>
+                    <text x="24" y="114" font-size="11" font-weight="700">A</text>
+                    <text x="170" y="114" font-size="11" font-weight="700">B</text>
+                    <text x="170" y="20" font-size="11" font-weight="700">C</text>
+                    <text x="24" y="20" font-size="11" font-weight="700">D</text>
+                    <text x="100" y="128" text-anchor="middle" font-size="11" font-weight="600">8 cm</text>
+                    <text x="184" y="70" text-anchor="middle" font-size="11" font-weight="600">6 cm</text>
+                </svg>`,
+            equilateral7: `
+                <svg viewBox="0 0 180 140" class="w-40 h-auto mx-auto my-2">
+                    <polygon points="90,15 30,115 150,115" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+                    <text x="48" y="65" font-size="11" font-weight="700">7 cm</text>
+                    <text x="118" y="65" font-size="11" font-weight="700">7 cm</text>
+                    <text x="90" y="132" text-anchor="middle" font-size="11" font-weight="700">7 cm</text>
+                </svg>`
+        };
+
+        // ============================================================
+        // Complete Data Structure: SET-1 to SET-10 (60 Qs each)
+        // ============================================================
+        const EXAM_SETS = [
+            {
+                setNumber: 1,
+                title: "SET-1",
+                passage: "The Great Banyan Tree, located in the Botanical Garden of Kolkata, is one of the widest trees in the world. From a distance, it looks like a thick green forest rather than a single tree. It has more than 3,000 aerial roots that drop down from its branches and enter the ground, acting like strong pillars. The tree is over 250 years old and has survived massive cyclones. Many birds, squirrels, and insects have made this giant tree their home.",
+                questions: [
+                    { id: 1, subject: "English", text: "Where is the Great Banyan Tree located?", options: { A: "In a forest in Odisha", B: "In the Botanical Garden of Kolkata", C: "In a park in New Delhi", D: "Near a river in Mumbai" }, answer: "B" },
+                    { id: 2, subject: "English", text: "What do the aerial roots of the tree act like?", options: { A: "Strong pillars", B: "Long ropes", C: "Thick leaves", D: "Heavy fruits" }, answer: "A" },
+                    { id: 3, subject: "English", text: "How old is the Great Banyan Tree?", options: { A: "Exactly 100 years old", B: "Less than 50 years old", C: "Over 250 years old", D: "Over 3,000 years old" }, answer: "C" },
+                    { id: 4, subject: "English", text: "Find the opposite of the word \"thick\" from the options below:", options: { A: "Wide", B: "Thin", C: "Strong", D: "Huge" }, answer: "B" },
+                    { id: 5, subject: "English", text: "In the chapter \"Grandpa's Glasses\", what was Grandpa searching for?", options: { A: "His walking stick", B: "His spectacles", C: "His newspaper", D: "His watch" }, answer: "B" },
+                    { id: 6, subject: "English", text: "According to the chapter \"The Old Stag\", why did the stag come down to the pasture/valley?", options: { A: "To drink water from the river", B: "To hide from the hunters", C: "To eat good food and recover from his illness", D: "To meet his friends" }, answer: "C" },
+                    { id: 7, subject: "English", text: "In the chapter \"Braille\", who invented the reading system for the blind?", options: { A: "Louis Braille", B: "Helen Keller", C: "Mahatma Gandhi", D: "Thomas Edison" }, answer: "A" },
+                    { id: 8, subject: "English", text: "As mentioned in the chapter \"Gone with the Scooter\", what is a \"pillion\"?", options: { A: "The front wheel of the scooter", B: "The handle of the scooter", C: "A passenger seat behind the rider", D: "A type of helmet" }, answer: "C" },
+                    { id: 9, subject: "English", text: "The birds ___ in the sky all day yesterday. Choose the correct Simple Past verb.", options: { A: "fly", B: "flies", C: "flown", D: "flew" }, answer: "D" },
+                    { id: 10, subject: "English", text: "The children ___ in the park when it started raining. Choose the correct Past Continuous form.", options: { A: "was playing", B: "were playing", C: "is playing", D: "played" }, answer: "B" },
+                    { id: 11, subject: "English", text: "This blue pen belongs to me. It is ___.", options: { A: "his", B: "theirs", C: "mine", D: "ours" }, answer: "C" },
+                    { id: 12, subject: "English", text: "The clever cat jumped ___ the wall to catch the mouse.", options: { A: "in", B: "under", C: "over", D: "on" }, answer: "C" },
+                    { id: 13, subject: "English", text: "Join the words \"Sun\" and \"flower\" to make a compound word:", options: { A: "Flower-sun", B: "Sunflower", C: "Sunflowers", D: "Sunnyflower" }, answer: "B" },
+                    { id: 14, subject: "English", text: "What sound does a tiger make?", options: { A: "Roars", B: "Neighs", C: "Bleats", D: "Trumpets" }, answer: "A" },
+                    { id: 15, subject: "English", text: "Choose the correctly spelt word:", options: { A: "Beautifull", B: "Beutiful", C: "Beautiful", D: "Buitiful" }, answer: "C" },
+                    { id: 16, subject: "Mathematics", text: "5 ଅଙ୍କ ବିଶିଷ୍ଟ ବୃହତ୍ତମ ସଂଖ୍ୟା ଓ 4 ଅଙ୍କ ବିଶିଷ୍ଟ କ୍ଷୁଦ୍ରତମ ସଂଖ୍ୟାର ପ୍ରଭେଦ କେତେ?", options: { A: "99000", B: "98999", C: "90000", D: "89999" }, answer: "B" },
+                    { id: 17, subject: "Mathematics", text: "12 ଟି ଖାତା ଓ 5 ଟି କଲମର ମୂଲ୍ୟ ମିଶି 340 ଟଙ୍କା । ଯଦି ଗୋଟିଏ କଲମର ମୂଲ୍ୟ 20 ଟଙ୍କା ହୁଏ, ତେବେ ଗୋଟିଏ ଖାତାର ମୂଲ୍ୟ କେତେ?", options: { A: "15 ଟଙ୍କା", B: "25 ଟଙ୍କା", C: "20 ଟଙ୍କା", D: "10 ଟଙ୍କା" }, answer: "C" },
+                    { id: 18, subject: "Mathematics", text: "24 ର ତିନି-ଚତୁର୍ଥାଂଶ, 20ର ଅଧା ଠାରୁ କେତେ ଅଧିକ?", options: { A: "8", B: "10", C: "4", D: "18" }, answer: "A" },
+                    { id: 19, subject: "Mathematics", text: "17/25 କୁ ଦଶମିକ ଭଗ୍ନାଂଶ ରୂପରେ ପ୍ରକାଶ କଲେ କେତେ ହେବ?", options: { A: "0.17", B: "1.7", C: "0.68", D: "0.068" }, answer: "C" },
+                    { id: 20, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ ଘଣ୍ଟାରେ 3ଟା ବାଜିଥିବା ବେଳେ ଘଣ୍ଟା କଣ୍ଟା ଓ ମିନିଟ୍ କଣ୍ଟା ଦୁହେଁ କେଉଁ କୋଣ ସୃଷ୍ଟି କରିଛନ୍ତି?", svgDiagram: SVGS.clock3, options: { A: "ସୂକ୍ଷ୍ମକୋଣ", B: "ସମକୋଣ", C: "ସ୍ଥୂଳକୋଣ", D: "ସରଳକୋଣ" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଇଂରାଜୀ ବର୍ଣ୍ଣମାଳାର 'M' ଅକ୍ଷରରେ କେତୋଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "0", B: "1", C: "2", D: "3" }, answer: "B" },
+                    { id: 22, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରଟି 10 ସେ.ମି. ଦୈର୍ଘ୍ୟ ଓ 8 ସେ.ମି. ପ୍ରସ୍ଥ ବିଶିଷ୍ଟ ଆୟତାକାର କାଗଜରୁ 2 ସେ.ମି. ବାହୁ ଥିବା ଏକ ବର୍ଗାକାର ଖଣ୍ଡ କାଟି ନିଆଯିବା ପରେ ବଳକା ଅଂଶର ଚିତ୍ର ଅଟେ । ଏହାର ପରିସୀମା କେତେ?", svgDiagram: SVGS.cutCornerRect, options: { A: "32 ସେ.ମି.", B: "36 ସେ.ମି.", C: "40 ସେ.ମି.", D: "76 ସେ.ମି." }, answer: "B" },
+                    { id: 23, subject: "Mathematics", text: "ଦୁଇଟି ସଂଖ୍ୟାର ଲ.ସା.ଗୁ. 60 ଓ ଗ.ସା.ଗୁ. 5 । ଯଦି ସେଥିମଧ୍ୟରୁ ଗୋଟିଏ ସଂଖ୍ୟା 15 ହୁଏ, ତେବେ ଅନ୍ୟ ସଂଖ୍ୟାଟି କେତେ?", options: { A: "20", B: "25", C: "12", D: "30" }, answer: "A" },
+                    { id: 24, subject: "Mathematics", text: "30ର ସର୍ବବୃହତ୍ ଗୁଣନୀୟକ ଓ ସର୍ବନିମ୍ନ ଗୁଣନୀୟକର ସମଷ୍ଟି କେତେ ହେବ?", options: { A: "30", B: "15", C: "31", D: "32" }, answer: "C" },
+                    { id: 25, subject: "Mathematics", text: "ଗୋଟିଏ ଟ୍ରେନ୍ ସକାଳ 8:15 ରେ ଯାତ୍ରା ଆରମ୍ଭ କରି ଅପରାହ୍ନ 2:30ରେ ନିଜ ଗନ୍ତବ୍ୟ ସ୍ଥଳରେ ପହଞ୍ଚିଲା । ଟ୍ରେନ୍‌ଟିକୁ ଯାତ୍ରା ପାଇଁ କେତେ ସମୟ ଲାଗିଲା?", options: { A: "5 ଘଣ୍ଟା 15 ମିନିଟ୍", B: "6 ଘଣ୍ଟା 15 ମିନିଟ୍", C: "6 ଘଣ୍ଟା 45 ମିନିଟ୍", D: "5 ଘଣ୍ଟା 45 ମିନିଟ୍" }, answer: "B" },
+                    { id: 26, subject: "Mathematics", text: "ଏକ ବିଦ୍ୟାଳୟରେ 1024 ଟି ଲଡୁକୁ 16 ଟି ସମାନ ଆକାରର ବାକ୍ସରେ ପ୍ୟାକ୍ କରାଗଲା । ପ୍ରତି ବାକ୍ସରେ କେତୋଟି ଲଡୁ ରହିବ?", options: { A: "54 ଟି", B: "64 ଟି", C: "74 ଟି", D: "48 ଟି" }, answer: "B" },
+                    { id: 27, subject: "Mathematics", text: "ଗୋଟିଏ ବିଷମବାହୁ ତ୍ରିଭୁଜରେ କେତୋଟି ବାହୁର ଦୈର୍ଘ୍ୟ ପରସ୍ପରଠାରୁ ଅଲଗା ଥାଏ?", options: { A: "କେବଳ 1 ଟି", B: "କେବଳ 2 ଟି", C: "3 ଟି ଯାକ", D: "କୌଣସିଟି ନୁହେଁ" }, answer: "C" },
+                    { id: 28, subject: "Mathematics", text: "ଦିଆଯାଇଥିବା ସଂଖ୍ୟା ଅନୁକ୍ରମର ପରବର୍ତ୍ତୀ ସଂଖ୍ୟାଟି କ'ଣ ହେବ? 2, 6, 12, 20, ?", options: { A: "26", B: "28", C: "30", D: "32" }, answer: "C" },
+                    { id: 29, subject: "Mathematics", text: "2400କୁ 100 ଦ୍ବାରା ଭାଗ କରି ଭାଗଫଳରେ 15 ଗୁଣିଲେ ଗୁଣଫଳ କେତେ ହେବ?", options: { A: "300", B: "240", C: "360", D: "400" }, answer: "C" },
+                    { id: 30, subject: "Mathematics", text: "ଚିତ୍ରଲେଖ (Pictograph) ରେ ଗୋଟିଏ 'ବଲ୍' ଚିତ୍ର 15 ଟି ପ୍ରକୃତ ବଲ୍‌କୁ ସୂଚାଉଛି । ଯଦି 6 ଟି 'ବଲ୍' ଚିତ୍ର ଅଙ୍କାଯାଇଥାଏ, ତେବେ ମୋଟ କେତୋଟି ବଲ୍ ବିକ୍ରି ହୋଇଛି?", options: { A: "21 ଟି", B: "60 ଟି", C: "75 ଟି", D: "90 ଟି" }, answer: "D" },
+                    { id: 31, subject: "Science", text: "ପୃଥିବୀର ସମସ୍ତ ଜଳ ଯଦି ଗୋଟିଏ 200 ମିଲିଲିଟର ଗ୍ଲାସ୍‌ର ଜଳ ସହ ସମାନ ହୁଏ, ତେବେ ସେଥିରୁ ବ୍ୟବହାର ଉପଯୋଗୀ ମଧୁର ଜଳର ପରିମାଣ କେତେ ହେବ?", options: { A: "2 ମିଲିଲିଟର", B: "5 ମିଲିଲିଟର", C: "10 ମିଲିଲିଟର", D: "20 ମିଲିଲିଟର" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "ଗୋଟିଏ ଷ୍ଟିଲ୍ ଗ୍ଲାସ୍‌ରେ କିଛି ବରଫ ଖଣ୍ଡ ରଖିଲେ ଅଳ୍ପ ସମୟ ପରେ ଗ୍ଲାସ୍‌ର ବାହାର ପାଖରେ କାହିଁକି ଛୋଟ ଛୋଟ ଜଳ ବିନ୍ଦୁ ସୃଷ୍ଟି ହୋଇଥାଏ?", options: { A: "ଗ୍ଲାସ୍ ଭିତରର ଜଳ ଛିଦ୍ର ଦେଇ ବାହାରକୁ ଆସିଯିବାରୁ", B: "ବାୟୁରେ ଥିବା ଜଳୀୟ ବାଷ୍ପ ଘନୀଭୂତ ହେବାରୁ", C: "ବରଫ ତରଳି ବାମ୍ଫ ଆକାରରେ ବାହାରିଯିବାରୁ", D: "ବାୟୁମଣ୍ଡଳର ତାପମାତ୍ରା ହଠାତ୍ ବୃଦ୍ଧି ପାଇବାରୁ" }, answer: "B" },
+                    { id: 33, subject: "Science", text: "ଖାଦ୍ୟରେ ଅଣୁଜୀବମାନଙ୍କର ଦ୍ରୁତ ବୃଦ୍ଧି ପାଇଁ ମୁଖ୍ୟତଃ କେଉଁ ପରିବେଶ ନିତାନ୍ତ ଆବଶ୍ୟକ ହୋଇଥାଏ?", options: { A: "କେବଳ ଉଚ୍ଚ ତାପମାତ୍ରା ଓ ଅତ୍ୟଧିକ ଆଲୋକ", B: "ଆର୍ଦ୍ରତା, ବାୟୁ ଏବଂ ଏକ ଉପଯୁକ୍ତ ତାପମାତ୍ରା", C: "ସମ୍ପୂର୍ଣ୍ଣ ଅନ୍ଧକାର ଏବଂ ବରଫ ପରି ଥଣ୍ଡା", D: "ଶୁଷ୍କ ବାୟୁ ଏବଂ ପ୍ରଖର ସୂର୍ଯ୍ୟ କିରଣ" }, answer: "B" },
+                    { id: 34, subject: "Science", text: "ଆମେ ଆଚାରକୁ ବହୁଦିନ ପର୍ଯ୍ୟନ୍ତ ସୁରକ୍ଷିତ ରଖିବା ପାଇଁ ସେଥିରେ ତେଲ ମିଶାଇଥାଉ, ଏହାର ମୁଖ୍ୟ ବୈଜ୍ଞାନିକ କାରଣ କ'ଣ?", options: { A: "ବାୟୁ ପ୍ରବେଶ ରୋକି ଅଣୁଜୀବ ବୃଦ୍ଧି ନିୟନ୍ତ୍ରଣ କରେ", B: "ତେଲ ଆଚାରରେ ଥିବା ଜଳୀୟ ଅଂଶକୁ ସମ୍ପୂର୍ଣ୍ଣ ଶୋଷିନିଏ", C: "ତେଲ ଆଚାରକୁ ଅଧିକ କଠିନ ଓ ସ୍ବାଦିଷ୍ଟ କରିଥାଏ", D: "ତେଲରେ ଥିବା ପୁଷ୍ଟିସାର ଖାଦ୍ୟକୁ ନଷ୍ଟ ହେବାକୁ ଦିଏ ନାହିଁ" }, answer: "A" },
+                    { id: 35, subject: "Science", text: "ଆମେ ଖାଦ୍ୟ ଖାଇବା ସମୟରେ ଖାଦ୍ୟକୁ ଚିରିବା ପାଇଁ ମୁଖ୍ୟତଃ କେଉଁ ଦାନ୍ତର ବ୍ୟବହାର କରିଥାଉ?", options: { A: "କର୍ତ୍ତନ ଦାନ୍ତ", B: "ଶ୍ବାନ ଦାନ୍ତ", C: "ଚର୍ବଣ ଦାନ୍ତ", D: "ପେଷଣ ଦାନ୍ତ" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ପୃଥିବୀରେ ମାନବ ସମାଜ ବର୍ଷସାରା ବ୍ୟବହାର କରୁଥିବା ଶକ୍ତିଠାରୁ ଅଧିକ ଶକ୍ତି କେଉଁ ପ୍ରାକୃତିକ ଉତ୍ସରୁ ମାତ୍ର 1 ଘଣ୍ଟାରେ ମିଳିଥାଏ?", options: { A: "ଭୂତଳ ଜଳ", B: "ଖଣିଜ କୋଇଲା", C: "ସୂର୍ଯ୍ୟ", D: "ପ୍ରବଳ ପବନ" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "ଟର୍ଚ୍ଚ କିମ୍ବା ଖେଳଣାଗୁଡ଼ିକରେ ବ୍ୟବହୃତ ହେଉଥିବା ବ୍ୟାଟେରୀରେ ଶକ୍ତିର କାର୍ଯ୍ୟକାରିତା କିପରି ହୋଇଥାଏ?", options: { A: "ଏହା ଆଲୋକ ଶକ୍ତିକୁ ସିଧାସଳଖ ଶୋଷଣ କରି ରଖେ", B: "ଏହା ଭବିଷ୍ୟତ ବ୍ୟବହାର ପାଇଁ ଶକ୍ତି ସଞ୍ଚୟ କରି ରଖିଥାଏ", C: "ଏହା ପବନ ଶକ୍ତିକୁ ବୈଦ୍ୟୁତିକ ଶକ୍ତିରେ ବଦଳାଏ", D: "ଏହା କେବଳ ବାହାରକୁ ତାପ ଶକ୍ତି ପ୍ରଦାନ କରେ" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "ରବର ବ୍ୟାଣ୍ଡକୁ ଟାଣିକି ଛାଡ଼ିଦେଲେ ସେଥିରେ କମ୍ପନ ସୃଷ୍ଟି ହୋଇ କେଉଁ ପ୍ରକାରର ଶକ୍ତି ଉତ୍ପନ୍ନ ହୋଇଥାଏ?", options: { A: "ଆଲୋକ ଶକ୍ତି", B: "ଗତିଜ ଶକ୍ତି", C: "ତାପ ଶକ୍ତି", D: "ଶବ୍ଦ ଶକ୍ତି" }, answer: "D" },
+                    { id: 39, subject: "Science", text: "ନିମ୍ନଲିଖିତ କେଉଁ ତନ୍ତୁ ଗୋଷ୍ଠୀଟି କେବଳ ପ୍ରାକୃତିକ ଉତ୍ସରୁ ହିଁ ମିଳିଥାଏ?", options: { A: "ନାଇଲନ୍, ରେୟନ୍, ପଲିଷ୍ଟର୍", B: "ତୁଳା, ରେଶମ, ପଲିଷ୍ଟର୍", C: "ଛଣପଟ, ପଶମ, ରେଶମ", D: "ବାଉଁଶ, ଟେରିଲିନ୍, ପଶମ" }, answer: "C" },
+                    { id: 40, subject: "Science", text: "ରେଶମ ପୋକର ଜୀବନଚକ୍ରରେ କେଉଁ ଅବସ୍ଥାରେ ସେ ନିଜ ଚାରିପାଖରେ ଏକ ଆବରଣ ତିଆରି କରେ ଯେଉଁଥିରୁ ଆମେ ରେଶମ ସୂତା ପାଉ?", options: { A: "ଅଣ୍ଡା ଅବସ୍ଥାରେ", B: "ଲାର୍ଭା ଅବସ୍ଥାରେ", C: "କୋଷା ବା ପ୍ୟୁପା ଅବସ୍ଥାରେ", D: "ପୂର୍ଣ୍ଣାଙ୍ଗ ପୋକ ଅବସ୍ଥାରେ" }, answer: "C" },
+                    { id: 41, subject: "Science", text: "ପୁରୁଣା ପୋଷାକକୁ ନ ଫିଙ୍ଗି, ସେଥିରୁ ଛୋଟ ଛୋଟ କପଡ଼ା ଖଣ୍ଡ ଯୋଡ଼ି ‘କାନ୍ଥା’ ତିଆରି କରିବା କେଉଁ ପ୍ରକ୍ରିୟାର ଉଦାହରଣ ଅଟେ?", options: { A: "ବର୍ଜ୍ୟବସ୍ତୁର ପୁନଃଚକ୍ରଣ ବା ପୁନଃବ୍ୟବହାର", B: "ହସ୍ତତନ୍ତ ବୁଣାକାର୍ଯ୍ୟ", C: "ସୂତାର ସ୍ପିନିଂ ପ୍ରକ୍ରିୟା", D: "କୃତ୍ରିମ ତନ୍ତୁ ପ୍ରସ୍ତୁତି ପ୍ରଣାଳୀ" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "ପୃଥିବୀରେ ଦିନ ଏବଂ ରାତି ହେବାର ପ୍ରକୃତ ବୈଜ୍ଞାନିକ କାରଣ ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଅଟେ?", options: { A: "ସୂର୍ଯ୍ୟ ପ୍ରତିଦିନ ପୃଥିବୀ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ କରୁଥିବାରୁ", B: "ପୃଥିବୀ ସ୍ଥିର ରହେ ଏବଂ ଚନ୍ଦ୍ର ସୂର୍ଯ୍ୟକୁ ଘୋଡ଼ାଇ ଦେଉଥିବାରୁ", C: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ନିରନ୍ତର ଘୂର୍ଣ୍ଣନ କରୁଥିବାରୁ", D: "ବାୟୁମଣ୍ଡଳରେ ମେଘମାଳାର ଗତିବିଧି ପରିବର୍ତ୍ତନ ହେଉଥିବାରୁ" }, answer: "C" },
+                    { id: 43, subject: "Science", text: "ବର୍ଷା ଋତୁ ଶେଷ ଏବଂ ଶରତ ଋତୁର ଆରମ୍ଭରେ ନୂଆ ଧାନ ଅମଳର ଖୁସିରେ ଓଡ଼ିଶାରେ ମୁଖ୍ୟତଃ କେଉଁ ଗଣପର୍ବ ପାଳନ କରାଯାଏ?", options: { A: "ମକର ସଂକ୍ରାନ୍ତି", B: "ଅକ୍ଷୟ ତୃତୀୟା", C: "ଦଶହରା", D: "ନୂଆଖାଇ" }, answer: "D" },
+                    { id: 44, subject: "Science", text: "ନଦୀ କିମ୍ବା ଜଳାଶୟରେ ଅତ୍ୟଧିକ ବର୍ଷାଜଳ ପ୍ରବେଶ କଲେ ତାହା କୂଳ ଲଙ୍ଘନ କରେ ଏବଂ ବ୍ୟାପକ କ୍ଷୟକ୍ଷତି ଘଟାଏ, ଏହି ପ୍ରାକୃତିକ ବିପର୍ଯ୍ୟୟକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ମରୁଡ଼ି", B: "ବନ୍ୟା", C: "ସୁନାମି", D: "ଘୂର୍ଣ୍ଣିବାତ୍ୟା" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "ପେଟ ଖରାପ କିମ୍ବା ବଦହଜମି ସମୟରେ ଘୋଳଦହି ଖାଇବାକୁ କାହିଁକି ପରାମର୍ଶ ଦିଆଯାଏ?", options: { A: "ଦହି ପାକସ୍ଥଳୀରେ ଉତ୍ତାପ ବୃଦ୍ଧି କରି ରୋଗ ଜୀବାଣୁ ମାରିଦିଏ", B: "ଦହିରେ ଥିବା ଅଣୁଜୀବ ପାକସ୍ଥଳୀର ଉପକାରୀ ଅଣୁଜୀବଙ୍କ ସହ ମିଶି ହଜମରେ ସାହାଯ୍ୟ କରନ୍ତି", C: "ଦହି ଅନ୍ୟ ଖାଦ୍ୟକୁ କଠିନ କରି ଶରୀରରୁ ବାହାର କରିଦିଏ", D: "ଦହିରେ ଥିବା ତେଲିଆ ଅଂଶ ପାକସ୍ଥଳୀକୁ ସଫା କରିଦିଏ" }, answer: "B" },
+                    { id: 46, subject: "Social Science", text: "ମହାରାଷ୍ଟ୍ରର ପଶ୍ଚିମଘାଟ ପର୍ବତମାଳାର ତ୍ରୟମ୍ବକେଶ୍ବରରୁ ବାହାରିଥିବା ଭାରତର ଦ୍ବିତୀୟ ଦୀର୍ଘତମ ନଦୀ କେଉଁଟି?", options: { A: "କୃଷ୍ଣା ନଦୀ", B: "ଗୋଦାବରୀ ନଦୀ", C: "କାବେରୀ ନଦୀ", D: "ନର୍ମଦା ନଦୀ" }, answer: "B" },
+                    { id: 47, subject: "Social Science", text: "ନଦୀବନ୍ଧ ନିର୍ମାଣ ଦ୍ବାରା ଅନେକ ଉପକାର ହେଉଥିଲେ ମଧ୍ୟ ପ୍ରାଥମିକ ସ୍ତରରେ ଏହାଦ୍ବାରା ମୁଖ୍ୟତଃ କେଉଁ ସମସ୍ୟା ସୃଷ୍ଟି ହୋଇଥାଏ?", options: { A: "ନଦୀରେ ଜଳର ପରିମାଣ ସମ୍ପୂର୍ଣ୍ଣ ଶୂନ୍ୟ ହୋଇଯାଏ", B: "ବାୟୁ ପ୍ରଦୂଷଣ ମାତ୍ରା ବହୁଗୁଣରେ ବୃଦ୍ଧି ପାଏ", C: "ଜଙ୍ଗଲ, ପଶୁପକ୍ଷୀଙ୍କ ବାସସ୍ଥାନ ଓ ଗାଁ ଜଳମଗ୍ନ ହୋଇଯାଏ", D: "ସମୁଦ୍ରର ଜଳସ୍ତର ହଠାତ୍ କମିଯାଏ" }, answer: "C" },
+                    { id: 48, subject: "Social Science", text: "ବିଦ୍ୟାଳୟରେ ବର୍ଜ୍ୟବସ୍ତୁ ପରିଚାଳନା ପାଇଁ ଓଦା ଆବର୍ଜନାକୁ ସାଧାରଣତଃ କେଉଁ ରଙ୍ଗର ଡଷ୍ଟବିନ୍‌ରେ ପକାଇବା ଉଚିତ?", options: { A: "ନୀଳ ରଙ୍ଗର ଡଷ୍ଟବିନ୍", B: "ନାଲି ରଙ୍ଗର ଡଷ୍ଟବିନ୍", C: "ସବୁଜ ରଙ୍ଗର ଡଷ୍ଟବିନ୍", D: "କଳା ରଙ୍ଗର ଡଷ୍ଟବିନ୍" }, answer: "C" },
+                    { id: 49, subject: "Social Science", text: "ଖରାଦିନେ କୋଠା ଘରକୁ ଥଣ୍ଡା ରଖିବା ପାଇଁ ଛାତକୁ କାହିଁକି ଧଳା ରଙ୍ଗ କରାଯିବା ଉଚିତ ବୋଲି ପରାମର୍ଶ ଦିଆଯାଏ?", options: { A: "ଧଳା ରଙ୍ଗ ସୂର୍ଯ୍ୟଙ୍କ ଉତ୍ତାପକୁ ଅଧିକ ଶୋଷଣ କରିନିଏ", B: "ଧଳା ରଙ୍ଗ ସୂର୍ଯ୍ୟଙ୍କ ଉତ୍ତାପକୁ ପ୍ରତିଫଳିତ କରେ", C: "ଧଳା ରଙ୍ଗ ପବନର ଗତିକୁ ବହୁତ ବଢ଼ାଇଦିଏ", D: "ଧଳା ରଙ୍ଗ ବର୍ଷାଜଳକୁ ସହଜରେ ଶୋଷିପାରେ" }, answer: "B" },
+                    { id: 50, subject: "Social Science", text: "1950 ମସିହା ଜାନୁଆରୀ 26 ତାରିଖରେ ଭାରତର କେଉଁ ଗୁରୁତ୍ବପୂର୍ଣ୍ଣ ପୁସ୍ତକ କାର୍ଯ୍ୟକାରୀ ହୋଇଥିଲା ଯେଉଁଥିପାଇଁ ଆମେ ସାଧାରଣତନ୍ତ୍ର ଦିବସ ପାଳନ କରୁ?", options: { A: "ଭାରତର ଜାତୀୟ ସଙ୍ଗୀତ ଗ୍ରନ୍ଥ", B: "ଭାରତର ସମ୍ବିଧାନ", C: "ସ୍ବାଧୀନତା ସଂଗ୍ରାମର ଇତିହାସ ପୁସ୍ତକ", D: "ଦେଶର ନୂତନ ଶିକ୍ଷା ବ୍ୟବସ୍ଥା ପୁସ୍ତକ" }, answer: "B" },
+                    { id: 51, subject: "Social Science", text: "ଭାରତର ଜାତୀୟ ସଂକେତରେ ଥିବା ବୃତ୍ତାକାର ପିଣ୍ଡି ଉପରେ ଠିଆ ହୋଇଥିବା ତିନୋଟି ସିଂହ ମୁଖ୍ୟତଃ କେଉଁ ଗୁଣର ପ୍ରତୀକ ଅଟନ୍ତି?", options: { A: "ବିକାଶ ଓ ସମୃଦ୍ଧିର ପ୍ରତୀକ", B: "ସତ୍ୟ ଓ ଶାନ୍ତିର ପ୍ରତୀକ", C: "ଶକ୍ତି, ସାହସ ଓ ଆତ୍ମବିଶ୍ବାସର ପ୍ରତୀକ", D: "ଏକତା ଓ ବିବିଧତା" }, answer: "C" },
+                    { id: 52, subject: "Social Science", text: "କର୍ଣ୍ଣାଟକୀ ସଙ୍ଗୀତ ପରିବେଷଣ ସମୟରେ ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁ ପ୍ରମୁଖ ବାଦ୍ୟଯନ୍ତ୍ରର ବ୍ୟବହାର ଦେଖିବାକୁ ମିଳେ?", options: { A: "ସୀତାର", B: "ହାର୍‌ମୋନିୟମ୍", C: "ମୃଦଙ୍ଗ", D: "ସେହେର୍ନାଇ" }, answer: "C" },
+                    { id: 53, subject: "Social Science", text: "ଗଙ୍ଗାନଦୀର ମୁହାଣରେ ଅବସ୍ଥିତ ସୁନ୍ଦରବନରେ ହେନ୍ତାଳ ଗଛର ଚେରଗୁଡ଼ିକ ମାଟି ଉପରକୁ ବାହାରିଥାଏ କାହିଁକି?", options: { A: "ପବନରେ ଗଛକୁ ଉଡ଼ିଯିବାରୁ ରକ୍ଷା କରିବା ପାଇଁ", B: "ପଶୁପକ୍ଷୀମାନଙ୍କୁ ଆକ୍ରମଣ କରିବାରୁ ରୋକିବା ପାଇଁ", C: "ସନ୍ତସନ୍ତିଆ ଏବଂ ଲୁଣିଆ ଜଳରେ ଶ୍ବାସକ୍ରିୟା କରିବା ପାଇଁ", D: "ଅଧିକ ସୂର୍ଯ୍ୟକିରଣ ଶୋଷଣ କରିବା ପାଇଁ" }, answer: "C" },
+                    { id: 54, subject: "Social Science", text: "ଅରୁଣାଚଳ ପ୍ରଦେଶର ଅପାତାନୀ ଜନଜାତିର ଲୋକମାନେ କେଉଁ ଅନନ୍ୟ ଚାଷ ପ୍ରଣାଳୀ ଆପଣାଇଥାନ୍ତି?", options: { A: "ସେମାନେ ଗୋଟିଏ ଜମିରେ ଏକତ୍ର ଧାନ ଓ ମାଛ ଚାଷ କରନ୍ତି", B: "ସେମାନେ ପାହାଡ଼ ଉପରେ କେବଳ ଚା ଚାଷ କରନ୍ତି", C: "ସେମାନେ ନଦୀ ଭିତରେ ଗହମ ଚାଷ କରନ୍ତି", D: "ସେମାନେ କେବଳ ବିଭିନ୍ନ ପ୍ରକାର ଫୁଲ ଚାଷ କରନ୍ତି" }, answer: "A" },
+                    { id: 55, subject: "Social Science", text: "କେରଳର କେଉଁ ସଂରକ୍ଷିତ ଜଙ୍ଗଲକୁ ଗ୍ରାମବାସୀ ଓ ବୈଜ୍ଞାନିକମାନେ ଏକ ନଦୀବନ୍ଧ ନିର୍ମାଣରୁ ରକ୍ଷା କରିଥିଲେ?", options: { A: "କାଜିରଙ୍ଗା ଜାତୀୟ ଉଦ୍ୟାନ", B: "ନୀରବ ଉପତ୍ୟକା ବା ସାଇଲେଣ୍ଟ୍ ଭ୍ୟାଲି", C: "ଜିମ୍ କର୍ବେଟ୍ ଜାତୀୟ ଉଦ୍ୟାନ", D: "ଶିମିଳିପାଳ ଅଭୟାରଣ୍ୟ" }, answer: "B" },
+                    { id: 56, subject: "Social Science", text: "ପ୍ରାୟ 400 ବର୍ଷ ପୂର୍ବେ ପର୍ତ୍ତୁଗୀଜମାନେ ଦକ୍ଷିଣ ଆମେରିକାରୁ କେଉଁ ଜିନିଷଟିକୁ ଭାରତ ଆଣିଥିଲେ?", options: { A: "ଲବଙ୍ଗ", B: "ଲଙ୍କା", C: "ଗୁଜୁରାତି", D: "କଳା ଗୋଲମରିଚ" }, answer: "B" },
+                    { id: 57, subject: "Social Science", text: "ପ୍ରାଚୀନ ଭାରତର ସୁନ୍ଦର ଚିନ୍ତାଧାରା 'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ଆମକୁ କ'ଣ ଶିକ୍ଷା ଦେଇଥାଏ?", options: { A: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର, ଯେଉଁଥିରେ ସମସ୍ତ ଜୀବଜନ୍ତୁ ଓ ପ୍ରକୃତି ସାମିଲ", B: "ନିଜ ଦେଶର ଲୋକେ ନିଜର ପରିବାର ଅଟନ୍ତି", C: "ପ୍ରକୃତି ଉପରେ ମଣିଷର ସମ୍ପୂର୍ଣ୍ଣ ଅଧିକାର ଅଛି", D: "ବିଦେଶୀ ଲୋକମାନଙ୍କୁ ଆମେ ଗ୍ରହଣ କରିବା ଉଚିତ ନୁହେଁ" }, answer: "A" },
+                    { id: 58, subject: "Social Science", text: "ବିଶ୍ବର ସର୍ବବୃହତ୍ ଡିଜିଟାଲ୍ ଦେୟ ପଦ୍ଧତି କେଉଁଟି ଅଟେ, ଯାହା ଭାରତରେ ମୋବାଇଲ୍ ମାଧ୍ୟମରେ ଟଙ୍କା ପଠାଇବାରେ ବହୁଳ ଭାବେ ବ୍ୟବହୃତ ହେଉଛି?", options: { A: "ଡିମାଣ୍ଡ ଡ୍ରାଫ୍ଟ", B: "କ୍ରେଡିଟ୍ କାର୍ଡ", C: "ୟୁପିଆଇ", D: "ଚେକ୍ ବୁକ୍" }, answer: "C" },
+                    { id: 59, subject: "Social Science", text: "ମୋଟର ସାଇକେଲ୍ କିମ୍ବା ଅନ୍ୟ ଦୁଇ ଚକିଆ ଯାନ ଚଳାଇବା ସମୟରେ ଦୁର୍ଘଟଣାରୁ ରକ୍ଷା ପାଇବା ପାଇଁ ସବୁଠାରୁ ଜରୁରୀ ନିରାପତ୍ତା ବ୍ୟବସ୍ଥା କ'ଣ?", options: { A: "ଗାଡ଼ିର ରଙ୍ଗ ଧଳା ରଖିବା", B: "ମୁଣ୍ଡରେ ହେଲମେଟ୍ ପିନ୍ଧିବା", C: "ଦ୍ରୁତ ଗତିରେ ଗାଡ଼ି ଚଳାଇବା", D: "ମୋବାଇଲ୍‌ରେ କଥା ହେବା" }, answer: "B" },
+                    { id: 60, subject: "Social Science", text: "ଅତୀତରେ ଆରବ ବ୍ୟବସାୟୀମାନେ ଭାରତରୁ ସଂଗ୍ରହ କରୁଥିବା 'ଗୋଲମରିଚ' ଏବଂ 'ଗୁଜୁରାତି' ଆଦି ମସଲାକୁ କି ନାମ ଦେଇଥିଲେ?", options: { A: "ସବୁଜ ମୋତି", B: "କଳାସୁନା", C: "ଧଳାସୁନା", D: "ରୂପା ଟଙ୍କା" }, answer: "B" }
+                ]
+            },
+            {
+                setNumber: 2,
+                title: "SET-2",
+                passage: "Emperor penguins are the largest of all penguin species and they live in the freezing cold climate of Antarctica. Unlike other birds, penguins cannot fly in the air, but they are excellent swimmers. To protect themselves from the bitter cold winds, Emperor penguins huddle together in large groups. They take turns standing on the outside of the circle, where it is coldest, and then move to the warm center. Their main diet consists of fish, squid, and krill which they catch from the icy ocean.",
+                questions: [
+                    { id: 1, subject: "English", text: "Where do Emperor penguins live?", options: { A: "In hot deserts", B: "In tropical forests", C: "In the freezing climate of Antarctica", D: "In rivers and lakes" }, answer: "C" },
+                    { id: 2, subject: "English", text: "How do Emperor penguins protect themselves from the cold wind?", options: { A: "They build warm nests.", B: "They huddle together in large groups.", C: "They fly away to warmer places.", D: "They hide under the ice." }, answer: "B" },
+                    { id: 3, subject: "English", text: "Which of the following is NOT a part of the penguin's diet according to the passage?", options: { A: "Fish", B: "Squid", C: "Krill", D: "Seaweed" }, answer: "D" },
+                    { id: 4, subject: "English", text: "The passage mentions that penguins \"huddle\" together. What does \"huddle\" mean here?", options: { A: "To fight each other", B: "To gather closely together", C: "To swim very fast", D: "To sing loudly" }, answer: "B" },
+                    { id: 5, subject: "English", text: "In the story \"The Frog and the Crow\", why was the frog so proud?", options: { A: "Because he had a beautiful voice", B: "Because he lived in a golden cage", C: "Because of his big size and ability to live both on land and in water", D: "Because he could fly high in the sky" }, answer: "C" },
+                    { id: 6, subject: "English", text: "According to the story \"Raju and the Rooster\", what did Raju bring in a small basket to catch King?", options: { A: "Sweet rice", B: "Bread crumbs", C: "Cockroaches", D: "Grains" }, answer: "C" },
+                    { id: 7, subject: "English", text: "In the story \"The Little Round Bun\", who baked the bun and put it on the window sill to cool?", options: { A: "The wolf", B: "The old man", C: "The old woman", D: "The fox" }, answer: "C" },
+                    { id: 8, subject: "English", text: "In the story \"A Mug for Mahatma\", who donated the aluminium mug to the school?", options: { A: "A poor farmer", B: "A rich man", C: "The Headmaster", D: "Gandhiji himself" }, answer: "B" },
+                    { id: 9, subject: "English", text: "I ate ___ apple and a banana for breakfast.", options: { A: "a", B: "an", C: "the", D: "some" }, answer: "B" },
+                    { id: 10, subject: "English", text: "Identify the adjective in the sentence: \"The swift boy won the race easily.\"", options: { A: "swift", B: "boy", C: "won", D: "easily" }, answer: "A" },
+                    { id: 11, subject: "English", text: "The beautiful bird has ___ away. Choose the correct V3 verb form.", options: { A: "fly", B: "flew", C: "flying", D: "flown" }, answer: "D" },
+                    { id: 12, subject: "English", text: "The opposite of the word \"mighty\" is:", options: { A: "strong", B: "weak", C: "huge", D: "bright" }, answer: "B" },
+                    { id: 13, subject: "English", text: "Add the correct suffix to the word \"care\" to mean \"without care\":", options: { A: "careful", B: "carelessly", C: "careless", D: "uncare" }, answer: "C" },
+                    { id: 14, subject: "English", text: "In the word \"write\", which letter is silent?", options: { A: "r", B: "i", C: "t", D: "w" }, answer: "D" },
+                    { id: 15, subject: "English", text: "A lion lives in a ___.", options: { A: "stable", B: "shed", C: "den", D: "kennel" }, answer: "C" },
+                    { id: 16, subject: "Mathematics", text: "8, 0, 5, 2 ଅଙ୍କଗୁଡ଼ିକ ପ୍ରତ୍ୟେକକୁ ଥରେ ମାତ୍ର ବ୍ୟବହାର କରି ଗଠିତ 4 ଅଙ୍କ ବିଶିଷ୍ଟ କ୍ଷୁଦ୍ରତମ ଓ ବୃହତ୍ତମ ସଂଖ୍ୟାର ଯୋଗଫଳ କେତେ?", options: { A: "10578", B: "10878", C: "10568", D: "6462" }, answer: "A" },
+                    { id: 17, subject: "Mathematics", text: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ସବୁଠାରୁ କ୍ଷୁଦ୍ରତମ ଦଶମିକ ଭଗ୍ନାଂଶ?", options: { A: "2.05", B: "2.005", C: "2.5", D: "2.505" }, answer: "B" },
+                    { id: 18, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ ଦୁଇଟି ସମାନ ବର୍ଗକ୍ଷେତ୍ରକୁ ପାଖାପାଖି ଯୋଡ଼ି ଗୋଟିଏ ନୂଆ ଆୟତକ୍ଷେତ୍ର ତିଆରି କରାଯାଇଛି । ପ୍ରତ୍ୟେକ ବାହୁ 5 ସେ.ମି. ହେଲେ ନୂଆ ଆୟତକ୍ଷେତ୍ରର ପରିସୀମା କେତେ?", svgDiagram: SVGS.twoSquares, options: { A: "40 ସେ.ମି.", B: "30 ସେ.ମି.", C: "20 ସେ.ମି.", D: "50 ସେ.ମି." }, answer: "B" },
+                    { id: 19, subject: "Mathematics", text: "ଏକ ସରଳରେଖା ଉପରେ ସୃଷ୍ଟି ହୋଇଥିବା ଦୁଇଟି କୋଣ ମଧ୍ୟରୁ ଗୋଟିଏ 120° ହେଲେ ଅନ୍ୟ କୋଣଟି କେତେ?", options: { A: "90°", B: "80°", C: "60°", D: "45°" }, answer: "C" },
+                    { id: 20, subject: "Mathematics", text: "15 ଓ 20 ର ସାଧାରଣ ଗୁଣିତକ ଗୁଡ଼ିକ ମଧ୍ୟରୁ 100 ଠାରୁ ଛୋଟ କେତୋଟି ଗୁଣିତକ ଅଛି?", options: { A: "1 ଟି", B: "2 ଟି", C: "3 ଟି", D: "ଗୋଟିଏ ବି ନାହିଁ" }, answer: "A" },
+                    { id: 21, subject: "Mathematics", text: "ରାମୁ ତାର ମୋଟ ଆୟର 2/5 ଅଂଶ ଘର ଭଡ଼ା ଓ 1/5 ଅଂଶ ଖାଦ୍ୟ ପାଇଁ ଖର୍ଚ୍ଚ କଲା । ମୋଟ କେତେ ଅଂଶ ଖର୍ଚ୍ଚ କଲା?", options: { A: "1/5", B: "4/5", C: "3/5", D: "3/10" }, answer: "C" },
+                    { id: 22, subject: "Mathematics", text: "ଗୋଟିଏ ସମବାହୁ ତ୍ରିଭୁଜର କେତୋଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "0", B: "1", C: "2", D: "3" }, answer: "D" },
+                    { id: 23, subject: "Mathematics", text: "ବର୍ତ୍ତମାନ ଘଣ୍ଟାରେ ସମୟ 10:45 am ହୋଇଛି । ଠିକ୍ 2 ଘଣ୍ଟା 30 ମିନିଟ୍ ପରେ ସମୟ କେତେ ହେବ?", options: { A: "1:15 am", B: "1:15 pm", C: "12:15 pm", D: "1:45 pm" }, answer: "B" },
+                    { id: 24, subject: "Mathematics", text: "5 କି.ଗ୍ରା. ଆମ୍ବର ମୂଲ୍ୟ 400 ଟଙ୍କା ହେଲେ, 3 କି.ଗ୍ରା. ଆମ୍ବର ମୂଲ୍ୟ କେତେ?", options: { A: "200 ଟଙ୍କା", B: "240 ଟଙ୍କା", C: "120 ଟଙ୍କା", D: "160 ଟଙ୍କା" }, answer: "B" },
+                    { id: 25, subject: "Mathematics", text: "କେଉଁ କ୍ଷୁଦ୍ରତମ ସଂଖ୍ୟାକୁ 8 ଓ 12 ଦ୍ବାରା ଭାଗ କଲେ ପ୍ରତ୍ୟେକ କ୍ଷେତ୍ରରେ 3 ଭାଗଶେଷ ରହିବ?", options: { A: "24", B: "21", C: "27", D: "33" }, answer: "C" },
+                    { id: 26, subject: "Mathematics", text: "ଗୋଟିଏ ବର୍ଗକ୍ଷେତ୍ରର ପରିସୀମା 40 ମିଟର ହେଲେ, ଏହାର କ୍ଷେତ୍ରଫଳ କେତେ ବର୍ଗ ମିଟର?", options: { A: "160", B: "400", C: "80", D: "100" }, answer: "D" },
+                    { id: 27, subject: "Mathematics", text: "ଗୋଟିଏ ଆୟତଘନର ସର୍ବମୋଟ କେତୋଟି ଶୀର୍ଷ ବିନ୍ଦୁ ଥାଏ?", options: { A: "6 ଟି", B: "8 ଟି", C: "12 ଟି", D: "4 ଟି" }, answer: "B" },
+                    { id: 28, subject: "Mathematics", text: "20500 ରୁ କେଉଁ କ୍ଷୁଦ୍ରତମ ସଂଖ୍ୟା ବିୟୋଗ କଲେ, ବିୟୋଗଫଳ 150 ଦ୍ବାରା ସମ୍ପୂର୍ଣ୍ଣ ବିଭାଜ୍ୟ ହେବ?", options: { A: "50", B: "100", C: "150", D: "0" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି 3/4 ର ଏକ ସମତୁଲ୍ୟ ଭଗ୍ନାଂଶ ଅଟେ?", options: { A: "9/16", B: "12/16", C: "6/12", D: "15/24" }, answer: "B" },
+                    { id: 30, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମର ପରବର୍ତ୍ତୀ ସଂଖ୍ୟାଟି କ'ଣ? 1, 3, 9, 27, ?", options: { A: "36", B: "54", C: "81", D: "45" }, answer: "C" },
+                    { id: 31, subject: "Science", text: "ଲଙ୍କା କିମ୍ବା ଆମ୍ବକୁ ଖରାରେ ଶୁଖାଇ ସଂରକ୍ଷଣ କରିବାର ମୁଖ୍ୟ ବୈଜ୍ଞାନିକ କାରଣ କ'ଣ?", options: { A: "ଖରାରେ ଏହାର ରଙ୍ଗ ପରିବର୍ତ୍ତନ ହୁଏ", B: "ଏଥିରୁ ଜଳୀୟ ଅଂଶ ସମ୍ପୂର୍ଣ୍ଣ ଦୂର ହୁଏ ଏବଂ ଅଣୁଜୀବ ବଢ଼ିପାରନ୍ତି ନାହିଁ", C: "ସୂର୍ଯ୍ୟ କିରଣ ଖାଦ୍ୟରେ ପୁଷ୍ଟିସାର ସୃଷ୍ଟି କରେ", D: "କ୍ଷତିକାରକ ଗ୍ୟାସ୍ ମିଶିପାରେ ନାହିଁ" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "କେରଳର କୋଚିନ୍ ଆନ୍ତର୍ଜାତୀୟ ବିମାନ ବନ୍ଦର ସାରା ବିଶ୍ବରେ କାହିଁକି ପ୍ରସିଦ୍ଧ?", options: { A: "ଏହା ବିଶ୍ବର ସର୍ବବୃହତ୍ ବିମାନ ବନ୍ଦର", B: "ଏହା ସମ୍ପୂର୍ଣ୍ଣ ସୌରଶକ୍ତି ଦ୍ବାରା ପରିଚାଳିତ ବିଶ୍ବର ପ୍ରଥମ ବିମାନ ବନ୍ଦର", C: "ପବନ ଶକ୍ତି ଦ୍ବାରା ପରିଚାଳିତ ପ୍ରଥମ ବିମାନ ବନ୍ଦର", D: "ସମୁଦ୍ର ମଝିରେ ନିର୍ମିତ ଏକମାତ୍ର ବିମାନ ବନ୍ଦର" }, answer: "B" },
+                    { id: 33, subject: "Science", text: "ଭାରତର ପାରମ୍ପରିକ ବୟନ ଶିଳ୍ପରେ 'ବାନ୍ଧଣୀ' କୌଶଳର ଅର୍ଥ କ'ଣ?", options: { A: "ପୁରୁଣା କପଡ଼ାକୁ କାଟି କାନ୍ଥା ତିଆରି କରିବା", B: "ତୁଳାରୁ ସୂତା ବାହାର କରିବା", C: "ଆଙ୍ଗୁଠି ଓ ସୂତା ବ୍ୟବହାର କରି କପଡ଼ାର ଛୋଟ ଅଂଶକୁ ବାନ୍ଧି ରଙ୍ଗ ଦେବା", D: "ରେଶମ ପୋକର କୋଷାରୁ ସୂତା କାଢ଼ିବା" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "ପିମ୍ପୁଡ଼ିମାନେ ନିଜର ଅଣ୍ଡାଗୁଡ଼ିକୁ ବୋହି ତଳୁ ଉଚ୍ଚ ସ୍ଥାନକୁ ନେଲେ କେଉଁ ସୂଚନା ମିଳେ?", options: { A: "ଶୀଘ୍ର ଭୂମିକମ୍ପ ହେବାର", B: "ଖୁବ୍ ଶୀଘ୍ର ବର୍ଷା ହେବାର", C: "ଗ୍ରୀଷ୍ମ ଋତୁର ପ୍ରକୋପ ବୃଦ୍ଧି ପାଇବ", D: "ଶୀତ ଋତୁ ଆରମ୍ଭ ହେବ" }, answer: "B" },
+                    { id: 35, subject: "Science", text: "ବିଦ୍ୟାଳୟରେ ଶ୍ରେଣୀଗୃହଗୁଡ଼ିକୁ ପ୍ରାକୃତିକ ଉପାୟରେ ଥଣ୍ଡା ରଖିବା ପାଇଁ କେଉଁ ଅବସ୍ଥା ସହାୟକ?", options: { A: "ଛାତକୁ କଳା ରଙ୍ଗ କରିବା", B: "ଶ୍ରେଣୀଗୃହଟି ଗଛ ଛାଇରେ ଥିବା ସହ ଉତ୍ତମ ବାୟୁ ଚଳପ୍ରଚଳ ହେବା", C: "କୃତ୍ରିମ ଗାଲିଚା ବିଛାଇବା", D: "କମ ବିଦ୍ୟୁତ୍ ଉପକରଣ ବ୍ୟବହାର" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ମାଛଧରା ବିଲେଇ ପରି ପ୍ରାଣୀମାନଙ୍କ ପାଦରେ କେଉଁ ବିଶେଷତ୍ବ ଥାଏ?", options: { A: "ପାଦରେ ଖୁରା ଥାଏ", B: "ପାଦ ପରଦାଯୁକ୍ତ", C: "ପାଦରେ ଡେଣା", D: "ଗୋଡ଼ ଅତ୍ୟନ୍ତ ଲମ୍ବା" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "କଳା ଓ ଧଳା ଟାଇଲ୍‌କୁ ଖରାରେ ରଖିଲେ କି ପାର୍ଥକ୍ୟ ଅନୁଭବ କରିବା?", options: { A: "ଉଭୟ ସମାନ ଥଣ୍ଡା ରହିବେ", B: "କଳା ଟାଇଲ୍ ତାପ ଶୋଷଣ କରିବ କିନ୍ତୁ ଧଳା ଟାଇଲ୍ ତାପ ପ୍ରତିଫଳିତ କରିବ", C: "ଧଳା ଟାଇଲ୍ ଅଧିକ ଗରମ ହେବ", D: "କଳା ଟାଇଲ୍ ତରଳି ଯିବ" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "ଖାଦ୍ୟକୁ ଭଲ ଭାବରେ 'ପେଷିବା' ପାଇଁ ପାଟିର ଶେଷ ଭାଗରେ ଥିବା ଦାନ୍ତଗୁଡ଼ିକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "କର୍ତ୍ତନ ଦାନ୍ତ", B: "ଶ୍ବାନ ଦାନ୍ତ", C: "ଚର୍ବଣ ଦାନ୍ତ", D: "ପେଷଣ ଦାନ୍ତ" }, answer: "D" },
+                    { id: 39, subject: "Science", text: "ରେଶମ ପୋକର ଲାର୍ଭାମାନେ ମୁଖ୍ୟତଃ କେଉଁ ଗଛର ପତ୍ର ଖାଇ ବଡ଼ ହୋଇଥାନ୍ତି?", options: { A: "ତୁତ ଗଛ", B: "ଆମ୍ବ ଗଛ", C: "ଶାଳ ଗଛ", D: "ବାଉଁଶ ଗଛ" }, answer: "B" },
+                    { id: 40, subject: "Science", text: "ଶୀତଦିନେ ଉଷ୍ମତା ପାଇବା ପାଇଁ ଲଦାଖର ଲୋକମାନେ କେଉଁ ପାରମ୍ପରିକ ଉପାୟ ଆପଣାନ୍ତି?", options: { A: "ଛାତ ଉପରେ ରହନ୍ତି", B: "ତଳ ମହଲାରେ ଗାଇଗୋରୁମାନଙ୍କୁ ରଖନ୍ତି", C: "ବିଦ୍ୟୁତ୍ ହିଟର୍ ବ୍ୟବହାର କରନ୍ତି", D: "ବରଫ ସ୍ତୂପ ତିଆରି କରନ୍ତି" }, answer: "C" },
+                    { id: 41, subject: "Science", text: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ କରୁଥିବାରୁ କେଉଁ ନିୟମିତ ପରିବର୍ତ୍ତନ ଘଟିଥାଏ?", options: { A: "ଋତୁ ପରିବର୍ତ୍ତନ", B: "ଭୂମିକମ୍ପ", C: "ଦିନ ଏବଂ ରାତି", D: "ଜୁଆର" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "ପାଟଣା ଓ ଗୁଜରାଟରେ ପ୍ରସ୍ତୁତ ହେଉଥିବା କେଉଁ ଶାଢ଼ୀ ତିଆରିରେ 6 ମାସରୁ 1 ବର୍ଷ ଲାଗିଥାଏ?", options: { A: "କାଞ୍ଜିଭରମ୍ ଶାଢ଼ୀ", B: "ପଶ୍ମିନା ଶାଲ୍", C: "ଇକତ ଶାଢ଼ୀ", D: "ପଟୋଲା ଶାଢ଼ୀ" }, answer: "C" },
+                    { id: 43, subject: "Science", text: "ଇଡ୍‌ଲି ପିଠଉକୁ ଫୁଲାଇବାରେ ପରିବେଶର କେଉଁ ଉପାଦାନଟି ମୁଖ୍ୟ ଭୂମିକା ଗ୍ରହଣ କରିଥାଏ?", options: { A: "ବାୟୁରେ ଥିବା ଉତ୍ତାପ", B: "ବାୟୁରେ ଥିବା ଉପକାରୀ ଅଣୁଜୀବ", C: "ଜଳୀୟ ବାଷ୍ପ", D: "ଲୁଣ ଓ ତେଲର ମିଶ୍ରଣ" }, answer: "D" },
+                    { id: 44, subject: "Science", text: "ରବର ବ୍ୟାଣ୍ଡକୁ ଟାଣିକି ଛାଡ଼ିଦେଲେ କମ୍ପନ ସୃଷ୍ଟି ହୋଇ କେଉଁ ଶକ୍ତି ଉତ୍ପନ୍ନ ହୁଏ?", options: { A: "ତାପ ଶକ୍ତି", B: "ବିଦ୍ୟୁତ୍ ଶକ୍ତି", C: "ଶବ୍ଦ ଶକ୍ତି", D: "ଚୁମ୍ବକୀୟ ଶକ୍ତି" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "କେଉଁ ପ୍ରାଣୀ ନିଜ ଲାର୍ଭା ପାଇଁ ଖାଦ୍ୟ ସଂରକ୍ଷଣ କରୁଥିବାର ଦେଖାଯାଏ?", options: { A: "ବାୟା ଚଢ଼େଇ", B: "ବିରୁଡ଼ି", C: "ପ୍ରଜାପତି", D: "ମାଛି" }, answer: "B" },
+                    { id: 46, subject: "Social Science", text: "ମହାକାଶଚାରୀ ରାକେଶ ଶର୍ମା ମହାକାଶରୁ ଭାରତ କିପରି ଦେଖାଯାଉଛି ବୋଲି ପଚାରିବାରୁ କି ଉତ୍ତର ଦେଇଥିଲେ?", options: { A: "ଜୟ ଜବାନ୍ ଜୟ କିଷାନ୍", B: "ସାରେ ଜହାଁ ସେ ଆଚ୍ଛା", C: "ବସୁଧୈବ କୁଟୁମ୍ବକମ୍", D: "ମେରା ଭାରତ ମହାନ୍" }, answer: "B" },
+                    { id: 47, subject: "Social Science", text: "କେଉଁ ନଦୀର ମୁହାଣରେ ବିଶ୍ବର ସର୍ବବୃହତ୍ ହେନ୍ତାଳ ବଣ (ସୁନ୍ଦରବନ) ଦେଖିବାକୁ ମିଳେ?", options: { A: "ନର୍ମଦା ନଦୀ", B: "ଗୋଦାବରୀ ନଦୀ", C: "ଗଙ୍ଗା ନଦୀ", D: "କାବେରୀ ନଦୀ" }, answer: "C" },
+                    { id: 48, subject: "Social Science", text: "ଏସିଆର ସବୁଠାରୁ ସ୍ବଚ୍ଛ ଗାଁ 'ମାଓଲିନ୍ନଙ୍ଗ' କେଉଁ ରାଜ୍ୟରେ ଅବସ୍ଥିତ?", options: { A: "ମିଜୋରାମ", B: "ମେଘାଳୟ", C: "ଆସାମ", D: "ତ୍ରିପୁରା" }, answer: "B" },
+                    { id: 49, subject: "Social Science", text: "କୋଠା ଘରେ ନିଆଁ ଲାଗିଗଲେ ଧୂଆଁଳିଆ ପରିବେଶରେ ଆମକୁ କିପରି ବାହାରକୁ ଆସିବା ଉଚିତ?", options: { A: "ସିଧା ଠିଆ ହୋଇ ଦୌଡ଼ିବା", B: "ତଳେ ମୁହଁକୁ ଘୋଡ଼ାଇ ଗୁରୁଣ୍ଡି କରି ଯିବା", C: "ବନ୍ଦ ଶୌଚାଳୟରେ ଲୁଚିଯିବା", D: "ଝରକା ଦେଇ ଡେଇଁ ପଡ଼ିବା" }, answer: "B" },
+                    { id: 50, subject: "Social Science", text: "ଆମ ଜାତୀୟ ସଂକେତରେ ଥିବା ସିଂହମାନଙ୍କର ଠିକ୍ ତଳେ କେଉଁ ପ୍ରତୀକ ରହିଛି?", options: { A: "ପଦ୍ମ ଫୁଲ", B: "ବାଘ", C: "ଅଶୋକ ଚକ୍ର", D: "ମୟୂର" }, answer: "C" },
+                    { id: 51, subject: "Social Science", text: "ଓଡ଼ିଶୀ ସଙ୍ଗୀତ ପରିବେଷଣ ସମୟରେ ମୁଖ୍ୟତଃ କେଉଁ ବାଦ୍ୟଯନ୍ତ୍ରଗୁଡ଼ିକର ବ୍ୟବହାର ଦେଖିବାକୁ ମିଳେ?", options: { A: "ମୃଦଙ୍ଗ ଓ ନାଗରା", B: "ସୀତାର ଓ ସେହେର୍ନାଇ", C: "ହାର୍‌ମୋନିୟମ୍ ଓ ମର୍ଦ୍ଦଳ", D: "ପିଆନୋ ଓ ଖୋଳ" }, answer: "C" },
+                    { id: 52, subject: "Social Science", text: "ଅରୁଣାଚଳ ପ୍ରଦେଶର 'ଅପାତାନୀ' ଜନଜାତିର ଲୋକମାନେ କେଉଁ ଅନନ୍ୟ କୃଷି ପ୍ରଣାଳୀ ଆପଣାଇଥାନ୍ତି?", options: { A: "ଗୋଟିଏ ଜମିରେ ଧାନ ଏବଂ ମାଛ ଚାଷ କରନ୍ତି", B: "ସମୁଦ୍ର କୂଳରେ ମାଛ ଧରନ୍ତି", C: "ଝୁମ୍ ଚାଷ କରନ୍ତି", D: "ମରୁଭୂମିରେ ଚାଷ କରନ୍ତି" }, answer: "A" },
+                    { id: 53, subject: "Social Science", text: "ମେଘାଳୟରେ ଝରଣା ପାର ହେବା ପାଇଁ ସ୍ଥାନୀୟ ଲୋକମାନେ କେଉଁ ଅନନ୍ୟ ସେତୁ ବ୍ୟବହାର କରନ୍ତି?", options: { A: "ଲୁହା ସେତୁ", B: "ଜୀବନ୍ତ ଗଛର ଚେର ନିର୍ମିତ ସେତୁ", C: "ବାଉଁଶ ସେତୁ", D: "ପାଲଟଣା ସେତୁ" }, answer: "B" },
+                    { id: 54, subject: "Social Science", text: "ଗୁଜରାଟର କେଉଁ ଜଙ୍ଗଲରେ ଏସୀୟ ସିଂହମାନଙ୍କୁ ସଂରକ୍ଷଣ ଦିଆଯାଇଛି?", options: { A: "କାଜିରଙ୍ଗା", B: "ସୁନ୍ଦରବନ", C: "ଗିର୍ ଜଙ୍ଗଲ", D: "ଶିମିଳିପାଳ" }, answer: "C" },
+                    { id: 55, subject: "Social Science", text: "ଆରବ ବ୍ୟବସାୟୀମାନେ ଭାରତୀୟ 'ଗୋଲମରିଚ' ଏବଂ 'ଗୁଜୁରାତି'କୁ କି ନାମ ଦେଇଥିଲେ?", options: { A: "ବ୍ଲାକ ପାର୍ଲ", B: "କଳା ଟଙ୍କା", C: "କଳାସୁନା", D: "ଉତ୍କଳ ହୀରା" }, answer: "C" },
+                    { id: 56, subject: "Social Science", text: "ବିଶ୍ବରେ ସର୍ବପ୍ରଥମେ ଆଖୁରସରୁ ଗୁଡ଼ ଓ ଚିନି ପ୍ରସ୍ତୁତ କରିବାର ଜ୍ଞାନକୌଶଳ କେଉଁ ଦେଶରେ ଆବିଷ୍କୃତ ହୋଇଥିଲା?", options: { A: "ମେକ୍ସିକୋ", B: "ଚୀନ୍", C: "ଭାରତ", D: "ପର୍ତ୍ତୁଗାଲ୍" }, answer: "C" },
+                    { id: 57, subject: "Social Science", text: "ଓଡ଼ିଶାରେ ଥିବା ଭାରତର ସବୁଠୁ ବଡ଼ ଲୁଣି ପାଣି ହ୍ରଦଟିର ନାମ କ'ଣ?", options: { A: "କାଞ୍ଜିଆ ହ୍ରଦ", B: "ଚିଲିକା ହ୍ରଦ", C: "ଅଂଶୁପା ହ୍ରଦ", D: "ପୁଲିକାଟ ହ୍ରଦ" }, answer: "B" },
+                    { id: 58, subject: "Social Science", text: "ଭାରତରେ ବ୍ୟବହୃତ ହେଉଥିବା 'ଡିଜିପିନ୍' କୋଡ୍ କେତେ ଅଙ୍କ ବିଶିଷ୍ଟ ଅଟେ?", options: { A: "4 ଅଙ୍କ", B: "6 ଅଙ୍କ", C: "10 ଅଙ୍କ", D: "12 ଅଙ୍କ" }, answer: "C" },
+                    { id: 59, subject: "Social Science", text: "କମ୍ ବିଦ୍ୟୁତ୍ ଖର୍ଚ୍ଚ କରି ସମାନ ଆଲୋକ ପାଇବା ପାଇଁ କେଉଁ ବଲ୍‌ବ୍ ବ୍ୟବହାର କରିବା ଉଚିତ?", options: { A: "ହାଲୋଜେନ୍ ବଲ୍‌ବ୍", B: "ଏଲ.ଇ.ଡି. ବଲ୍‌ବ୍", C: "ବଡ଼ କାଚ ବଲ୍‌ବ୍", D: "ରଙ୍ଗୀନ ବଲ୍‌ବ୍" }, answer: "B" },
+                    { id: 60, subject: "Social Science", text: "କାମ୍ବୋଡ଼ିଆରେ ଅବସ୍ଥିତ ବିଶ୍ବର ସବୁଠାରୁ ବଡ଼ ମନ୍ଦିରଟିର ନାମ କ'ଣ?", options: { A: "ଏଲୋରା କୈଳାସନାଥ ମନ୍ଦିର", B: "କୋଣାର୍କ ସୂର୍ଯ୍ୟମନ୍ଦିର", C: "ଅଙ୍ଗକୋରୱାଟ", D: "ବାହାଇ ମନ୍ଦିର" }, answer: "C" }
+                ]
+            },
+            {
+                setNumber: 3,
+                title: "SET-3",
+                passage: "The Taj Mahal is a beautiful monument located in Agra, Uttar Pradesh, on the banks of the river Yamuna. It was built by the Mughal Emperor Shah Jahan in memory of his beloved wife, Mumtaz Mahal. Made entirely of white marble, the Taj Mahal seems to change color depending on the time of day. It looks pinkish in the morning, milky white in the evening, and golden under the moonlight. Thousands of tourists from all over the world visit it every year.",
+                questions: [
+                    { id: 1, subject: "English", text: "Where is the Taj Mahal located?", options: { A: "In New Delhi", B: "In Agra", C: "In Mumbai", D: "In Kolkata" }, answer: "B" },
+                    { id: 2, subject: "English", text: "Which river flows near the Taj Mahal?", options: { A: "Ganga", B: "Godavari", C: "Mahanadi", D: "Yamuna" }, answer: "D" },
+                    { id: 3, subject: "English", text: "What color does the monument appear under the moonlight?", options: { A: "Golden", B: "Pinkish", C: "Milky white", D: "Blue" }, answer: "A" },
+                    { id: 4, subject: "English", text: "Who built the Taj Mahal?", options: { A: "Akbar", B: "Shah Jahan", C: "Babur", D: "Jahangir" }, answer: "B" },
+                    { id: 5, subject: "English", text: "According to the chapter \"The Lagori Champions\", how many flat stones are stacked to play Lagori?", options: { A: "Five", B: "Seven", C: "Nine", D: "Eleven" }, answer: "B" },
+                    { id: 6, subject: "English", text: "In the story \"The Little Round Bun\", who did the bun meet first?", options: { A: "A bear", B: "A fox", C: "A rabbit", D: "A wolf" }, answer: "C" },
+                    { id: 7, subject: "English", text: "As mentioned in \"Fit Body, Fit Mind\", how many players make up a standard cricket team?", options: { A: "5 players", B: "9 players", C: "11 players", D: "15 players" }, answer: "C" },
+                    { id: 8, subject: "English", text: "In \"A Mug for Mahatma\", which great leader was visiting the village of Kadua?", options: { A: "Netaji Subhas Chandra Bose", B: "Mahatma Gandhi", C: "Gopabandhu Das", D: "Madhusudan Das" }, answer: "B" },
+                    { id: 9, subject: "English", text: "Those school bags belong to the children. They are ___.", options: { A: "his", B: "ours", C: "theirs", D: "mine" }, answer: "C" },
+                    { id: 10, subject: "English", text: "The monkey is sitting ___ the roof of the house.", options: { A: "on", B: "under", C: "into", D: "with" }, answer: "A" },
+                    { id: 11, subject: "English", text: "The boy has ___ all his homework.", options: { A: "finish", B: "finishes", C: "finished", D: "finishing" }, answer: "C" },
+                    { id: 12, subject: "English", text: "I saw ___ elephant at the zoo yesterday.", options: { A: "a", B: "an", C: "the", D: "some" }, answer: "B" },
+                    { id: 13, subject: "English", text: "What is the opposite of the word \"heavy\"?", options: { A: "thick", B: "huge", C: "light", D: "bright" }, answer: "C" },
+                    { id: 14, subject: "English", text: "Fill in the missing letter: C_USIN", options: { A: "A", B: "O", C: "E", D: "I" }, answer: "B" },
+                    { id: 15, subject: "English", text: "A dog lives in a ___.", options: { A: "shed", B: "den", C: "kennel", D: "stable" }, answer: "C" },
+                    { id: 16, subject: "Mathematics", text: "64532 ରେ 4 ର ସ୍ଥାନୀୟ ମାନ ଓ ସାଂଖ୍ୟିକ ମାନର ଅନ୍ତର କେତେ?", options: { A: "3996", B: "4004", C: "396", D: "4000" }, answer: "A" },
+                    { id: 17, subject: "Mathematics", text: "120 ଟଙ୍କା ଦରରେ 4 କି.ଗ୍ରା. ସେଓ ଓ 80 ଟଙ୍କା ଦରରେ 2 କି.ଗ୍ରା. ଅଙ୍ଗୁର କିଣି 1000 ଟଙ୍କା ଦେଲେ କେତେ ଫେରିବ?", options: { A: "360 ଟଙ୍କା", B: "460 ଟଙ୍କା", C: "260 ଟଙ୍କା", D: "640 ଟଙ୍କା" }, answer: "A" },
+                    { id: 18, subject: "Mathematics", text: "ସରଳ କର: 205 + 105 - 5 - 12 × 2 = ?", options: { A: "202", B: "100", C: "212", D: "38" }, answer: "A" },
+                    { id: 19, subject: "Mathematics", text: "ନିମ୍ନଲିଖିତ ଭଗ୍ନାଂଶଗୁଡ଼ିକ ମଧ୍ୟରୁ କେଉଁଟି ସବୁଠାରୁ ବୃହତ୍ତମ?", options: { A: "1/2", B: "2/3", C: "5/6", D: "3/4" }, answer: "C" },
+                    { id: 20, subject: "Mathematics", text: "5 କିଲୋଗ୍ରାମ୍ 50 ଗ୍ରାମ୍ ସମାନ କେତେ କିଲୋଗ୍ରାମ୍?", options: { A: "5.5 କି.ଗ୍ରା.", B: "5.05 କି.ଗ୍ରା.", C: "5.005 କି.ଗ୍ରା.", D: "550 କି.ଗ୍ରା." }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଗୋଟିଏ ପାଣି ଟାଙ୍କିର 3/4 ଅଂଶ ପୂର୍ଣ୍ଣ ଅଛି । ଆଉ 15 ଲିଟର ପାଣି ଦେଲେ ପୂର୍ଣ୍ଣ ହେବ । ମୋଟ କ୍ଷମତା କେତେ?", options: { A: "45 ଲିଟର", B: "60 ଲିଟର", C: "75 ଲିଟର", D: "80 ଲିଟର" }, answer: "B" },
+                    { id: 22, subject: "Mathematics", text: "ସମକୋଣୀ ତ୍ରିଭୁଜ ABC ରେ ∠A = 35° ଓ ∠B = 90° ହେଲେ ∠C କେତେ?", options: { A: "45°", B: "55°", C: "65°", D: "90°" }, answer: "B" },
+                    { id: 23, subject: "Mathematics", text: "କେଉଁ ଇଂରାଜୀ ଅଙ୍କର ଦୁଇଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "3", B: "4", C: "8", D: "5" }, answer: "C" },
+                    { id: 24, subject: "Mathematics", text: "6 ସେ.ମି. ବାହୁ ବିଶିଷ୍ଟ ବଡ଼ ବର୍ଗକ୍ଷେତ୍ରରୁ 2 ସେ.ମି. ବାହୁ ବିଶିଷ୍ଟ ଛୋଟ ବର୍ଗକ୍ଷେତ୍ର କାଟିଲେ ବାକି ଅଂଶର କ୍ଷେତ୍ରଫଳ କେତେ?", options: { A: "32 ବର୍ଗ ସେ.ମି.", B: "36 ବର୍ଗ ସେ.ମି.", C: "40 ବର୍ଗ ସେ.ମି.", D: "24 ବର୍ଗ ସେ.ମି." }, answer: "A" },
+                    { id: 25, subject: "Mathematics", text: "ଗୋଟିଏ ଆୟତକ୍ଷେତ୍ରର ଦୈର୍ଘ୍ୟ ପ୍ରସ୍ଥର ଦୁଇଗୁଣ । ପରିସୀମା 60 ସେ.ମି. ହେଲେ ଦୈର୍ଘ୍ୟ କେତେ?", options: { A: "10 ସେ.ମି.", B: "20 ସେ.ମି.", C: "30 ସେ.ମି.", D: "15 ସେ.ମି." }, answer: "B" },
+                    { id: 26, subject: "Mathematics", text: "ଦୁଇଟି ସଂଖ୍ୟାର ଗ.ସା.ଗୁ. 4 ଓ ଲ.ସା.ଗୁ. 48 । ଗୋଟିଏ ସଂଖ୍ୟା 16 ହେଲେ ଅନ୍ୟଟି କେତେ?", options: { A: "12", B: "24", C: "32", D: "40" }, answer: "A" },
+                    { id: 27, subject: "Mathematics", text: "10 ଏବଂ 20 ମଧ୍ୟରେ ଥିବା ସମସ୍ତ ମୌଳିକ ସଂଖ୍ୟାଗୁଡ଼ିକର ସମଷ୍ଟି କେତେ?", options: { A: "60", B: "58", C: "71", D: "62" }, answer: "A" },
+                    { id: 28, subject: "Mathematics", text: "ଗୋଟିଏ ବସ୍ 10:20 am ରେ ଯାତ୍ରା ଆରମ୍ଭ କରି 4 ଘଣ୍ଟା 45 ମିନିଟ୍ ପରେ ପହଞ୍ଚିଲା । ପହଞ୍ଚିବା ସମୟ କେତେ?", options: { A: "2:05 pm", B: "3:05 pm", C: "3:15 pm", D: "2:45 pm" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "2024 ମସିହାରେ ଫେବୃଆରୀ ମାସ କେତେ ଦିନିଆ ଥିଲା?", options: { A: "28 ଦିନ", B: "29 ଦିନ", C: "30 ଦିନ", D: "31 ଦିନ" }, answer: "B" },
+                    { id: 30, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମର ପରବର୍ତ୍ତୀ ସଂଖ୍ୟାଟି କ'ଣ? 1, 4, 9, 16, 25, ?", options: { A: "30", B: "35", C: "36", D: "49" }, answer: "C" },
+                    { id: 31, subject: "Science", text: "ଓଡ଼ିଶାର କେଉଁ ସ୍ଥାନରେ ସମୁଦ୍ର ଜଳକୁ ଶୁଖାଇ ବହୁଳ ମାତ୍ରାରେ ଲୁଣ ସଂଗ୍ରହ କରାଯାଏ?", options: { A: "ପୁରୀର ଅସ୍ତରଙ୍ଗ", B: "ଗଞ୍ଜାମର ହୁମ୍ମା", C: "ଖୋର୍ଦ୍ଧାର ଚିଲିକା", D: "ବାଲେଶ୍ବରର ଚାନ୍ଦିପୁର" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "ପଦ୍ମ ଓ କଇଁ ଭଳି ଜଳଜ ଉଦ୍ଭିଦ ପୋଖରୀରେ ସଢ଼ି ନଯାଇ ସୁସ୍ଥ ରହିବାର କାରଣ କ'ଣ?", options: { A: "ପତ୍ରରେ ମହମ ପରି ତେଲିଆ ଆବରଣ ଥାଏ", B: "ଚେର ପାଣି ଉପରେ ଭାସେ", C: "ରାସାୟନିକ ପଦାର୍ଥ ଛାଡ଼ନ୍ତି", D: "ଦିନବେଳା ଶୁଖିଯାଆନ୍ତି" }, answer: "B" },
+                    { id: 33, subject: "Science", text: "ଓଡ଼ିଶାର କେଉଁ ପାରମ୍ପରିକ ଖାଦ୍ୟରେ ପ୍ରଚୁର ଉପକାରୀ ଅଣୁଜୀବ ଥାଆନ୍ତି?", options: { A: "ଡାଲମା ଏବଂ ଖିରି", B: "ବାସି ପଖାଳ ଏବଂ କାଞ୍ଜି", C: "ଦହିବରା ଏବଂ ଛେନାପୋଡ଼", D: "ଚୁଡ଼ା ଘଷା" }, answer: "B" },
+                    { id: 34, subject: "Science", text: "ଖାଦ୍ୟକୁ ଠିକ୍ ଭାବରେ ଚୋବାଇଲେ ମୁଖ୍ୟତଃ କି ଲାଭ ମିଳେ?", options: { A: "ପାଟିରେ ଅଧିକ ଲାଳ କ୍ଷରଣ ହୁଏ ଯାହା ହଜମ ସହଜ କରେ", B: "ଖାଦ୍ୟ ଶୀଘ୍ର ଥଣ୍ଡା ହୁଏ", C: "ଜୀବାଣୁ ମରିଯାଆନ୍ତି", D: "କମ୍ ସମୟ ଲାଗେ" }, answer: "A" },
+                    { id: 35, subject: "Science", text: "ଜଳଚକ୍ର ଉପରେ ପାଣି ଢାଳିଲେ ତାହା ଘୂରିଥାଏ । ଏଥିରେ ଜଳର କେଉଁ ଶକ୍ତି କାର୍ଯ୍ୟ କରେ?", options: { A: "ଆଲୋକ ଶକ୍ତି", B: "ଗତିଜ ଶକ୍ତି", C: "ରାସାୟନିକ ଶକ୍ତି", D: "ଶବ୍ଦ ଶକ୍ତି" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ଟେଲିଭିଜନ୍‌ରେ ବିଦ୍ୟୁତ୍ ଶକ୍ତି ମୁଖ୍ୟତଃ କେଉଁ ଶକ୍ତିରେ ରୂପାନ୍ତରିତ ହୁଏ?", options: { A: "ତାପ ଓ ଗତିଜ ଶକ୍ତି", B: "ଆଲୋକ ଏବଂ ଶବ୍ଦ ଶକ୍ତି", C: "ରାସାୟନିକ ଶକ୍ତି", D: "ମାଧ୍ୟାକର୍ଷଣ ଶକ୍ତି" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "ରେଶମ ସୂତା କାଢ଼ିବା ପାଇଁ ରେଶମ ପୋକର କେଉଁ ଅବସ୍ଥାକୁ ଗରମ ଜଳରେ ପକାଯାଏ?", options: { A: "ପୂର୍ଣ୍ଣାଙ୍ଗ ପ୍ରଜାପତି", B: "ଅଣ୍ଡା", C: "କୋଷା ବା ପ୍ୟୁପା", D: "ଲାର୍ଭା" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "ମହାତ୍ମାଗାନ୍ଧୀଙ୍କ ଚରଖା ଦେଶବାସୀଙ୍କ ପାଇଁ କାହାର ପ୍ରତୀକ ଥିଲା?", options: { A: "ନୂତନ ଫ୍ୟାସନ୍", B: "ଆତ୍ମନିର୍ଭରଶୀଳ ଓ ସ୍ବାବଲମ୍ବୀ ହେବାର", C: "ବିଦେଶୀ ଯନ୍ତ୍ରପାତି", D: "ଧନୀ ହେବାର" }, answer: "D" },
+                    { id: 39, subject: "Science", text: "ଓଡ଼ିଶାରେ କୃଷକମାନେ କେଉଁ ପ୍ରାକୃତିକ ସୂଚନା ପାଇ ମଞ୍ଜି ବୁଣିବା ଆରମ୍ଭ କରନ୍ତି?", options: { A: "ବିଜୁଳି ଶବ୍ଦ", B: "ମୟୂର ନାଚିବା", C: "କୋଇଲି ଗୀତ ଗାଇବା", D: "ପିମ୍ପୁଡ଼ି ଅଣ୍ଡା ବୋହିବା" }, answer: "C" },
+                    { id: 40, subject: "Science", text: "ପୃଥିବୀ ପୃଷ୍ଠରେ ଦିନ ଓ ରାତି ହେବାର ପ୍ରକୃତ କାରଣ କ'ଣ?", options: { A: "ସୂର୍ଯ୍ୟ ଘୂର୍ଣ୍ଣନ", B: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ", C: "ବାଦଲ", D: "ଆକାର ପରିବର୍ତ୍ତନ" }, answer: "C" },
+                    { id: 41, subject: "Science", text: "ଭୂତଳ ଜଳସ୍ତର ବୃଦ୍ଧି କରିବାରେ ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ସାହାଯ୍ୟ କରେ?", options: { A: "ସିମେଣ୍ଟ ରାସ୍ତା", B: "ସୋକ୍‌ପିଟ୍, ପୋଖରୀ ଏବଂ ବୃକ୍ଷରୋପଣ", C: "ବଡ଼ ନଦୀବନ୍ଧ", D: "ପ୍ଲାଷ୍ଟିକ୍ ଜମା" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "ଲଙ୍କା କିମ୍ବା ଆମ୍ବକୁ ଖରାରେ ଶୁଖାଇ ରଖିଲେ ନଷ୍ଟ ନହେବାର କାରଣ କ'ଣ?", options: { A: "ରଙ୍ଗ ପରିବର୍ତ୍ତନ", B: "ଜଳୀୟ ଅଂଶ ଦୂର ହୁଏ", C: "ପୁଷ୍ଟିସାର ସୃଷ୍ଟି", D: "ଲୁଣ ସୃଷ୍ଟି" }, answer: "C" },
+                    { id: 43, subject: "Science", text: "ବିଦ୍ୟୁତ୍ ଶକ୍ତି ସଞ୍ଚୟ ପାଇଁ ଆମେ କେଉଁ ବଲ୍‌ବ୍ ବ୍ୟବହାର କରିବା ଉଚିତ?", options: { A: "ଏଲ.ଇ.ଡି. ବଲ୍‌ବ୍", B: "ହାଲୋଜେନ୍ ବଲ୍‌ବ୍", C: "ରଙ୍ଗୀନ ବଲ୍‌ବ୍", D: "ଟ୍ୟୁବ୍‌ଲାଇଟ୍" }, answer: "D" },
+                    { id: 44, subject: "Science", text: "ପୂର୍ବାଞ୍ଚଳ ଲୋକେ ଟୋକେଇ ବା ପଟି ବୁଣିବାକୁ କେଉଁ ପ୍ରାକୃତିକ ସାମଗ୍ରୀ ବ୍ୟବହାର କରନ୍ତି?", options: { A: "ତୁଳା ଓ କପା", B: "ରେଶମ ଓ ପଶମ", C: "ବାଉଁଶ, ଛଣପଟ ଓ ତାଳପତ୍ର", D: "ନାଇଲନ୍" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "ବରଫ ଖଣ୍ଡ ତରଳି ପ୍ରଥମେ କେଉଁ ଅବସ୍ଥାକୁ ପରିବର୍ତ୍ତିତ ହୁଏ?", options: { A: "ଗ୍ୟାସୀୟ", B: "ତରଳ", C: "କଠିନ", D: "ପ୍ଲାଜମା" }, answer: "B" },
+                    { id: 46, subject: "Social Science", text: "ଗୋଦାବରୀ ନଦୀ ସହିତ ମିଶିଥିବା ଓଡ଼ିଶାର ପ୍ରମୁଖ ଶାଖାନଦୀଟିର ନାମ କ'ଣ?", options: { A: "ସୁବର୍ଣ୍ଣରେଖା", B: "ବ୍ରାହ୍ମଣୀ", C: "ଇନ୍ଦ୍ରାବତୀ", D: "ବୈତରଣୀ" }, answer: "B" },
+                    { id: 47, subject: "Social Science", text: "ଓଡ଼ିଶାର ହୀରାକୁଦ ବନ୍ଧ କେଉଁ ନଦୀ ଉପରେ ନିର୍ମିତ?", options: { A: "ବ୍ରାହ୍ମଣୀ", B: "ଋଷିକୁଲ୍ୟା", C: "ବଂଶଧାରା", D: "ମହାନଦୀ" }, answer: "C" },
+                    { id: 48, subject: "Social Science", text: "ନିଆଁ ଲାଗିଗଲେ ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କ'ଣ କରିବା ସମ୍ପୂର୍ଣ୍ଣ ଅନୁଚିତ?", options: { A: "ତଳେ ଗୁରୁଣ୍ଡି ବାହାରିବା", B: "ବନ୍ଦ କୋଠରୀ ବା ଶୌଚାଳୟରେ ଲୁଚିଯିବା", C: "ନିରାପଦ ପଥରେ ବାହାରିବା", D: "ଖବର ଦେବା" }, answer: "C" },
+                    { id: 49, subject: "Social Science", text: "ସଡ଼କ ଦୁର୍ଘଟଣା ଏଡ଼ାଇବା ପାଇଁ ସବୁଠାରୁ ଗୁରୁତ୍ବପୂର୍ଣ୍ଣ ପଦକ୍ଷେପ କ'ଣ?", options: { A: "ଦ୍ରୁତ ଗତି", B: "ଟ୍ରାଫିକ୍ ନିୟମ ପାଳନ କରିବା", C: "ମୋବାଇଲ୍‌ରେ କଥା ହେବା", D: "ବିନା ହେଲମେଟ୍" }, answer: "B" },
+                    { id: 50, subject: "Social Science", text: "ଜାନୁଆରୀ 26 ରେ ଆମେ କାହିଁକି ସାଧାରଣତନ୍ତ୍ର ଦିବସ ପାଳନ କରୁ?", options: { A: "ସ୍ବାଧୀନ ହେଲୁ", B: "ସମ୍ବିଧାନ କାର୍ଯ୍ୟକାରୀ ହୋଇଥିଲା", C: "ଗାନ୍ଧୀଜୀଙ୍କ ଜନ୍ମ", D: "ସିପାହୀ ବିଦ୍ରୋହ" }, answer: "B" },
+                    { id: 51, subject: "Social Science", text: "ଜାତୀୟ ପତାକାର କେନ୍ଦ୍ରରେ ଥିବା ଅଶୋକ ଚକ୍ର କେଉଁ ଆଦର୍ଶ ସୂଚାଏ?", options: { A: "ସାହସ ଓ ଶକ୍ତି", B: "ସତ୍ୟ ଓ ଶାନ୍ତି", C: "ବିକାଶ ଓ ସମୃଦ୍ଧି", D: "ଦାୟିତ୍ବ ଓ କର୍ତ୍ତବ୍ୟ" }, answer: "C" },
+                    { id: 52, subject: "Social Science", text: "ପୃଥିବୀର ସର୍ବୋଚ୍ଚ ରେଳ ପୋଲ ଭାରତର କେଉଁ ନଦୀ ଉପରେ ଅବସ୍ଥିତ?", options: { A: "ଗଙ୍ଗା", B: "ଗୋଦାବରୀ", C: "ଚେନାବ", D: "ବ୍ରହ୍ମପୁତ୍ର" }, answer: "C" },
+                    { id: 53, subject: "Social Science", text: "ଉତ୍ତର ସେଣ୍ଟିନେଲ୍ ଦ୍ବୀପର ଆଦିବାସୀମାନେ 2004 ସୁନାମିରୁ କିପରି ବର୍ତ୍ତି ଯାଇଥିଲେ?", options: { A: "ହେଲିକପ୍ଟର ଯୋଗେ", B: "ପ୍ରକୃତିର ସଂକେତକୁ ବୁଝିପାରି", C: "ଡଙ୍ଗା ଯୋଗେ", D: "ପହଁରି କରି" }, answer: "C" },
+                    { id: 54, subject: "Social Science", text: "ଅପାତାନୀ ଜନଜାତିର ଲୋକମାନେ କେଉଁ ପରିବେଶ ଅନୁକୂଳ ଚାଷ କରନ୍ତି?", options: { A: "ଏକତ୍ର ଧାନ ଓ ମାଛ ଚାଷ", B: "ସେଓ ଚାଷ", C: "ଲୁଣ ଚାଷ", D: "ଫୁଲ ଚାଷ" }, answer: "A" },
+                    { id: 55, subject: "Social Science", text: "ନୀରବ ଉପତ୍ୟକା ଜାତୀୟ ଉଦ୍ୟାନକୁ କେଉଁ ନିର୍ମାଣରୁ ରକ୍ଷା କରାଯାଇଥିଲା?", options: { A: "ବିମାନବନ୍ଦର", B: "ବିଶାଳ ନଦୀବନ୍ଧ", C: "ତାପଜ ବିଦ୍ୟୁତ୍", D: "ରାଜପଥ" }, answer: "B" },
+                    { id: 56, subject: "Social Science", text: "ପର୍ତ୍ତୁଗୀଜମାନେ ଦକ୍ଷିଣ ଆମେରିକାରୁ କେଉଁ ମସଲା ଭାରତକୁ ଆଣିଥିଲେ?", options: { A: "ଗୋଲମରିଚ", B: "ଲଙ୍କା", C: "ଗୁଜୁରାତି", D: "ଲବଙ୍ଗ" }, answer: "B" },
+                    { id: 57, subject: "Social Science", text: "ବିଶ୍ବର ସବୁଠୁ ବଡ଼ ହିନ୍ଦୁ ମନ୍ଦିର 'ଅଙ୍ଗକୋରୱାଟ' କେଉଁ ଦେଶରେ ଅଛି?", options: { A: "ଶ୍ରୀଲଙ୍କା", B: "ନେପାଳ", C: "ଭାରତ", D: "କାମ୍ବୋଡ଼ିଆ" }, answer: "A" },
+                    { id: 58, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ଆମକୁ କ'ଣ ଶିକ୍ଷା ଦିଏ?", options: { A: "ସାରା ବିଶ୍ବ ଏକ ପରିବାର", B: "ସୀମା ବନ୍ଦ ରଖିବା", C: "କେବଳ ନିଜକୁ ସାହାଯ୍ୟ", D: "ଯୁଦ୍ଧ କରିବା" }, answer: "C" },
+                    { id: 59, subject: "Social Science", text: "ଭାରତରୁ ବ୍ରାଜିଲ୍ ନିଆଯାଇଥିବା କେଉଁ ପ୍ରାଣୀ ଡାକଟିକଟରେ ସ୍ଥାନ ପାଇଛି?", options: { A: "ମଇଁଷି", B: "ହାତୀ", C: "ଗିର୍, କାଙ୍କ୍ରେଜ୍ ଓ ଓଙ୍ଗୋଲେ ଗାଈ", D: "ବାଘ" }, answer: "B" },
+                    { id: 60, subject: "Social Science", text: "ଭାରତର ଯେକୌଣସି ସ୍ଥାନ ଖୋଜିବାକୁ ବ୍ୟବହୃତ 10 ଅଙ୍କ ବିଶିଷ୍ଟ ଡିଜିଟାଲ୍ କୋଡ୍‌ର ନାମ କ'ଣ?", options: { A: "ପିନ୍ କୋଡ୍", B: "ଆଧାର ନମ୍ବର", C: "ଡିଜିପିନ୍", D: "ଭୋଟର୍ ଆଇଡି" }, answer: "B" }
+                ]
+            },
+            {
+                setNumber: 4,
+                title: "SET-4",
+                passage: "The camel is often called the \"Ship of the Desert.\" It is perfectly built to survive in hot and dry climates. A camel can drink up to 100 liters of water in just a few minutes and store it in its body. It has a large hump on its back where it stores fat, not water. This fat provides the camel with energy when food is scarce in the desert. Camels also have very long eyelashes to protect their eyes from blowing sand.",
+                questions: [
+                    { id: 1, subject: "English", text: "What is the camel often called?", options: { A: "King of the Jungle", B: "Ship of the Desert", C: "Pride of the Forest", D: "Giant of the Sand" }, answer: "B" },
+                    { id: 2, subject: "English", text: "What does a camel store in its hump?", options: { A: "Water", B: "Blood", C: "Milk", D: "Fat" }, answer: "D" },
+                    { id: 3, subject: "English", text: "Why does the camel have long eyelashes?", options: { A: "To look beautiful", B: "To keep its eyes warm", C: "To protect its eyes from blowing sand", D: "To see things far away" }, answer: "C" },
+                    { id: 4, subject: "English", text: "What gives the camel energy when food is scarce?", options: { A: "The water in its stomach", B: "The sand in the desert", C: "The fat in its hump", D: "The leaves on the trees" }, answer: "C" },
+                    { id: 5, subject: "English", text: "In \"Grandpa's Glasses\", where were Grandpa's missing spectacles finally found?", options: { A: "Under the bed", B: "On top of his own head", C: "In the newspaper", D: "Inside the cupboard" }, answer: "B" },
+                    { id: 6, subject: "English", text: "How did Louis Braille lose his eyesight when he was young?", options: { A: "By falling down the stairs", B: "From a severe fever", C: "An accident with a sharp tool in his father's workshop", D: "By looking directly at the sun" }, answer: "C" },
+                    { id: 7, subject: "English", text: "In \"The Old Stag\", what did the stag see in the pool of clear water?", options: { A: "A hunter", B: "His own reflection", C: "A tiger", D: "A flock of birds" }, answer: "B" },
+                    { id: 8, subject: "English", text: "In \"Raju and the Rooster\", what did Raju's mother offer the rooster?", options: { A: "A piece of bread", B: "Grains of rice", C: "Cockroaches", D: "A bowl of water" }, answer: "B" },
+                    { id: 9, subject: "English", text: "I ___ a letter to my best friend yesterday.", options: { A: "write", B: "writes", C: "wrote", D: "writing" }, answer: "C" },
+                    { id: 10, subject: "English", text: "The girl sang the song ___ at the school function.", options: { A: "sweet", B: "sweetly", C: "sweep", D: "sweety" }, answer: "B" },
+                    { id: 11, subject: "English", text: "The ___ neighbour tried to trick the farmer.", options: { A: "cunning", B: "honest", C: "simple", D: "heavy" }, answer: "A" },
+                    { id: 12, subject: "English", text: "___ is the capital city of Odisha?", options: { A: "Who", B: "When", C: "Why", D: "What" }, answer: "D" },
+                    { id: 13, subject: "English", text: "Add the correct prefix to \"happy\" to mean \"not happy\":", options: { A: "inhappy", B: "dishappy", C: "unhappy", D: "nonhappy" }, answer: "C" },
+                    { id: 14, subject: "English", text: "Which word rhymes with \"boat\"?", options: { A: "shoe", B: "coat", C: "cat", D: "bite" }, answer: "B" },
+                    { id: 15, subject: "English", text: "What sound does a dove make?", options: { A: "coos", B: "barks", C: "roars", D: "neighs" }, answer: "A" },
+                    { id: 16, subject: "Mathematics", text: "1 ନିୟୁତ କେତେ ଲକ୍ଷ ସହିତ ସମାନ ଅଟେ?", options: { A: "1 ଲକ୍ଷ", B: "10 ଲକ୍ଷ", C: "100 ଲକ୍ଷ", D: "1000 ଲକ୍ଷ" }, answer: "B" },
+                    { id: 17, subject: "Mathematics", text: "ଭାଗଫଳ ନିର୍ଣ୍ଣୟ କର: 5555 ÷ 55 = ?", options: { A: "11", B: "101", C: "110", D: "1001" }, answer: "B" },
+                    { id: 18, subject: "Mathematics", text: "ରାମ ପାଖରେ 500 ଟଙ୍କା ଥିଲା । 125.50 ର ବହି ଓ 45.50 ର କଲମ କିଣିଲା । କେତେ ବଳିବ?", options: { A: "329 ଟଙ୍କା", B: "329.50", C: "339 ଟଙ୍କା", D: "328 ଟଙ୍କା" }, answer: "A" },
+                    { id: 19, subject: "Mathematics", text: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି 4/25 ସହିତ ସମାନ?", options: { A: "0.4", B: "0.16", C: "0.25", D: "0.016" }, answer: "B" },
+                    { id: 20, subject: "Mathematics", text: "1/2, 2/3, 1/4 ଭଗ୍ନାଂଶଗୁଡ଼ିକୁ ସାନରୁ ବଡ଼ କ୍ରମରେ ସଜାଅ ।", options: { A: "1/2, 2/3, 1/4", B: "1/4, 1/2, 2/3", C: "2/3, 1/2, 1/4", D: "1/4, 2/3, 1/2" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ କୋଣ BOC ('?' ଚିହ୍ନିତ) ର ପରିମାଣ କେତେ ଡିଗ୍ରୀ ହେବ?", svgDiagram: SVGS.angle40, options: { A: "40°", B: "50°", C: "140°", D: "180°" }, answer: "C" },
+                    { id: 22, subject: "Mathematics", text: "ଗୋଟିଏ ଆୟତଚିତ୍ରରେ କେତୋଟି ସମକୋଣ ଥାଏ?", options: { A: "2 ଟି", B: "3 ଟି", C: "4 ଟି", D: "0 ଟି" }, answer: "C" },
+                    { id: 23, subject: "Mathematics", text: "ଏକ ବୃତ୍ତର କେତୋଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "1 ଟି", B: "2 ଟି", C: "4 ଟି", D: "ଅସଂଖ୍ୟ" }, answer: "D" },
+                    { id: 24, subject: "Mathematics", text: "ଦତ୍ତ 'T' ଆକୃତିଟିର ପରିସୀମା କେତେ ହେବ?", svgDiagram: SVGS.tShape, options: { A: "40 ସେ.ମି.", B: "36 ସେ.ମି.", C: "44 ସେ.ମି.", D: "48 ସେ.ମି." }, answer: "A" },
+                    { id: 25, subject: "Mathematics", text: "48 ସେ.ମି. ଲମ୍ବର ତାରକୁ ବଙ୍କାଇ ବର୍ଗକ୍ଷେତ୍ର କଲେ କ୍ଷେତ୍ରଫଳ କେତେ?", options: { A: "48", B: "144 ବର୍ଗ ସେ.ମି.", C: "12", D: "24" }, answer: "B" },
+                    { id: 26, subject: "Mathematics", text: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି 42ର ଏକ ଗୁଣନୀୟକ ନୁହେଁ?", options: { A: "6", B: "7", C: "8", D: "14" }, answer: "C" },
+                    { id: 27, subject: "Mathematics", text: "ତିନୋଟି ଘଣ୍ଟି 10, 15, 20 ମିନିଟ୍ ବ୍ୟବଧାନରେ ବାଜନ୍ତି । ସକାଳ 8:00 ରେ ବାଜିଥିଲେ ପୁଣି କେତେବେଳେ ଏକାଠି ବାଜିବେ?", options: { A: "8:30 am", B: "9:00 am", C: "9:30 am", D: "10:00 am" }, answer: "B" },
+                    { id: 28, subject: "Mathematics", text: "2 ଘଣ୍ଟାରେ ମୋଟ କେତେ ସେକେଣ୍ଡ୍ ଥାଏ?", options: { A: "120", B: "3600", C: "7200", D: "720" }, answer: "C" },
+                    { id: 29, subject: "Mathematics", text: "5 ଜଣ ଛାତ୍ରଙ୍କ ନମ୍ବର 45, 50, 42, 48, 55 । ହାରାହାରି ନମ୍ବର କେତେ?", options: { A: "45", B: "48", C: "50", D: "46" }, answer: "B" },
+                    { id: 30, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମର ପରବର୍ତ୍ତୀ ସଂଖ୍ୟା: 10, 15, 25, 40, ?", options: { A: "50", B: "55", C: "60", D: "65" }, answer: "C" },
+                    { id: 31, subject: "Science", text: "ମଣିପୁରର 'କେଇବୁଲ ଲାମଜାଓ' ଜାତୀୟ ଉଦ୍ୟାନ କାହିଁକି ପ୍ରସିଦ୍ଧ?", options: { A: "ବାଘ ସଂରକ୍ଷଣ", B: "ଭାସମାନ ଜାତୀୟ ଉଦ୍ୟାନ ଓ ସାଙ୍ଗାଇ ହରିଣ ପାଇଁ", C: "ବନ୍ୟ ହାତୀ", D: "ପକ୍ଷୀ ଅଭୟାରଣ୍ୟ" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "କେଉଁ ଜଳଜ କୀଟ ଲାଞ୍ଜର ନଳୀ ସାହାଯ୍ୟରେ ଶ୍ବାସକ୍ରିୟା କରେ?", options: { A: "କଙ୍କି", B: "ବଗ", C: "ଜଳ ବିଛା", D: "ଜଳ ସାପ" }, answer: "C" },
+                    { id: 33, subject: "Science", text: "ଖାଦ୍ୟକୁ କାଟିବା ପାଇଁ ସମ୍ମୁଖ ଭାଗରେ ଥିବା କେଉଁ ଦାନ୍ତ ବ୍ୟବହାର ହୁଏ?", options: { A: "ଚର୍ବଣ ଦାନ୍ତ", B: "ପେଷଣ ଦାନ୍ତ", C: "କର୍ତ୍ତନ ଦାନ୍ତ", D: "ଶ୍ବାନ ଦାନ୍ତ" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "ଖାଦ୍ୟ ଚୋବାଇଲେ ପାଟିରେ ଅଧିକ କ'ଣ କ୍ଷରଣ ହୁଏ?", options: { A: "ଲାଳ", B: "ପାଚକ ରସ", C: "ପିତ୍ତ ରସ", D: "ଅମ୍ଳ" }, answer: "A" },
+                    { id: 35, subject: "Science", text: "ଲହୁଣୀକୁ ଘିଅ କଲେ ଫ୍ରିଜ୍‌ରେ ରଖିବାକୁ ପଡ଼େନାହିଁ କାହିଁକି?", options: { A: "ତାହା ଥଣ୍ଡା ହୁଏ", B: "ଜଳୀୟ ଅଂଶ ବାଷ୍ପୀଭୂତ ହୁଏ ଫଳରେ ଅଣୁଜୀବ ବଢ଼ନ୍ତି ନାହିଁ", C: "ରଙ୍ଗ ବଦଳେ", D: "ଲୁଣ ସୃଷ୍ଟି ହୁଏ" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "'ବାସ୍ତୁଶାସ୍ତ୍ର' ଘର ନିର୍ମାଣରେ ମୁଖ୍ୟତଃ କେଉଁ ଦିଗ ଉପରେ ଗୁରୁତ୍ବ ଦିଏ?", options: { A: "ସୂର୍ଯ୍ୟକିରଣ ଓ ପବନର ସର୍ବୋତ୍ତମ ବିନିଯୋଗ", B: "ବାହ୍ୟ ସୌନ୍ଦର୍ଯ୍ୟ", C: "ବିଦେଶୀ ଯନ୍ତ୍ର", D: "ବିଦ୍ୟୁତ୍ ଶକ୍ତି" }, answer: "A" },
+                    { id: 37, subject: "Science", text: "ନଦୀର ସ୍ରୋତରେ ଟରବାଇନ୍ ଘୂରାଇ କେଉଁ ଶକ୍ତି ଉତ୍ପାଦନ ହୁଏ?", options: { A: "ତାପଜ ଶକ୍ତି", B: "ବିଦ୍ୟୁତ୍ ଶକ୍ତି", C: "ସୌର ଶକ୍ତି", D: "ରାସାୟନିକ ଶକ୍ତି" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "କୋଇଲା ଓ କାଠକୁ ସ୍ବଚ୍ଛ ଶକ୍ତି କହାଯାଏ ନାହିଁ କାହିଁକି?", options: { A: "ପ୍ରଚୁର ଧୂଆଁ ଓ କ୍ଷତିକାରକ ଗ୍ୟାସ୍ ସୃଷ୍ଟି କରେ", B: "କଳା ରଙ୍ଗ", C: "ଉତ୍ତାପ ଦିଏନାହିଁ", D: "ମାଟି ତଳେ ମିଳେ" }, answer: "A" },
+                    { id: 39, subject: "Science", text: "'ଫୁଲକରୀ' ପାରମ୍ପରିକ ସିଲେଇ କଳା କେଉଁ ରାଜ୍ୟର?", options: { A: "ଓଡ଼ିଶା", B: "ରାଜସ୍ଥାନ", C: "ପଞ୍ଜାବ", D: "କାଶ୍ମୀର" }, answer: "C" },
+                    { id: 40, subject: "Science", text: "ତୁଳାରୁ ସୂତା କାଢ଼ିବା ପ୍ରକ୍ରିୟାକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ବୁଣାକାର୍ଯ୍ୟ", B: "ସ୍ପିନିଂ", C: "ବାନ୍ଧଣୀ", D: "ଏମ୍ବ୍ରୋଡେରୀ" }, answer: "B" },
+                    { id: 41, subject: "Science", text: "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି କୃତ୍ରିମ ତନ୍ତୁ?", options: { A: "ରେଶମ", B: "ଛଣପଟ", C: "ନାଇଲନ୍", D: "ପଶମ" }, answer: "C" },
+                    { id: 42, subject: "Science", text: "ସୂର୍ଯ୍ୟଙ୍କ ଉତ୍ତର ଗମନ ଓ ରବି ଫସଲ ଅମଳ ଆନନ୍ଦରେ କେଉଁ ପର୍ବ ପାଳନ ହୁଏ?", options: { A: "ମକର ସଂକ୍ରାନ୍ତି", B: "ହୋଲି", C: "ନୂଆଖାଇ", D: "ଅକ୍ଷୟ ତୃତୀୟା" }, answer: "A" },
+                    { id: 43, subject: "Science", text: "ପୃଥିବୀର ସର୍ବାଧିକ ବୃଷ୍ଟିପାତ ସ୍ଥାନ 'ମାଓସିନରାମ' କେଉଁ ରାଜ୍ୟରେ ଅଛି?", options: { A: "ଆସାମ", B: "ମେଘାଳୟ", C: "ତ୍ରିପୁରା", D: "ମଣିପୁର" }, answer: "B" },
+                    { id: 44, subject: "Science", text: "ଭାରତର କେଉଁ ଗ୍ରାମକୁ 'ପ୍ରଥମ ସୂର୍ଯ୍ୟୋଦୟର ଗ୍ରାମ' କୁହାଯାଏ?", options: { A: "କଚ୍ଛ", B: "ଅରୁଣାଚଳ ପ୍ରଦେଶର ଡଙ୍ଗ ଗ୍ରାମ", C: "ଚନ୍ଦ୍ରଗିରି", D: "କୋଚିନ୍" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "ବର୍ଷା ଋତୁରେ ସରୀସୃପମାନଙ୍କୁ ସମ୍ମାନ ଜଣାଇ କେଉଁ ପର୍ବ ପାଳନ ହୁଏ?", options: { A: "ରଥଯାତ୍ରା", B: "ଦୀପାବଳି", C: "ନାଗପଞ୍ଚମୀ", D: "ବସନ୍ତ ପଞ୍ଚମୀ" }, answer: "C" },
+                    { id: 46, subject: "Social Science", text: "ରାଜସ୍ଥାନର ଆରାବଳୀରୁ ବାହାରି କଚ୍ଛରେ ଲୁପ୍ତ ନଦୀଟି କିଏ?", options: { A: "ନର୍ମଦା", B: "କାବେରୀ", C: "ଲୁଣୀ ନଦୀ", D: "ଗୋଦାବରୀ" }, answer: "C" },
+                    { id: 47, subject: "Social Science", text: "'ଭୂପେନ୍ ହଜାରିକା ସେତୁ' କେଉଁ ନଦୀ ଉପରେ ନିର୍ମିତ?", options: { A: "ମହାନଦୀ", B: "ବ୍ରହ୍ମପୁତ୍ର ନଦୀ", C: "ଗଙ୍ଗା", D: "ଚେନାବ" }, answer: "B" },
+                    { id: 48, subject: "Social Science", text: "ରାସ୍ତାରେ ଛିଣ୍ଡିଯାଇଥିବା ବିଦ୍ୟୁତ୍ ତାର ଦେଖିଲେ କ'ଣ କରିବା ଉଚିତ?", options: { A: "ନିଜେ ଯୋଡ଼ିବା", B: "ଦୂରେଇ ରହିବା ଓ ବୟସ୍କ ବ୍ୟକ୍ତିଙ୍କୁ ଜଣାଇବା", C: "ପାଣି ଢାଳିବା", D: "ବାଲି ଢାଳିବା" }, answer: "B" },
+                    { id: 49, subject: "Social Science", text: "ବର୍ଜ୍ୟବସ୍ତୁକୁ ଓଦା ଓ ଶୁଖିଲା ଭାବେ ଅଲଗା ଡଷ୍ଟବିନ୍‌ରେ ପକାଇବାର ମୁଖ୍ୟ ଉଦ୍ଦେଶ୍ୟ କ'ଣ?", options: { A: "ରଙ୍ଗ ଦେଖି ଖୁସି ହେବା", B: "ପରିମଳ କର୍ମଚାରୀଙ୍କ କାର୍ଯ୍ୟ ସହଜ କରିବା", C: "ନଦୀରେ ଫିଙ୍ଗିବା", D: "ପରିଦର୍ଶକଙ୍କୁ ଦେଖାଇବା" }, answer: "B" },
+                    { id: 50, subject: "Social Science", text: "ଜାତୀୟ ପତାକାର କମଳା ରଙ୍ଗ କାହାର ପ୍ରତୀକ?", options: { A: "ସତ୍ୟ ଓ ଶାନ୍ତି", B: "ବିକାଶ ଓ ସମୃଦ୍ଧି", C: "ଶକ୍ତି ଓ ସାହସ", D: "କର୍ତ୍ତବ୍ୟ" }, answer: "C" },
+                    { id: 51, subject: "Social Science", text: "ଭାରତର ଜାତୀୟ ସଂକେତରେ ସାମ୍ନାରୁ କେତୋଟି ସିଂହ ଦେଖାଯାଆନ୍ତି?", options: { A: "ଦୁଇଟି", B: "ତିନୋଟି", C: "ଚାରୋଟି", D: "ପାଞ୍ଚୋଟି" }, answer: "B" },
+                    { id: 52, subject: "Social Science", text: "ଦୃଷ୍ଟିହୀନଙ୍କ ପାଇଁ ସରକାରୀ ମୋବାଇଲ୍ ଆପ୍ କେଉଁ କାର୍ଯ୍ୟରେ ସାହାଯ୍ୟ କରେ?", options: { A: "ଟ୍ରେନ୍ ଟିକେଟ୍", B: "ନୋଟ୍ ବା ମୁଦ୍ରାର ମୂଲ୍ୟ ଚିହ୍ନଟ", C: "ସଙ୍ଗୀତ", D: "କାହାଣୀ" }, answer: "B" },
+                    { id: 53, subject: "Social Science", text: "ବିଶ୍ବର ଦ୍ବିତୀୟ ଦୀର୍ଘତମ ପ୍ରାଚୀର କେଉଁ ଦୁର୍ଗରେ ଅଛି?", options: { A: "ଲାଲ୍ କିଲ୍ଲା", B: "ଗୋଲକୁଣ୍ଡା", C: "କୁମ୍ଭଲଗଡ଼ ଦୁର୍ଗ", D: "ଆମେର୍" }, answer: "C" },
+                    { id: 54, subject: "Social Science", text: "ଭାରତର ପ୍ରଥମ ଜୈବିକ ରାଜ୍ୟ କିଏ?", options: { A: "ଓଡ଼ିଶା", B: "ପଞ୍ଜାବ", C: "କେରଳ", D: "ସିକିମ୍" }, answer: "D" },
+                    { id: 55, subject: "Social Science", text: "ଅରୁଣାଚଳ ପ୍ରଦେଶର କେଉଁ ଜନଜାତି ଏକତ୍ର ଧାନ ଓ ମାଛ ଚାଷ କରନ୍ତି?", options: { A: "ଅପାତାନୀ", B: "ସାନ୍ତାଳ", C: "ଭିଲ୍", D: "ମୁଣ୍ଡା" }, answer: "A" },
+                    { id: 56, subject: "Social Science", text: "ଗେଣ୍ଡୁ ଫୁଲ ମୂଳତଃ କେଉଁ ଦେଶରୁ ଭାରତ ଆସିଥିଲା?", options: { A: "ଇଂଲଣ୍ଡ", B: "ମେକ୍ସିକୋ", C: "ଜାପାନ", D: "ଶ୍ରୀଲଙ୍କା" }, answer: "B" },
+                    { id: 57, subject: "Social Science", text: "ଶୂନ (0) ର ଆବିଷ୍କାର ସର୍ବପ୍ରଥମେ କେଉଁ ଦେଶରେ ହୋଇଥିଲା?", options: { A: "ଚୀନ୍", B: "ଆମେରିକା", C: "ଭାରତ", D: "ଇଜିପ୍ଟ" }, answer: "C" },
+                    { id: 58, subject: "Social Science", text: "ଆନ୍ତର୍ଜାତୀୟ ଯୋଗ ଦିବସ କେବେ ପାଳନ ହୁଏ?", options: { A: "ଜୁନ୍ 21", B: "ଅଗଷ୍ଟ 15", C: "ସେପ୍ଟେମ୍ବର 5", D: "ଜାନୁଆରୀ 26" }, answer: "A" },
+                    { id: 59, subject: "Social Science", text: "ଭାରତର ସ୍ଥାନ ଚିହ୍ନଟ ପାଇଁ 10 ଅଙ୍କ ବିଶିଷ୍ଟ ଡିଜିଟାଲ୍ କୋଡ୍‌କୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ଆଧାର", B: "ପିନ୍", C: "ଡିଜିପିନ୍", D: "ବାର୍ କୋଡ୍" }, answer: "C" },
+                    { id: 60, subject: "Social Science", text: "ଏକକ ପଥର ଖୋଦେଇ 'କୈଳାସନାଥ ମନ୍ଦିର' କେଉଁଠାରେ ଅଛି?", options: { A: "ତଞ୍ଜାଭୁର୍", B: "କୋଣାର୍କ", C: "ଏଲୋରା", D: "ଖଜୁରାହୋ" }, answer: "C" }
+                ]
+            },
+            {
+                setNumber: 5,
+                title: "SET-5",
+                passage: "The Sun is a huge ball of hot, glowing gases at the center of our solar system. It provides light and heat to all the planets, including Earth. Without the Sun, life on Earth would not be possible because it would be too cold and completely dark. The Sun is so large that more than a million Earths could fit inside it! It is mainly made up of two gases called hydrogen and helium.",
+                questions: [
+                    { id: 1, subject: "English", text: "Where is the Sun located?", options: { A: "At the edge of the galaxy", B: "At the center of our solar system", C: "Right next to the Earth", D: "Inside the moon" }, answer: "B" },
+                    { id: 2, subject: "English", text: "What is the Sun mainly made up of?", options: { A: "Rocks and dust", B: "Water and ice", C: "Hydrogen and helium", D: "Oxygen and carbon dioxide" }, answer: "C" },
+                    { id: 3, subject: "English", text: "How many Earths could fit inside the Sun?", options: { A: "Exactly one hundred", B: "About one thousand", C: "More than a million", D: "Less than fifty" }, answer: "C" },
+                    { id: 4, subject: "English", text: "What is the meaning of \"huge\" in the passage?", options: { A: "Very cold", B: "Very large", C: "Very bright", D: "Very small" }, answer: "B" },
+                    { id: 5, subject: "English", text: "In the poem \"Clouds\", what are the clouds compared to?", options: { A: "White horses", B: "White sheep", C: "Cotton balls", D: "Snowflakes" }, answer: "B" },
+                    { id: 6, subject: "English", text: "In \"The Longest Story\", what did the king promise?", options: { A: "Half of his kingdom", B: "A bag of gold coins", C: "The chance to marry his daughter", D: "A magical sword" }, answer: "C" },
+                    { id: 7, subject: "English", text: "In \"The Frog and the Crow\", where did the proud frog live?", options: { A: "In a deep well", B: "In a large pond", C: "Under a banyan tree", D: "In a river" }, answer: "B" },
+                    { id: 8, subject: "English", text: "In \"Together We Can\", who builds a house using bricks and cement?", options: { A: "A blacksmith", B: "A merchant", C: "A mason", D: "A carpenter" }, answer: "C" },
+                    { id: 9, subject: "English", text: "I ___ T.V. yesterday when the doorbell rang.", options: { A: "am watching", B: "watches", C: "was watching", D: "were watching" }, answer: "C" },
+                    { id: 10, subject: "English", text: "The naughty monkey jumped ___ the deep river.", options: { A: "into", B: "on", C: "up", D: "with" }, answer: "A" },
+                    { id: 11, subject: "English", text: "This beautiful pink dress belongs to my sister. It is ___.", options: { A: "his", B: "hers", C: "mine", D: "theirs" }, answer: "B" },
+                    { id: 12, subject: "English", text: "The boys have ___ to the market.", options: { A: "go", B: "goes", C: "went", D: "gone" }, answer: "D" },
+                    { id: 13, subject: "English", text: "What sound does a bee make?", options: { A: "Roars", B: "Quacks", C: "Buzzes", D: "Chirps" }, answer: "C" },
+                    { id: 14, subject: "English", text: "Find the correctly spelt word:", options: { A: "Catle", B: "Cattle", C: "Cattel", D: "Katle" }, answer: "B" },
+                    { id: 15, subject: "English", text: "Join \"rain\" and \"coat\" to make a compound word:", options: { A: "Coatrain", B: "Rainingcoat", C: "Raincoat", D: "Rainycoat" }, answer: "C" },
+                    { id: 16, subject: "Mathematics", text: "7, 0, 4, 9, 2 ଅଙ୍କଗୁଡ଼ିକୁ ଥରେ ବ୍ୟବହାର କରି ଗଠିତ 5 ଅଙ୍କ ବିଶିଷ୍ଟ ବୃହତ୍ତମ ସଂଖ୍ୟା?", options: { A: "97420", B: "97402", C: "97240", D: "94720" }, answer: "A" },
+                    { id: 17, subject: "Mathematics", text: "ଗୋଟିଏ ବହିର ମୂଲ୍ୟ 45 ଟଙ୍କା । 15 ଟି ବହିର ମୂଲ୍ୟ କେତେ?", options: { A: "650", B: "675 ଟଙ୍କା", C: "700", D: "625" }, answer: "B" },
+                    { id: 18, subject: "Mathematics", text: "36490 ରେ 6 ର ସ୍ଥାନୀୟ ମାନ ଓ 4 ର ସାଂଖ୍ୟକ ମାନର ଯୋଗଫଳ କେତେ?", options: { A: "6040", B: "6400", C: "6004", D: "604" }, answer: "C" },
+                    { id: 19, subject: "Mathematics", text: "ସରଳ କର: 1/2 + 1/4 - 1/2 = ?", options: { A: "1", B: "1/2", C: "1/4", D: "0" }, answer: "C" },
+                    { id: 20, subject: "Mathematics", text: "45/1000 କୁ ଦଶମିକରେ ପ୍ରକାଶ କଲେ କେତେ ହେବ?", options: { A: "0.45", B: "0.045", C: "4.5", D: "0.0045" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "90° ଠାରୁ ବଡ଼ ଓ 180° ଠାରୁ ଛୋଟ କୋଣକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ସୂକ୍ଷ୍ମକୋଣ", B: "ସମକୋଣ", C: "ସ୍ଥୂଳକୋଣ", D: "ସରଳକୋଣ" }, answer: "C" },
+                    { id: 22, subject: "Mathematics", text: "ଗୋଟିଏ ଗୁଡ଼ି ଆକୃତିର କେତୋଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "0", B: "1", C: "2", D: "4" }, answer: "B" },
+                    { id: 23, subject: "Mathematics", text: "ଆୟତକ୍ଷେତ୍ରର ପରିସୀମା 100 ସେ.ମି., ଦୈର୍ଘ୍ୟ 30 ସେ.ମି. ହେଲେ କ୍ଷେତ୍ରଫଳ କେତେ?", options: { A: "600", B: "1200", C: "800", D: "400" }, answer: "A" },
+                    { id: 24, subject: "Mathematics", text: "25 ମି × 15 ମି ପଡ଼ିଆ ବାହାରେ 2 ମି ଚଉଡ଼ା ରାସ୍ତା ଅଛି । ରାସ୍ତାର କ୍ଷେତ୍ରଫଳ କେତେ?", options: { A: "176 ବର୍ଗ ମି", B: "160", C: "156", D: "184" }, answer: "A" },
+                    { id: 25, subject: "Mathematics", text: "କେଉଁ କ୍ଷୁଦ୍ରତମ ସଂଖ୍ୟା 15, 20 ଏବଂ 25 ଦ୍ବାରା ବିଭାଜ୍ୟ?", options: { A: "150", B: "200", C: "300", D: "600" }, answer: "C" },
+                    { id: 26, subject: "Mathematics", text: "12 ର ସମସ୍ତ ଗୁଣନୀୟକମାନଙ୍କର ସମଷ୍ଟି କେତେ?", options: { A: "24", B: "28", C: "16", D: "30" }, answer: "B" },
+                    { id: 27, subject: "Mathematics", text: "4 ଘଣ୍ଟା 45 ମିନିଟ୍ କେତେ ମିନିଟ୍ ସହ ସମାନ?", options: { A: "245", B: "285", C: "445", D: "265" }, answer: "B" },
+                    { id: 28, subject: "Mathematics", text: "ଜାନୁଆରୀ 1 ସୋମବାର ହେଲେ 15 ତାରିଖ କେଉଁ ବାର?", options: { A: "ରବିବାର", B: "ସୋମବାର", C: "ମଙ୍ଗଳବାର", D: "ବୁଧବାର" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମ: 5, 10, 20, 40, ?", options: { A: "60", B: "80", C: "100", D: "50" }, answer: "B" },
+                    { id: 30, subject: "Mathematics", text: "1200 ସେଓକୁ 24 ଟି ଲେଖାଏଁ ପ୍ୟାକ୍ କଲେ କେତୋଟି ବାକ୍ସ ଲାଗିବ?", options: { A: "50", B: "40", C: "60", D: "48" }, answer: "A" },
+                    { id: 31, subject: "Science", text: "ଜଳକୁ ଘନୀଭୂତ କଲେ ତାହା କେଉଁ ଅବସ୍ଥାକୁ ପରିବର୍ତ୍ତିତ ହୁଏ?", options: { A: "କଠିନ", B: "ଗ୍ୟାସୀୟ", C: "ବାଷ୍ପୀୟ", D: "ତରଳ" }, answer: "D" },
+                    { id: 32, subject: "Science", text: "ଗ୍ରୀଷ୍ମ ଋତୁରେ ପୋଖରୀ ଜଳ ଶୁଖିବାର ମୁଖ୍ୟ ପ୍ରକ୍ରିୟା କ'ଣ?", options: { A: "ଘନୀଭବନ", B: "ବାଷ୍ପୀକରଣ", C: "ଜଳ ନିଷ୍କାସନ", D: "ତରଳୀକରଣ" }, answer: "B" },
+                    { id: 33, subject: "Science", text: "ଭୂତଳ ଜଳସ୍ତର ବୃଦ୍ଧିର ସବୁଠାରୁ ସହଜ ଉପାୟ କ'ଣ?", options: { A: "କୋଠା ନିର୍ମାଣ", B: "ସିମେଣ୍ଟ ରାସ୍ତା", C: "ସୋକ୍‌ପିଟ୍ ଓ ବୃକ୍ଷରୋପଣ", D: "ଜଳାଶୟ ପୋତିବା" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "ଖାଦ୍ୟକୁ 'ଗୁଣ୍ଡ' କରିବାରେ କେଉଁ ଦାନ୍ତ ସାହାଯ୍ୟ କରେ?", options: { A: "କର୍ତ୍ତନ", B: "ଶ୍ବାନ", C: "ପେଷଣ", D: "ଚର୍ବଣ" }, answer: "D" },
+                    { id: 35, subject: "Science", text: "ଟମାଟୋ ଓ ଆମ୍ବକୁ ଖରାରେ ଶୁଖାଇ ସଂରକ୍ଷଣ କରିବାର ଉଦ୍ଦେଶ୍ୟ କ'ଣ?", options: { A: "କଠିନ କରିବା", B: "ଜଳୀୟ ଅଂଶ ଦୂର କରି ଅଣୁଜୀବ ବୃଦ୍ଧି ରୋକିବା", C: "ରଙ୍ଗ ବଢ଼ାଇବା", D: "ତେଲ ସୃଷ୍ଟି" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ସୂର୍ଯ୍ୟ କେତେ ସମୟରେ ବର୍ଷସାରାର ଶକ୍ତି ଠାରୁ ଅଧିକ ଶକ୍ତି ଦିଅନ୍ତି?", options: { A: "କିଛି ମିନିଟ୍", B: "ଗୋଟିଏ ଘଣ୍ଟାରେ", C: "ଦିନରେ", D: "ସପ୍ତାହରେ" }, answer: "B" },
+                    { id: 37, subject: "Science", text: "କୋଚିନ୍ ବିମାନ ବନ୍ଦର କାହିଁକି ବିଶ୍ବରେ ସ୍ବତନ୍ତ୍ର?", options: { A: "ସୌରଶକ୍ତି ଦ୍ବାରା ପରିଚାଳିତ ପ୍ରଥମ ବିମାନ ବନ୍ଦର", B: "ସମୁଦ୍ର ଭିତରେ ନିର୍ମିତ", C: "ପବନ ଶକ୍ତି", D: "ସର୍ବବୃହତ୍" }, answer: "A" },
+                    { id: 38, subject: "Science", text: "'ବାସ୍ତୁଶାସ୍ତ୍ର' କିପରି ଶକ୍ତି ସଂରକ୍ଷଣରେ ସହାୟକ ହୁଏ?", options: { A: "ରଙ୍ଗ ଉଜ୍ଜ୍ବଳ ରହେ", B: "ଘରକୁ ଆଲୋକିତ ଓ ଉତ୍ତମ ବାୟୁ ଚଳାଚଳ କରାଏ", C: "ବିଦ୍ୟୁତ୍ ଯନ୍ତ୍ର", D: "ଶବ୍ଦଶୂନ୍ୟ" }, answer: "B" },
+                    { id: 39, subject: "Science", text: "କାଗଜ ଚକ୍ରି ଧରି ଦୌଡ଼ିଲେ କେଉଁ ଶକ୍ତି ପ୍ରଭାବରେ ଘୂରେ?", options: { A: "ତାପ ଶକ୍ତି", B: "ସୌର ଶକ୍ତି", C: "ବାୟୁର ଗତିଶୀଳ ଶକ୍ତି", D: "ମାଧ୍ୟାକର୍ଷଣ" }, answer: "C" },
+                    { id: 40, subject: "Science", text: "କପଡ଼ାର ମଝିରୁ ଗୋଟିଏ ସୂତା ଛିଣ୍ଡିଗଲେ କି ପ୍ରଭାବ ପଡ଼େ?", options: { A: "ରଙ୍ଗ ବଦଳେ", B: "ମଜଭୁତ ହୁଏ", C: "କପଡ଼ାର ସଂରଚନା ଦୁର୍ବଳ ହୋଇଯାଏ", D: "କିଛି ହୁଏନାହିଁ" }, answer: "C" },
+                    { id: 41, subject: "Science", text: "ତାମିଲନାଡୁର ପ୍ରସିଦ୍ଧ ପାରମ୍ପରିକ ସିଲେଇ କଳାର ନାମ କ'ଣ?", options: { A: "ଟୋଡା", B: "ଚିକନ୍‌କାରୀ", C: "ଗୋଟା", D: "ଫୁଲକରୀ" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "କେଉଁ ପକ୍ଷୀ ପତ୍ରର ଧାରକୁ ସିଲେଇ କରି ବସା କରେ?", options: { A: "ହାଡ଼ଗିଳା", B: "ଦରଜୀ ପକ୍ଷୀ", C: "ବାୟା", D: "କାଠ ହଣା" }, answer: "B" },
+                    { id: 43, subject: "Science", text: "ଲଦାଖର ଛେଳି ଲୋମରୁ ବୁଣାଯାଉଥିବା ପ୍ରସିଦ୍ଧ ଶାଲ୍‌?", options: { A: "କାନ୍ଥା", B: "ପଶ୍ମିନା ଶାଲ୍", C: "ଇକତ", D: "ପଟୋଲା" }, answer: "B" },
+                    { id: 44, subject: "Science", text: "ନୂଆ ଧାନ ଅମଳର ଆନନ୍ଦରେ ଓଡ଼ିଶାରେ କେଉଁ ପର୍ବ ପାଳନ ହୁଏ?", options: { A: "ଅକ୍ଷୟ ତୃତୀୟା", B: "ମକର ସଂକ୍ରାନ୍ତି", C: "ନୂଆଖାଇ", D: "ଦଶହରା" }, answer: "C" },
+                    { id: 45, subject: "Science", text: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ ଯୋଗୁଁ କ'ଣ ହୁଏ?", options: { A: "ଋତୁ ପରିବର୍ତ୍ତନ", B: "ଦିନ ଏବଂ ରାତି", C: "ଜୁଆର", D: "ଉତ୍ତାପ" }, answer: "B" },
+                    { id: 46, subject: "Social Science", text: "ବଙ୍ଗୋପସାଗରରେ ପଡ଼ିଥିବା ଓଡ଼ିଶାର ଦୀର୍ଘତମ ନଦୀ?", options: { A: "ସୁବର୍ଣ୍ଣରେଖା", B: "ବ୍ରାହ୍ମଣୀ", C: "ବଂଶଧାରା", D: "ମହାନଦୀ" }, answer: "D" },
+                    { id: 47, subject: "Social Science", text: "ନଦୀବନ୍ଧ ନିର୍ମାଣ ଦ୍ବାରା ପରିବେଶ ଉପରେ କି ପ୍ରତିକୂଳ ପ୍ରଭାବ ପଡ଼େ?", options: { A: "ଜଳ ବିଶୁଦ୍ଧ", B: "ବାୟୁ ପ୍ରଦୂଷଣ", C: "ଜଙ୍ଗଲ ଓ ଗାଁ ଜଳମଗ୍ନ ହୋଇଯାଏ", D: "ଉର୍ବରତା ବଢ଼େ" }, answer: "C" },
+                    { id: 48, subject: "Social Science", text: "ଓଦା ଓ ଶୁଖିଲା ଆବର୍ଜନା ଅଲଗା ପକାଇଲେ କି ଲାଭ ହୁଏ?", options: { A: "ସୁନ୍ଦର ଦେଖାଯାଏ", B: "ପରିମଳ କର୍ମଚାରୀଙ୍କ କାର୍ଯ୍ୟ ସହଜ ଓ ଖତ ପ୍ରସ୍ତୁତ ହୁଏ", C: "ଜାଳିବା ସହଜ", D: "ପ୍ଲାଷ୍ଟିକ୍ ତିଆରି" }, answer: "B" },
+                    { id: 49, subject: "Social Science", text: "ରାସ୍ତାରେ ଯାନବାହନ ଚଳାଚଳର ସବୁଠାରୁ ଗୁରୁତ୍ବପୂର୍ଣ୍ଣ ନିୟମ?", options: { A: "ଦ୍ରୁତ ଗତି", B: "ଧୀର ଗତି, ସତର୍କତା ଓ ଟ୍ରାଫିକ୍ ନିୟମ ପାଳନ", C: "ପାର୍କିଂ", D: "ବିନା ହେଲମେଟ୍" }, answer: "B" },
+                    { id: 50, subject: "Social Science", text: "ଜାନୁଆରୀ 26 କୁ ସାଧାରଣତନ୍ତ୍ର ଦିବସ ରୂପେ କାହିଁକି ପାଳନ କରୁ?", options: { A: "ସମ୍ବିଧାନ ଲାଗୁ କରାଯାଇଥିଲା", B: "ମୁକ୍ତ ହେଲା", C: "ଗାନ୍ଧୀ ଜନ୍ମ", D: "ସ୍ବଚ୍ଛ ଭାରତ" }, answer: "A" },
+                    { id: 51, subject: "Social Science", text: "ଜାତୀୟ ପତାକାର ଧଳା ରଙ୍ଗ କେଉଁ ବାର୍ତ୍ତା ଦିଏ?", options: { A: "ବିକାଶ", B: "ସତ୍ୟ ଓ ଶାନ୍ତି", C: "ଶକ୍ତି", D: "କର୍ତ୍ତବ୍ୟ" }, answer: "B" },
+                    { id: 52, subject: "Social Science", text: "ପୃଥିବୀର ସବୁଠାରୁ ଆର୍ଦ୍ର ସ୍ଥାନ 'ମାଓସିନରାମ' କେଉଁ ରାଜ୍ୟରେ?", options: { A: "ତ୍ରିପୁରା", B: "ମଣିପୁର", C: "ମେଘାଳୟ", D: "ଆସାମ" }, answer: "C" },
+                    { id: 53, subject: "Social Science", text: "ମେଘାଳୟରେ କେଉଁ ସ୍ବତନ୍ତ୍ର ସେତୁ ବ୍ୟବହାର କରନ୍ତି?", options: { A: "ବାଉଁଶ ସେତୁ", B: "ଜୀବନ୍ତ ଗଛର ଚେର ନିର୍ମିତ ସେତୁ", C: "ପଥର ପୋଲ", D: "ଲୁହା ସେତୁ" }, answer: "B" },
+                    { id: 54, subject: "Social Science", text: "ଏସୀୟ ସିଂହଙ୍କ ଏକମାତ୍ର ବାସସ୍ଥଳୀ କେଉଁ ଜଙ୍ଗଲ?", options: { A: "ସୁନ୍ଦରବନ", B: "କାଜିରଙ୍ଗା", C: "ଶିମିଳିପାଳ", D: "ଗିର୍ ଜଙ୍ଗଲ" }, answer: "D" },
+                    { id: 55, subject: "Social Science", text: "ଆରବ ବ୍ୟବସାୟୀମାନେ ଗୋଲମରିଚକୁ କି ନାମ ଦେଇଥିଲେ?", options: { A: "କଳାସୁନା", B: "କଳାମସଲା", C: "କଳାମୋତି", D: "କଳାହୀରା" }, answer: "A" },
+                    { id: 56, subject: "Social Science", text: "'ଡିଜିପିନ୍' କୋଡ୍ କେତେ ଅଙ୍କ ବିଶିଷ୍ଟ?", options: { A: "4 ଅଙ୍କ", B: "6 ଅଙ୍କ", C: "10 ଅଙ୍କ", D: "12 ଅଙ୍କ" }, answer: "C" },
+                    { id: 57, subject: "Social Science", text: "ଓଡ଼ିଶାର ସବୁଠୁ ବଡ଼ ଲୁଣି ପାଣି ହ୍ରଦ?", options: { A: "କାଞ୍ଜିଆ", B: "ଚିଲିକା ହ୍ରଦ", C: "ଅଂଶୁପା", D: "ପୁଲିକାଟ" }, answer: "B" },
+                    { id: 58, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ର ଅର୍ଥ କ'ଣ?", options: { A: "ଭାରତ ପରିବାର", B: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର", C: "ପ୍ରତିଯୋଗିତା", D: "ବର୍ଜନ" }, answer: "B" },
+                    { id: 59, subject: "Social Science", text: "ଖଣି ଓ ନିର୍ମାଣ ଶ୍ରମିକମାନେ ସବୁଠୁ ଜରୁରୀ ନିରାପତ୍ତା ବ୍ୟବସ୍ଥା କ'ଣ ନିଅନ୍ତି?", options: { A: "ମୁଣ୍ଡରେ ହେଲମେଟ୍ ପିନ୍ଧିଥାନ୍ତି", B: "ରଙ୍ଗୀନ ପୋଷାକ", C: "ଛାଇରେ କାମ", D: "ବିଶ୍ରାମ" }, answer: "A" },
+                    { id: 60, subject: "Social Science", text: "କାମ୍ବୋଡ଼ିଆରେ ଥିବା ବିଶ୍ବର ସବୁଠୁ ବଡ଼ ହିନ୍ଦୁ ମନ୍ଦିର?", options: { A: "ଏଲୋରା", B: "ମୀନାକ୍ଷୀ", C: "ଅଙ୍ଗକୋରୱାଟ", D: "କୋଣାର୍କ" }, answer: "C" }
+                ]
+            },
+            {
+                setNumber: 6,
+                title: "SET-6",
+                passage: "Honeybees are hard-working insects that live together in large groups called colonies. A single colony has one queen bee, thousands of worker bees, and a few male bees called drones. The worker bees fly from flower to flower to collect a sweet juice called nectar. They turn this nectar into honey and store it safely inside their hives. Honeybees are very important to nature because they help plants grow by spreading pollen.",
+                questions: [
+                    { id: 1, subject: "English", text: "What do we call a large group of honeybees living together?", options: { A: "A flock", B: "A herd", C: "A colony", D: "A swarm" }, answer: "C" },
+                    { id: 2, subject: "English", text: "What do the worker bees collect from the flowers?", options: { A: "Honey", B: "Nectar", C: "Water", D: "Wax" }, answer: "B" },
+                    { id: 3, subject: "English", text: "Who makes up the largest number of bees in a hive?", options: { A: "The queen bees", B: "The drone bees", C: "The worker bees", D: "The baby bees" }, answer: "C" },
+                    { id: 4, subject: "English", text: "Find the exact opposite of \"sweet\":", options: { A: "Tasty", B: "Bitter", C: "Soft", D: "Sticky" }, answer: "B" },
+                    { id: 5, subject: "English", text: "In \"A Mug for Mahatma\", what was the donated mug made of?", options: { A: "Gold", B: "Silver", C: "Aluminium", D: "Plastic" }, answer: "C" },
+                    { id: 6, subject: "English", text: "In the poem \"Rain\", where does the rain NOT fall?", options: { A: "On the field", B: "On the tree", C: "On the umbrellas", D: "On the child" }, answer: "D" },
+                    { id: 7, subject: "English", text: "How many players make up a Basketball team on the court?", options: { A: "5 players", B: "7 players", C: "11 players", D: "15 players" }, answer: "A" },
+                    { id: 8, subject: "English", text: "In \"The Old Stag\", why was the stag sad looking at his reflection?", options: { A: "Saw a hunter", B: "Horns too heavy", C: "Ashamed of his thin and ugly legs", D: "Growing old" }, answer: "C" },
+                    { id: 9, subject: "English", text: "___ sun shines brightly in the sky.", options: { A: "A", B: "An", C: "The", D: "Some" }, answer: "C" },
+                    { id: 10, subject: "English", text: "The clever farmer ___ a well from his greedy neighbour.", options: { A: "buy", B: "buys", C: "bought", D: "buying" }, answer: "C" },
+                    { id: 11, subject: "English", text: "January is the ___ month of the year.", options: { A: "one", B: "first", C: "last", D: "two" }, answer: "B" },
+                    { id: 12, subject: "English", text: "What is the opposite of \"slow\"?", options: { A: "Fast", B: "Weak", C: "Tiny", D: "Dull" }, answer: "A" },
+                    { id: 13, subject: "English", text: "Add the correct suffix to \"home\" to mean \"without a home\":", options: { A: "homeful", B: "homely", C: "homeless", D: "unhome" }, answer: "C" },
+                    { id: 14, subject: "English", text: "Which letters are silent in \"night\"?", options: { A: "n", B: "i", C: "t", D: "gh" }, answer: "D" },
+                    { id: 15, subject: "English", text: "A person who makes things out of iron is called a:", options: { A: "Goldsmith", B: "Blacksmith", C: "Cobbler", D: "Carpenter" }, answer: "B" },
+                    { id: 16, subject: "Mathematics", text: "3 ଅଙ୍କ ବିଶିଷ୍ଟ ବୃହତ୍ତମ ଓ 4 ଅଙ୍କ ବିଶିଷ୍ଟ କ୍ଷୁଦ୍ରତମ ସଂଖ୍ୟାର ଯୋଗଫଳ?", options: { A: "1999", B: "1099", C: "1990", D: "9991" }, answer: "A" },
+                    { id: 17, subject: "Mathematics", text: "2/5 ର ସମତୁଲ୍ୟ ଭଗ୍ନାଂଶ କେଉଁଟି?", options: { A: "4/10", B: "6/12", C: "4/5", D: "2/10" }, answer: "A" },
+                    { id: 18, subject: "Mathematics", text: "1 କି.ଗ୍ରା. ଚିନିର ମୂଲ୍ୟ 42.50 ହେଲେ 4 କି.ଗ୍ରା. ର ମୂଲ୍ୟ କେତେ?", options: { A: "160", B: "168", C: "170 ଟଙ୍କା", D: "175" }, answer: "C" },
+                    { id: 19, subject: "Mathematics", text: "ଗୋଟିଏ ଘନାକାର ବସ୍ତୁର ସର୍ବମୋଟ କେତୋଟି ପୃଷ୍ଠ ଥାଏ?", options: { A: "4 ଟି", B: "6 ଟି", C: "8 ଟି", D: "12 ଟି" }, answer: "B" },
+                    { id: 20, subject: "Mathematics", text: "ସମକୋଣୀ ତ୍ରିଭୁଜର ଗୋଟିଏ ସୂକ୍ଷ୍ମକୋଣ 40° ହେଲେ ଅନ୍ୟଟି କେତେ?", options: { A: "40°", B: "50°", C: "60°", D: "140°" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଦତ୍ତ ପାହାଚ ଆକୃତିର ପରିସୀମା କେତେ ହେବ?", svgDiagram: SVGS.steppedPolygon, options: { A: "12 ସେ.ମି.", B: "18 ସେ.ମି.", C: "24 ସେ.ମି.", D: "36 ସେ.ମି." }, answer: "C" },
+                    { id: 22, subject: "Mathematics", text: "ବର୍ଗକ୍ଷେତ୍ରର ପରିସୀମା 64 ସେ.ମି. ହେଲେ କ୍ଷେତ୍ରଫଳ କେତେ?", options: { A: "128", B: "256", C: "64", D: "512" }, answer: "B" },
+                    { id: 23, subject: "Mathematics", text: "10 ଏବଂ 50 ମଧ୍ୟରେ 12 ର କେତୋଟି ଗୁଣିତକ ଅଛି?", options: { A: "3 ଟି", B: "4 ଟି", C: "5 ଟି", D: "2 ଟି" }, answer: "B" },
+                    { id: 24, subject: "Mathematics", text: "କେଉଁଟି ଯମଜ ମୌଳିକ ସଂଖ୍ୟା ଯୋଡ଼ି?", options: { A: "(3, 5)", B: "(5, 9)", C: "(7, 11)", D: "(11, 15)" }, answer: "A" },
+                    { id: 25, subject: "Mathematics", text: "ରବି 6:45 ରୁ 8:30 ପର୍ଯ୍ୟନ୍ତ ପଢ଼ିଲା । ମୋଟ କେତେ ସମୟ ପଢ଼ିଲା?", options: { A: "1 ଘଣ୍ଟା 15 ମିନିଟ୍", B: "2 ଘଣ୍ଟା 45 ମିନିଟ୍", C: "1 ଘଣ୍ଟା 45 ମିନିଟ୍", D: "1 ଘଣ୍ଟା 30 ମିନିଟ୍" }, answer: "C" },
+                    { id: 26, subject: "Mathematics", text: "ସାଧାରଣ ବର୍ଷରେ କେତୋଟି ସପ୍ତାହ ଓ କେତେ ଦିନ ଥାଏ?", options: { A: "52 ସପ୍ତାହ 1 ଦିନ", B: "52 ସପ୍ତାହ 2 ଦିନ", C: "51 ସପ୍ତାହ 1 ଦିନ", D: "53 ସପ୍ତାହ" }, answer: "A" },
+                    { id: 27, subject: "Mathematics", text: "5.1 - 2.45 = ?", options: { A: "3.35", B: "2.65", C: "2.55", D: "3.65" }, answer: "B" },
+                    { id: 28, subject: "Mathematics", text: "120 ସେ.ମି. ବାଉଁଶର 1/4 ଅଂଶ ନାଲି ରଙ୍ଗ ଦିଆଗଲା । ନାଲି ଅଂଶର ଲମ୍ବ?", options: { A: "40", B: "30 ସେ.ମି.", C: "60", D: "90" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମ: 3, 6, 12, 24, ?", options: { A: "36", B: "30", C: "48", D: "42" }, answer: "C" },
+                    { id: 30, subject: "Mathematics", text: "5 ବସ୍ତା ଚାଉଳ 125 କି.ଗ୍ରା. ହେଲେ 8 ବସ୍ତା କେତେ?", options: { A: "160", B: "175", C: "225", D: "200 କି.ଗ୍ରା." }, answer: "D" },
+                    { id: 31, subject: "Science", text: "ଖରାଦିନେ ନଦୀ ଓ ପୋଖରୀ ଜଳ କେଉଁ ପ୍ରକ୍ରିୟାରେ ବାଷ୍ପ ହୁଏ?", options: { A: "ଘନୀଭବନ", B: "ବାଷ୍ପୀକରଣ", C: "ତରଳୀକରଣ", D: "ଅବକ୍ଷେପଣ" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "ଅଣୁଜୀବମାନେ କେଉଁ ପରିବେଶରେ ଦ୍ରୁତ ବଢ଼ନ୍ତି?", options: { A: "ଅତ୍ୟଧିକ ଉତ୍ତାପ", B: "ଆର୍ଦ୍ରତା, ବାୟୁ ଓ ଉପଯୁକ୍ତ ତାପମାତ୍ରା", C: "ବରଫ ଥଣ୍ଡା", D: "ଲୁଣ ଓ ତେଲ" }, answer: "B" },
+                    { id: 33, subject: "Science", text: "ଇଡ୍‌ଲି ପିଠଉ ଫୁଲାଇବାରେ କେଉଁଟି ମୁଖ୍ୟ ଭୂମିକା ନିଏ?", options: { A: "ବାୟୁରେ ଥିବା ଉପକାରୀ ଅଣୁଜୀବ", B: "ରାସାୟନିକ ପଦାର୍ଥ", C: "ଉତ୍ତାପ", D: "ତେଲ" }, answer: "A" },
+                    { id: 34, subject: "Science", text: "ସୌର ପ୍ୟାନେଲ୍ କେଉଁ ଶକ୍ତିକୁ କେଉଁ ଶକ୍ତିରେ ରୂପାନ୍ତରିତ କରେ?", options: { A: "ଆଲୋକରୁ ରାସାୟନିକ", B: "ତାପରୁ ଗତିଜ", C: "ସୌର ଶକ୍ତିକୁ ବିଦ୍ୟୁତ୍ ଶକ୍ତିରେ", D: "ବିଦ୍ୟୁତ୍‌ରୁ ଧ୍ବନି" }, answer: "C" },
+                    { id: 35, subject: "Science", text: "କେଉଁଟି 'ସ୍ବଚ୍ଛ ଶକ୍ତି' ନୁହେଁ?", options: { A: "ପବନ କଳ", B: "ସୌର ପ୍ୟାନେଲ୍", C: "କୋଇଲା ଜାଳି ଉତ୍ପାଦିତ ଶକ୍ତି", D: "ଜଳ ଶକ୍ତି" }, answer: "C" },
+                    { id: 36, subject: "Science", text: "ରେଶମ ପୋକର ଲାର୍ଭା କେଉଁ ପତ୍ର ଖାଇ ବଞ୍ଚେ?", options: { A: "ଶାଳ", B: "ତୁତ ଗଛର ପତ୍ର", C: "ନିମ୍ବ", D: "ଆମ୍ବ" }, answer: "B" },
+                    { id: 37, subject: "Science", text: "ଦୁଇଟି ସୂତା ସେଟ୍‌କୁ ଛନ୍ଦାଛନ୍ଦି କରି କପଡ଼ା ପ୍ରସ୍ତୁତ କରିବାକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ସ୍ପିନିଂ", B: "ସିଲେଇ", C: "ବୁଣାକାର୍ଯ୍ୟ", D: "ଏମ୍ବ୍ରୋଡେରୀ" }, answer: "C" },
+                    { id: 38, subject: "Science", text: "ପୃଥିବୀରେ ଦିନ ଓ ରାତି ହେବାର କାରଣ?", options: { A: "ସୂର୍ଯ୍ୟ ଘୂର୍ଣ୍ଣନ", B: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ", C: "ବାଦଲ", D: "ଆକାର ବଦଳିବା" }, answer: "B" },
+                    { id: 39, subject: "Science", text: "କେଉଁ ପରିବର୍ତ୍ତନ ପୂର୍ବରୁ ପିମ୍ପୁଡ଼ି ଅଣ୍ଡା ବୋହି ଉଚ୍ଚ ସ୍ଥାନକୁ ଯାଆନ୍ତି?", options: { A: "ଶୀତ", B: "ବର୍ଷା ହେବାର ସମ୍ଭାବନା", C: "ସୂର୍ଯ୍ୟ କିରଣ", D: "ଭୂମିକମ୍ପ" }, answer: "B" },
+                    { id: 40, subject: "Science", text: "ଫ୍ରିଜ୍‌ରେ ଖାଦ୍ୟ ନଷ୍ଟ ନହେବାର ବୈଜ୍ଞାନିକ କାରଣ?", options: { A: "ଜଳୀୟ ଅଂଶ ଶୋଷେ", B: "ତାପମାତ୍ରା ବଢ଼ାଏ", C: "ତାପମାତ୍ରା କମାଇ ଅଣୁଜୀବ ବୃଦ୍ଧି ରୋକେ", D: "ରାସାୟନିକ ସୃଷ୍ଟି" }, answer: "C" },
+                    { id: 41, subject: "Science", text: "କେଉଁ ପକ୍ଷୀ ଥଣ୍ଟକୁ ଛୁଞ୍ଚି ପରି ବ୍ୟବହାର କରି ବସା ସିଲେଇ କରେ?", options: { A: "ବାୟା", B: "ଦରଜୀ ପକ୍ଷୀ", C: "କାଠ ହଣା", D: "ମାଛରଙ୍କା" }, answer: "B" },
+                    { id: 42, subject: "Science", text: "ବିଦ୍ୟୁତ୍ ସଞ୍ଚୟ ପାଇଁ କେଉଁ ବଲ୍‌ବ୍ ବ୍ୟବହାର କରିବା ଉଚିତ?", options: { A: "ରଙ୍ଗୀନ", B: "ହାଲୋଜେନ୍", C: "ଏଲ.ଇ.ଡି. ବଲ୍‌ବ୍", D: "ଇନ୍‌କାଣ୍ଡେସେଣ୍ଟ୍" }, answer: "C" },
+                    { id: 43, subject: "Science", text: "ବରଫ ଖଣ୍ଡ ଉତ୍ତାପ ଗ୍ରହଣ କରି ପ୍ରଥମେ କେଉଁ ଅବସ୍ଥାକୁ ଯାଏ?", options: { A: "ବାଷ୍ପୀୟ", B: "ତରଳ ଅବସ୍ଥା", C: "କଠିନ", D: "ପ୍ଲାଜମା" }, answer: "B" },
+                    { id: 44, subject: "Science", text: "କୃତ୍ରିମ ତନ୍ତୁ ଗୋଷ୍ଠୀଟି କେଉଁଟି?", options: { A: "ତୁଳା ଓ ଝୋଟ", B: "ପଶମ ଓ ରେଶମ", C: "ନାଇଲନ୍ ଏବଂ ପଲିଷ୍ଟର", D: "ବାଉଁଶ ଓ ଛଣପଟ" }, answer: "C" },
+                    { id: 45, subject: "Science", text: "ପୃଥିବୀରେ ଶକ୍ତିର ମୂଳ ଉତ୍ସ କିଏ?", options: { A: "କୋଇଲା", B: "ଜଳ", C: "ସୂର୍ଯ୍ୟ", D: "ପବନ" }, answer: "C" },
+                    { id: 46, subject: "Social Science", text: "ନଦୀ ଜଳ ଶେଷରେ କେଉଁଠାରେ ମିଶିଥାଏ?", options: { A: "ସମତଳ ଭୂମି", B: "ପର୍ବତ", C: "ସମୁଦ୍ର କିମ୍ବା ମହାସାଗର", D: "ମରୁଭୂମି" }, answer: "C" },
+                    { id: 47, subject: "Social Science", text: "ବିଦ୍ୟାଳୟ ଫାଟକ ଆଗରେ ଗାଡ଼ିଚାଳକମାନେ କ'ଣ କରିବା ଉଚିତ?", options: { A: "ଦ୍ରୁତ ଗତି", B: "ବାରମ୍ବାର ହର୍ଣ୍ଣ", C: "ଧୀର ଗତି, ସତର୍କତା ଓ ଟ୍ରାଫିକ୍ ନିୟମ ପାଳନ", D: "ପାର୍କିଂ" }, answer: "C" },
+                    { id: 48, subject: "Social Science", text: "ପୁରୁଣା ଖବରକାଗଜ କବାଡ଼ିଆକୁ କାହିଁକି ଦିଆଯାଏ?", options: { A: "ଜାଳେଣି", B: "ପୁନଃଚକ୍ରଣ କରିବା ପାଇଁ", C: "ନଦୀରେ ମିଶାଇବା", D: "ପୋତିବା" }, answer: "B" },
+                    { id: 49, subject: "Social Science", text: "ଜାତୀୟ ପତାକାର ଧଳା ରଙ୍ଗ କେଉଁ ବାର୍ତ୍ତା ଦିଏ?", options: { A: "ଶକ୍ତି", B: "ବିକାଶ", C: "ସତ୍ୟ ଏବଂ ଶାନ୍ତିର", D: "ବଳିଦାନ" }, answer: "C" },
+                    { id: 50, subject: "Social Science", text: "ଦୃଷ୍ଟିହୀନଙ୍କ ପାଇଁ ଭାରତୀୟ ନୋଟ୍‌ରେ କେଉଁ ବ୍ୟବସ୍ଥା ରହିଛି?", options: { A: "ବଡ଼ ଫଟୋ", B: "ଉପରକୁ ଉଠିଥିବା ଛାପାଚିହ୍ନ", C: "ସମାନ ଆକାର", D: "ସୁଗନ୍ଧ" }, answer: "B" },
+                    { id: 51, subject: "Social Science", text: "ସୁନ୍ଦରବନର ହେନ୍ତାଳ ଗଛର ଚେର ମାଟି ଉପରକୁ ବାହାରିଥାଏ କାହିଁକି?", options: { A: "ଉଡ଼ିଯିବାରୁ ରକ୍ଷା", B: "ସନ୍ତସନ୍ତିଆ ଓ ଲୁଣିଆ ଜଳରେ ଶ୍ବାସକ୍ରିୟା ପାଇଁ", C: "ଆକ୍ରମଣ ରୋକିବା", D: "ଜଳ ସଞ୍ଚୟ" }, answer: "B" },
+                    { id: 52, subject: "Social Science", text: "ଏକତ୍ର ଧାନ ଓ ମାଛ ଚାଷ କେଉଁ ଜନଜାତିର ବିଶେଷତ୍ବ?", options: { A: "ଭିଲ୍", B: "ସାନ୍ତାଳ", C: "ଅପାତାନୀ ଜନଜାତି", D: "ଗଣ୍ଡ" }, answer: "C" },
+                    { id: 53, subject: "Social Science", text: "ପଶ୍ଚିମଘାଟର 'ସିଂହ ଲାଞ୍ଜିଆ' ପ୍ରକୃତରେ କିଏ?", options: { A: "ଏକ ପ୍ରକାରର ମାଙ୍କଡ଼", B: "ବାଘ", C: "ପକ୍ଷୀ", D: "ହରିଣ" }, answer: "A" },
+                    { id: 54, subject: "Social Science", text: "ନୂଆ ଧାନ ଅମଳରେ ଓଡ଼ିଶାରେ କେଉଁ ଗଣପର୍ବ ପାଳନ ହୁଏ?", options: { A: "ଅକ୍ଷୟ ତୃତୀୟା", B: "ନୂଆଖାଇ", C: "ମକର", D: "ଦୀପାବଳି" }, answer: "B" },
+                    { id: 55, subject: "Social Science", text: "ମହାକାଶରୁ ପୃଥିବୀକୁ ଦେଖିଥିବା ପ୍ରଥମ ଭାରତୀୟ?", options: { A: "କଳ୍ପନା ଚାୱଲା", B: "ସୁନୀତା", C: "ରାକେଶ ଶର୍ମା", D: "କଲାମ" }, answer: "C" },
+                    { id: 56, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' କି ଶିକ୍ଷା ଦିଏ?", options: { A: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର", B: "ନିଜ ଦେଶ", C: "ବର୍ଜନ", D: "କଠୋର ସୀମା" }, answer: "A" },
+                    { id: 57, subject: "Social Science", text: "ବିଶ୍ବର ସର୍ବବୃହତ୍ ଡିଜିଟାଲ୍ ଦେୟ ପଦ୍ଧତି?", options: { A: "ନେଟ୍ ବ୍ୟାଙ୍କିଙ୍ଗ୍", B: "ୟୁପିଆଇ", C: "କ୍ରେଡିଟ୍ କାର୍ଡ", D: "ଇ-ମେଲ୍" }, answer: "B" },
+                    { id: 58, subject: "Social Science", text: "ଭାରତର ସର୍ବଦକ୍ଷିଣ ପ୍ରାନ୍ତ 'ଇନ୍ଦିରା ପଏଣ୍ଟ' କେଉଁଠି ଅଛି?", options: { A: "ଲାକ୍ଷାଦ୍ବୀପ", B: "ଆଣ୍ଡାମାନ ଏବଂ ନିକୋବର ଦ୍ବୀପପୁଞ୍ଜ", C: "ଶ୍ରୀଲଙ୍କା", D: "ମାଲଦୀପ" }, answer: "B" },
+                    { id: 59, subject: "Social Science", text: "'ଚେସ୍' ଓ 'ସାପସିଡ଼ି' ଖେଳ କେଉଁ ଦେଶରେ ଉଦ୍ଭାବନ ହୋଇଥିଲା?", options: { A: "ଆମେରିକା", B: "ଇଂଲଣ୍ଡ", C: "ଭାରତ", D: "ଚୀନ୍" }, answer: "C" },
+                    { id: 60, subject: "Social Science", text: "ଗୋଲାପୀ ଷ୍ଟାର୍‌ଲିଙ୍ଗ୍ ପକ୍ଷୀମାନେ ପ୍ରମାଣିତ କରନ୍ତି ଯେ—", options: { A: "ବାଟ ଭୁଲନ୍ତି", B: "ପ୍ରକୃତି ଓ ପଶୁପକ୍ଷୀଙ୍କ ପାଇଁ କୌଣସି ସୀମାରେଖା ନାହିଁ", C: "ଖରାଦିନେ ଆସନ୍ତି", D: "ଯୁଦ୍ଧ କରନ୍ତି" }, answer: "B" }
+                ]
+            },
+            {
+                setNumber: 7,
+                title: "SET-7",
+                passage: "The Olympic Games are considered the world's biggest sporting event, held every four years. Thousands of athletes from over 200 countries participate in a variety of sports. The Games are divided into the Summer and Winter Olympics. The famous Olympic logo has five interlocking rings of different colors: blue, yellow, black, green, and red. These rings represent the different continents of the world united by sports. The first modern Olympic Games were held in Athens, Greece, in 1896.",
+                questions: [
+                    { id: 1, subject: "English", text: "How often are the Olympic Games held?", options: { A: "Every year", B: "Every two years", C: "Every four years", D: "Every ten years" }, answer: "C" },
+                    { id: 2, subject: "English", text: "What do the five rings of the Olympic logo represent?", options: { A: "Five great athletes", B: "The continents of the world", C: "Five Greek gods", D: "Five sports" }, answer: "B" },
+                    { id: 3, subject: "English", text: "Where were the first modern Olympic Games held?", options: { A: "London", B: "Paris", C: "New Delhi", D: "Athens, Greece" }, answer: "D" },
+                    { id: 4, subject: "English", text: "What is the exact opposite of \"modern\"?", options: { A: "Ancient", B: "New", C: "Beautiful", D: "Huge" }, answer: "A" },
+                    { id: 5, subject: "English", text: "In \"Fit Body, Fit Mind\", which sport uses raiders and defenders with no equipment?", options: { A: "Football", B: "Hockey", C: "Kabaddi", D: "Badminton" }, answer: "C" },
+                    { id: 6, subject: "English", text: "In \"The Little Round Bun\", what did the bun do when it met the bear?", options: { A: "Cried for help", B: "Sang a song and rolled away", C: "Hid under a leaf", D: "Allowed bear to eat it" }, answer: "B" },
+                    { id: 7, subject: "English", text: "In \"Gone with the Scooter\", what is the rider sitting behind the driver called?", options: { A: "A pillion", B: "A racer", C: "A captain", D: "A merchant" }, answer: "A" },
+                    { id: 8, subject: "English", text: "In \"Together We Can\", who makes things made of wood?", options: { A: "Blacksmith", B: "Mason", C: "Carpenter", D: "Tailor" }, answer: "C" },
+                    { id: 9, subject: "English", text: "The farmer ___ the field yesterday evening.", options: { A: "is watering", B: "was watering", C: "were watering", D: "waters" }, answer: "B" },
+                    { id: 10, subject: "English", text: "The red bicycle belongs to him. It is ___.", options: { A: "his", B: "hers", C: "mine", D: "theirs" }, answer: "A" },
+                    { id: 11, subject: "English", text: "The naughty frog jumped ___ the deep pond.", options: { A: "over", B: "under", C: "into", D: "above" }, answer: "C" },
+                    { id: 12, subject: "English", text: "The frightened bird ___ away to a safer place.", options: { A: "fly", B: "flown", C: "flying", D: "flew" }, answer: "D" },
+                    { id: 13, subject: "English", text: "Add the correct suffix to \"hope\" to mean \"without hope\":", options: { A: "hopeful", B: "hopelessly", C: "hopeless", D: "unhope" }, answer: "C" },
+                    { id: 14, subject: "English", text: "In \"wrong\", which letter is silent?", options: { A: "r", B: "o", C: "n", D: "w" }, answer: "D" },
+                    { id: 15, subject: "English", text: "Where does a horse live?", options: { A: "Den", B: "Stable", C: "Kennel", D: "Shed" }, answer: "B" },
+                    { id: 16, subject: "Mathematics", text: "48230 ରେ 8 ର ସ୍ଥାନୀୟ ମାନ ଓ 3 ର ସ୍ଥାନୀୟ ମାନର ଯୋଗଫଳ?", options: { A: "8300", B: "8030", C: "8003", D: "830" }, answer: "B" },
+                    { id: 17, subject: "Mathematics", text: "250 ଟଙ୍କା ଦରରେ 3 ସାର୍ଟ ଓ 500 ଟଙ୍କା ଦରରେ 2 ପ୍ୟାଣ୍ଟ କିଣିଲେ ମୋଟ କେତେ?", options: { A: "1750 ଟଙ୍କା", B: "1500", C: "1250", D: "2000" }, answer: "A" },
+                    { id: 18, subject: "Mathematics", text: "12, 15 ଏବଂ 20ର ଲ.ସା.ଗୁ. ନିର୍ଣ୍ଣୟ କର ।", options: { A: "30", B: "120", C: "60", D: "45" }, answer: "C" },
+                    { id: 19, subject: "Mathematics", text: "ସରଳ କର: 1 - (1/3 + 1/6) = ?", options: { A: "1/2", B: "1/3", C: "2/3", D: "1/6" }, answer: "A" },
+                    { id: 20, subject: "Mathematics", text: "3 + 4/10 + 5/1000 = ?", options: { A: "3.45", B: "3.405", C: "3.045", D: "3.450" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଘଣ୍ଟାରେ ଠିକ୍ 6ଟା ବାଜିଲେ କେଉଁ ପ୍ରକାର କୋଣ ସୃଷ୍ଟି ହୁଏ?", svgDiagram: SVGS.clock6, options: { A: "ସୂକ୍ଷ୍ମକୋଣ", B: "ସମକୋଣ", C: "ସ୍ଥୂଳକୋଣ", D: "ସରଳକୋଣ" }, answer: "D" },
+                    { id: 22, subject: "Mathematics", text: "ଦତ୍ତ ସମବାହୁ ତ୍ରିଭୁଜର ବାହୁ 5 ସେ.ମି. ହେଲେ ପରିସୀମା କେତେ?", svgDiagram: SVGS.equilateral5, options: { A: "10 ସେ.ମି.", B: "15 ସେ.ମି.", C: "25 ସେ.ମି.", D: "20 ସେ.ମି." }, answer: "B" },
+                    { id: 23, subject: "Mathematics", text: "ସୁଷମ ପଞ୍ଚଭୁଜର କେତୋଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "3", B: "4", C: "5 ଟି", D: "6" }, answer: "C" },
+                    { id: 24, subject: "Mathematics", text: "40 ମି × 30 ମି ବଗିଚା ଚାରିପଟେ 10 ଟଙ୍କା/ମି ହିସାବରେ ବାଡ଼ ଦେଲେ ମୋଟ ଖର୍ଚ୍ଚ?", options: { A: "1400 ଟଙ୍କା", B: "1200", C: "700", D: "12000" }, answer: "A" },
+                    { id: 25, subject: "Mathematics", text: "ସିନେମା 2:15 pm ରେ ଆରମ୍ଭ ହୋଇ 2 ଘଣ୍ଟା 30 ମିନିଟ୍ ଚାଲିଲା । କେତେବେଳେ ଶେଷ ହେବ?", options: { A: "4:30 pm", B: "4:15 pm", C: "4:45 pm", D: "5:45 pm" }, answer: "C" },
+                    { id: 26, subject: "Mathematics", text: "36ରେ ସର୍ବମୋଟ କେତୋଟି ଗୁଣନୀୟକ ଅଛି?", options: { A: "6", B: "8", C: "9 ଟି", D: "10" }, answer: "C" },
+                    { id: 27, subject: "Mathematics", text: "ଅଧିବର୍ଷରେ ଫେବୃଆରୀ ମାସ କେତେ ଦିନିଆ?", options: { A: "28", B: "29 ଦିନ", C: "30", D: "31" }, answer: "B" },
+                    { id: 28, subject: "Mathematics", text: "15.75 + 2.50 - 3.25 = ?", options: { A: "15.00", B: "14.50", C: "16.00", D: "15.25" }, answer: "A" },
+                    { id: 29, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମ: 1, 3, 6, 10, 15, ?", options: { A: "18", B: "20", C: "21", D: "25" }, answer: "C" },
+                    { id: 30, subject: "Mathematics", text: "100ର 2/5 ଅଂଶ, 80 ର 1/4 ଅଂଶ ଠାରୁ କେତେ ଅଧିକ?", options: { A: "10", B: "20", C: "30", D: "40" }, answer: "B" },
+                    { id: 31, subject: "Science", text: "ଜଳକୁ ଗରମ କଲେ ବାଷ୍ପରେ ପରିଣତ ହେବାକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ତରଳୀକରଣ", B: "ଘନୀଭବନ", C: "ବାଷ୍ପୀକରଣ", D: "ସଂରକ୍ଷଣ" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "ଘାସ ଉପରେ କାକର ବିନ୍ଦୁ ସୃଷ୍ଟି ହେବାର କାରଣ?", options: { A: "ମାଟିରୁ ଜଳ", B: "ଜଳୀୟ ବାଷ୍ପ ଘନୀଭୂତ ହେବାରୁ", C: "ପତ୍ର ଜଳ", D: "ବରଫ" }, answer: "B" },
+                    { id: 33, subject: "Science", text: "ସହରୀକରଣ ଓ କଂକ୍ରିଟ୍ ରାସ୍ତା ଯୋଗୁଁ କେଉଁ ସମସ୍ୟା ଉପୁଜୁଛି?", options: { A: "ଜଳସ୍ତର ବୃଦ୍ଧି", B: "ବର୍ଷାଜଳ ମାଟି ଭିତରକୁ ଯାଇପାରୁନାହିଁ", C: "ତାପମାତ୍ରା ହ୍ରାସ", D: "ଜଳଚକ୍ର ବନ୍ଦ" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "ଖାଦ୍ୟକୁ 'ପେଷିବା' ପାଇଁ କେଉଁ ଦାନ୍ତ ସାହାଯ୍ୟ କରେ?", options: { A: "ଶ୍ବାନ", B: "କର୍ତ୍ତନ", C: "ପେଷଣ ଦାନ୍ତ", D: "ଚର୍ବଣ" }, answer: "C" },
+                    { id: 35, subject: "Science", text: "ପାଉଁରୁଟି ଉପରେ ରଙ୍ଗୀନ ଦାଗ କାହାର ବୃଦ୍ଧିକୁ ସୂଚାଏ?", options: { A: "ଧୂଳି", B: "ଅଣୁଜୀବ ବା ଫିମ୍ପି", C: "ସୂର୍ଯ୍ୟ କିରଣ", D: "ପୁଷ୍ଟିସାର" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ସୂର୍ଯ୍ୟ କେତେ ସମୟରେ ବର୍ଷସାରାର ଶକ୍ତି ଠାରୁ ଅଧିକ ଶକ୍ତି ଦିଅନ୍ତି?", options: { A: "ସପ୍ତାହରେ", B: "ସେକେଣ୍ଡରେ", C: "ଏକ ଘଣ୍ଟାରେ", D: "ବର୍ଷରେ" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "କୋଚିନ୍ ବିମାନ ବନ୍ଦର କାହିଁକି ବିଶ୍ବରେ ସ୍ବତନ୍ତ୍ର?", options: { A: "ସୌରଶକ୍ତି ଦ୍ବାରା ପରିଚାଳିତ ପ୍ରଥମ ବିମାନ ବନ୍ଦର", B: "ପୁରୁଣା", C: "ପବନ ଶକ୍ତି", D: "ସମୁଦ୍ର ମଝିରେ" }, answer: "A" },
+                    { id: 38, subject: "Science", text: "'ବାସ୍ତୁଶାସ୍ତ୍ର' କିପରି ଶକ୍ତି ସଂରକ୍ଷଣରେ ସହାୟକ ହୁଏ?", options: { A: "ଛୋଟ ଘର", B: "ଆଲୋକ ଓ ଉତ୍ତମ ବାୟୁ ଚଳାଚଳ ମିଳେ", C: "ଉପକରଣ କାମ କରେନାହିଁ", D: "ଶବ୍ଦଶୂନ୍ୟ" }, answer: "B" },
+                    { id: 39, subject: "Science", text: "କାଗଜ ଚକ୍ରି କେଉଁ ଶକ୍ତି ପ୍ରଭାବରେ ଘୂରେ?", options: { A: "ତାପ", B: "ମାଧ୍ୟାକର୍ଷଣ", C: "ପବନ ଶକ୍ତି", D: "ବିଦ୍ୟୁତ୍" }, answer: "C" },
+                    { id: 40, subject: "Science", text: "କପଡ଼ାର ମଝିରୁ ସୂତା ଛିଣ୍ଡିଗଲେ କି ପ୍ରଭାବ ପଡ଼େ?", options: { A: "ବାକି ସିଲେଇ ଖୋଲିଯିବାର ଆଶଙ୍କା", B: "ମଜଭୁତ", C: "ରଙ୍ଗ ବଦଳେ", D: "କିଛି ନାହିଁ" }, answer: "C" },
+                    { id: 41, subject: "Science", text: "ତାମିଲନାଡୁର ପ୍ରସିଦ୍ଧ ସିଲେଇ କଳା?", options: { A: "ଚିକନ୍‌କାରୀ", B: "ଟୋଡା", C: "ଫୁଲକରୀ", D: "ଗୋଟା" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "କେଉଁ ପକ୍ଷୀ ପତ୍ରର ଧାରକୁ ସିଲେଇ କରି ବସା କରେ?", options: { A: "ହାଡ଼ଗିଳା", B: "ବାୟା", C: "କାଠ ହଣା", D: "ଦରଜୀ ପକ୍ଷୀ" }, answer: "D" },
+                    { id: 43, subject: "Science", text: "ଲଦାଖର ଛେଳି ଲୋମରୁ ବୁଣା ଶାଲ୍?", options: { A: "ଇକତ", B: "କାନ୍ଥା", C: "ପଶ୍ମିନା ଶାଲ୍", D: "ପଟୋଲା" }, answer: "B" },
+                    { id: 44, subject: "Science", text: "ନୂଆ ଧାନ ଅମଳରେ ଓଡ଼ିଶାରେ କେଉଁ ପର୍ବ ପାଳନ ହୁଏ?", options: { A: "ମକର", B: "ଅକ୍ଷୟ ତୃତୀୟା", C: "ରଥଯାତ୍ରା", D: "ନୂଆଖାଇ" }, answer: "D" },
+                    { id: 45, subject: "Science", text: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ ଯୋଗୁଁ କ'ଣ ହୁଏ?", options: { A: "ଋତୁ", B: "ଜୁଆର", C: "ଦିନ ଏବଂ ରାତି", D: "ଉତ୍ତାପ" }, answer: "B" },
+                    { id: 46, subject: "Social Science", text: "କେଉଁ ନଦୀର ମୁହାଣରେ ସୁନ୍ଦରବନ ଦେଖିବାକୁ ମିଳେ?", options: { A: "ଗୋଦାବରୀ", B: "ନର୍ମଦା", C: "ଗଙ୍ଗା ନଦୀ", D: "କାବେରୀ" }, answer: "C" },
+                    { id: 47, subject: "Social Science", text: "ନଦୀବନ୍ଧ ନିର୍ମାଣର ପ୍ରତିକୂଳ ପ୍ରଭାବ କ'ଣ?", options: { A: "ଜଳ ଶୁଖେ", B: "ଜଙ୍ଗଲ ଓ ଗାଁ ଜଳମଗ୍ନ ହୁଏ", C: "ଉର୍ବରତା କମେ", D: "ଜଳସ୍ତର କମେ" }, answer: "B" },
+                    { id: 48, subject: "Social Science", text: "ଓଦା ଆବର୍ଜନାକୁ ସବୁଜ ଡଷ୍ଟବିନ୍‌ରେ ପକାଇବାର ମୁଖ୍ୟ ଉଦ୍ଦେଶ୍ୟ?", options: { A: "ସୁନ୍ଦର", B: "ଜାଳେଣି", C: "ଖତ ବା କମ୍ପୋଷ୍ଟ ପ୍ରସ୍ତୁତ ପାଇଁ", D: "ନଦୀରେ ଫିଙ୍ଗିବା" }, answer: "C" },
+                    { id: 49, subject: "Social Science", text: "ଅଶୋକ ଚକ୍ର କେଉଁ ଆଦର୍ଶର ବାର୍ତ୍ତା ବହନ କରେ?", options: { A: "ସତ୍ୟ", B: "ଶକ୍ତି", C: "ବିକାଶ", D: "ନାଗରିକମାନଙ୍କର କର୍ତ୍ତବ୍ୟ ଏବଂ ନିଷ୍ଠା" }, answer: "D" },
+                    { id: 50, subject: "Social Science", text: "1950 ଜାନୁଆରୀ 26 ରେ କେଉଁ ପୁସ୍ତକ କାର୍ଯ୍ୟକାରୀ ହୋଇଥିଲା?", options: { A: "ସଙ୍ଗୀତ ଗ୍ରନ୍ଥ", B: "ଭାରତର ସମ୍ବିଧାନ", C: "ଇତିହାସ", D: "ଆଇନ୍" }, answer: "B" },
+                    { id: 51, subject: "Social Science", text: "ଓଡ଼ିଶୀ ସଙ୍ଗୀତରେ କେଉଁ ବାଦ୍ୟଯନ୍ତ୍ର ବ୍ୟବହାର ହୁଏ?", options: { A: "ସୀତାର", B: "ମୃଦଙ୍ଗ", C: "ହାର୍‌ମୋନିୟମ୍ ଓ ମର୍ଦ୍ଦଳ", D: "ପିଆନୋ" }, answer: "C" },
+                    { id: 52, subject: "Social Science", text: "ଗୁଜରାଟର କେଉଁ ଜଙ୍ଗଲରେ ଏସୀୟ ସିଂହ ଅଛନ୍ତି?", options: { A: "କାଜିରଙ୍ଗା", B: "ସୁନ୍ଦରବନ", C: "ଶିମିଳିପାଳ", D: "ଗିର୍ ଜଙ୍ଗଲ" }, answer: "D" },
+                    { id: 53, subject: "Social Science", text: "ମେଘାଳୟରେ କେଉଁ ପ୍ରାକୃତିକ ସେତୁ ବ୍ୟବହାର କରନ୍ତି?", options: { A: "ଲୁହା", B: "ଜୀବନ୍ତ ଗଛର ଚେରରୁ ନିର୍ମିତ ସେତୁ", C: "ପଥର", D: "ବାଉଁଶ" }, answer: "B" },
+                    { id: 54, subject: "Social Science", text: "ଅପାତାନୀ ଜନଜାତି କେଉଁ ଚାଷ କରନ୍ତି?", options: { A: "ସେଓ", B: "ଗୋଟିଏ ଜମିରେ ଧାନ ଏବଂ ମାଛ ଚାଷ", C: "ଲୁଣ", D: "ପନିପରିବା" }, answer: "B" },
+                    { id: 55, subject: "Social Science", text: "ନୀରବ ଉପତ୍ୟକାକୁ କେଉଁ ନିର୍ମାଣରୁ ରକ୍ଷା କରାଗଲା?", options: { A: "ଏକ ବିଶାଳ ନଦୀବନ୍ଧ ନିର୍ମାଣରୁ", B: "ବିମାନବନ୍ଦର", C: "ରାଜପଥ", D: "ତାପଜ" }, answer: "A" },
+                    { id: 56, subject: "Social Science", text: "ପର୍ତ୍ତୁଗୀଜମାନେ ଦକ୍ଷିଣ ଆମେରିକାରୁ କ'ଣ ଆଣିଥିଲେ?", options: { A: "ଗୋଲମରିଚ", B: "ଲବଙ୍ଗ", C: "ଲଙ୍କା", D: "ଗୁଜୁରାତି" }, answer: "C" },
+                    { id: 57, subject: "Social Science", text: "ସର୍ବପ୍ରଥମେ ଆଖୁରସରୁ ଗୁଡ଼ ଓ ଚିନି କେଉଁଠି ତିଆରି ହୋଇଥିଲା?", options: { A: "ଚୀନ୍", B: "ଇଂଲଣ୍ଡ", C: "ମେକ୍ସିକୋ", D: "ଭାରତ" }, answer: "D" },
+                    { id: 58, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ର ଅର୍ଥ?", options: { A: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର", B: "ଭାରତ", C: "ପ୍ରତିଯୋଗିତା", D: "ବର୍ଜନ" }, answer: "A" },
+                    { id: 59, subject: "Social Science", text: "'ଡିଜିପିନ୍' କେତେ ଅଙ୍କ ବିଶିଷ୍ଟ?", options: { A: "4", B: "6", C: "10 ଅଙ୍କ ବିଶିଷ୍ଟ", D: "12" }, answer: "C" },
+                    { id: 60, subject: "Social Science", text: "କାମ୍ବୋଡ଼ିଆରେ ଥିବା ବିଶ୍ବର ସବୁଠୁ ବଡ଼ ମନ୍ଦିର?", options: { A: "ଏଲୋରା", B: "ଅଙ୍ଗକୋରୱାଟ ମନ୍ଦିର", C: "ସୂର୍ଯ୍ୟମନ୍ଦିର", D: "ଅମ୍ମାନ" }, answer: "B" }
+                ]
+            },
+            {
+                setNumber: 8,
+                title: "SET-8",
+                passage: "The Moon is Earth's only natural satellite. It does not have its own light; instead, it shines by reflecting the light of the Sun. Because there is no air, wind, or rain on the Moon, the footprints left by astronauts who visited it decades ago are still perfectly visible in the dust! The first human to walk on the Moon was Neil Armstrong in the year 1969. The Moon travels around the Earth, taking about 27 days to complete one full orbit.",
+                questions: [
+                    { id: 1, subject: "English", text: "How does the Moon get its light?", options: { A: "Burns hot gases", B: "Reflects the light of the Sun", C: "Makes its own light", D: "Absorbs Earth's light" }, answer: "B" },
+                    { id: 2, subject: "English", text: "Why are astronaut footprints still visible on the Moon?", options: { A: "Aliens protect them", B: "Carved into rock", C: "No air or wind to blow them away", D: "Covered with glass" }, answer: "C" },
+                    { id: 3, subject: "English", text: "Who was the first human to walk on the Moon?", options: { A: "Mahatma Gandhi", B: "Albert Einstein", C: "Louis Braille", D: "Neil Armstrong" }, answer: "D" },
+                    { id: 4, subject: "English", text: "What does \"natural\" mean in 'natural satellite'?", options: { A: "Made by humans", B: "Found in nature, not artificial", C: "Very heavy", D: "Clever" }, answer: "B" },
+                    { id: 5, subject: "English", text: "In \"The Lagori Champions\", what knocks down the stack of stones?", options: { A: "A long stick", B: "A heavy brick", C: "A ball", D: "A wooden bat" }, answer: "C" },
+                    { id: 6, subject: "English", text: "In \"Braille\", a cell consists of how many raised dots?", options: { A: "Four dots", B: "Six dots", C: "Eight dots", D: "Ten dots" }, answer: "B" },
+                    { id: 7, subject: "English", text: "In the poem \"Clouds\", what do clouds do when the wind stops?", options: { A: "Run away", B: "Stand still", C: "Turn black", D: "Fall as rain" }, answer: "B" },
+                    { id: 8, subject: "English", text: "In \"Raju and the Rooster\", what did Raju's grandfather bring?", options: { A: "Sweet rice", B: "Loaf of bread", C: "Cockroaches", D: "Aluminium mug" }, answer: "B" },
+                    { id: 9, subject: "English", text: "The old stag greeted his fellow animals ___.", options: { A: "warm", B: "warmly", C: "warmth", D: "warming" }, answer: "B" },
+                    { id: 10, subject: "English", text: "I ate ___ apple and a banana for lunch.", options: { A: "a", B: "an", C: "the", D: "any" }, answer: "B" },
+                    { id: 11, subject: "English", text: "Wednesday is the ___ day of the week.", options: { A: "three", B: "thirth", C: "third", D: "thirteen" }, answer: "C" },
+                    { id: 12, subject: "English", text: "Rearrange: sky / the / fly / in / birds / the", options: { A: "The sky fly in the birds.", B: "The birds fly in the sky.", C: "Birds the fly sky in the.", D: "In the sky birds the fly." }, answer: "B" },
+                    { id: 13, subject: "English", text: "Which word rhymes with \"swing\"?", options: { A: "Swag", B: "Bring", C: "Song", D: "Sweet" }, answer: "B" },
+                    { id: 14, subject: "English", text: "Fill in missing letters: B_ _UTIFUL", options: { A: "E, A", B: "O, U", C: "I, E", D: "A, E" }, answer: "A" },
+                    { id: 15, subject: "English", text: "What sound does a monkey make?", options: { A: "Roars", B: "Bleats", C: "Whoops", D: "Trumpets" }, answer: "C" },
+                    { id: 16, subject: "Mathematics", text: "ଭାଗଫଳ ନିର୍ଣ୍ଣୟ କର: 9999 ÷ 99 = ?", options: { A: "11", B: "101", C: "1001", D: "110" }, answer: "B" },
+                    { id: 17, subject: "Mathematics", text: "ଭାଜ୍ୟ 120, ଭାଜକ 8, ଭାଗଶେଷ 0 ହେଲେ ଭାଗଫଳ କେତେ?", options: { A: "12", B: "14", C: "15", D: "16" }, answer: "C" },
+                    { id: 18, subject: "Mathematics", text: "0.125 କୁ ଲଘିଷ୍ଠ ଭଗ୍ନାଂଶରେ ପ୍ରକାଶ କର ।", options: { A: "1/4", B: "1/5", C: "1/8", D: "125/100" }, answer: "C" },
+                    { id: 19, subject: "Mathematics", text: "କେଉଁ ଭଗ୍ନାଂଶଟି 5/7 ସହ ସମାନ?", options: { A: "10/21", B: "15/21", C: "20/35", D: "25/42" }, answer: "B" },
+                    { id: 20, subject: "Mathematics", text: "24, 36 ଏବଂ 60ର ଗ.ସା.ଗୁ. କେତେ?", options: { A: "6", B: "12", C: "24", D: "8" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ କୋଣ BOC ('?' ଚିହ୍ନିତ) ର ପରିମାଣ କେତେ?", svgDiagram: SVGS.angle110, options: { A: "70°", B: "80°", C: "90°", D: "60°" }, answer: "A" },
+                    { id: 22, subject: "Mathematics", text: "କେଉଁ ଅକ୍ଷରରେ ଉଭୟ ଭୂସମାନ୍ତର ଓ ଉଲମ୍ବ ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "A", B: "B", C: "C", D: "H" }, answer: "D" },
+                    { id: 23, subject: "Mathematics", text: "ଆୟତକ୍ଷେତ୍ରର କ୍ଷେତ୍ରଫଳ 96 ବର୍ଗ ସେ.ମି., ପ୍ରସ୍ଥ 8 ସେ.ମି. ହେଲେ ଦୈର୍ଘ୍ୟ କେତେ?", options: { A: "10", B: "12 ସେ.ମି.", C: "14", D: "16" }, answer: "B" },
+                    { id: 24, subject: "Mathematics", text: "12 ସେ.ମି. ବର୍ଗକ୍ଷେତ୍ର ଓ 16 ସେ.ମି. ଦୈର୍ଘ୍ୟ ଆୟତକ୍ଷେତ୍ରର କ୍ଷେତ୍ରଫଳ ସମାନ । ଆୟତକ୍ଷେତ୍ରର ପ୍ରସ୍ଥ?", options: { A: "6", B: "8", C: "9", D: "10" }, answer: "C" },
+                    { id: 25, subject: "Mathematics", text: "3.5 କି.ଗ୍ରା. କେତେ ଗ୍ରାମ୍ ସହିତ ସମାନ?", options: { A: "35", B: "350", C: "3500 ଗ୍ରାମ୍", D: "35000" }, answer: "C" },
+                    { id: 26, subject: "Mathematics", text: "ତ୍ରିଭୁଜର ଦୁଇଟି କୋଣର ସମଷ୍ଟି 110° ହେଲେ ତୃତୀୟ କୋଣ କେତେ?", options: { A: "60°", B: "70°", C: "80°", D: "90°" }, answer: "B" },
+                    { id: 27, subject: "Mathematics", text: "6 ର ପ୍ରଥମ 5ଟି ଗୁଣିତକର ଯୋଗଫଳ କେତେ?", options: { A: "60", B: "75", C: "90", D: "120" }, answer: "C" },
+                    { id: 28, subject: "Mathematics", text: "3 ଘଣ୍ଟା 20 ମିନିଟ୍ ରେ ମୋଟ କେତେ ମିନିଟ୍ ଥାଏ?", options: { A: "180", B: "200 ମିନିଟ୍", C: "220", D: "320" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମ: 2, 5, 10, 17, ?", options: { A: "24", B: "25", C: "26", D: "27" }, answer: "C" },
+                    { id: 30, subject: "Mathematics", text: "40 ଛାତ୍ରରୁ 1/4 କ୍ରିକେଟ୍ ଓ 1/2 ଫୁଟବଲ୍ ଖେଳନ୍ତି । ବାକି କେତେ ଜଣ ଟେନିସ୍ ଖେଳନ୍ତି?", options: { A: "10 ଜଣ", B: "20", C: "15", D: "5" }, answer: "A" },
+                    { id: 31, subject: "Science", text: "ଜଳକୁ ଥଣ୍ଡା କରି ବରଫରେ ପରିଣତ କରିବାକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ତରଳୀକରଣ", B: "ଘନୀଭବନ", C: "କଠିନୀକରଣ", D: "ବାଷ୍ପୀକରଣ" }, answer: "C" },
+                    { id: 32, subject: "Science", text: "ବର୍ଷାଜଳ ମାଟି ଭିତରକୁ ଗଲେ କି ଉପକାର କରେ?", options: { A: "ଭୂତଳ ଜଳସ୍ତର ବୃଦ୍ଧି କରେ", B: "ନଦୀ ଜଳ", C: "ବରଫ ସୃଷ୍ଟି", D: "ଶୁଷ୍କ ରଖେ" }, answer: "A" },
+                    { id: 33, subject: "Science", text: "ଛାତରୁ ବର୍ଷାଜଳ ପାଇପ୍‌ରେ ମାଟି ତଳକୁ ଛାଡ଼ିବାକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ଜଳ ନିଷ୍କାସନ", B: "ବାଷ୍ପୀକରଣ", C: "ଛାତ ଉପର ବର୍ଷାଜଳ ଅମଳ", D: "ବିଶୋଧନ" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "ଖାଦ୍ୟକୁ ଚିରିବା ପାଇଁ କେଉଁ ଦାନ୍ତ ବ୍ୟବହୃତ ହୁଏ?", options: { A: "ଚର୍ବଣ", B: "ପେଷଣ", C: "ଜ୍ଞାନ", D: "ଶ୍ବାନ ଦାନ୍ତ" }, answer: "D" },
+                    { id: 35, subject: "Science", text: "କଞ୍ଚା ଆମ୍ବ ଶୁଖାଇ 'ଆମ୍ବୁଲ' କଲେ ନଷ୍ଟ ନହେବାର କାରଣ?", options: { A: "ରଙ୍ଗ ବଦଳେ", B: "ଜଳୀୟ ଅଂଶ ଦୂର ହେବାରୁ ଅଣୁଜୀବ ବଢ଼ନ୍ତି ନାହିଁ", C: "ତେଲ ସୃଷ୍ଟି", D: "ଜୀବାଣୁ" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ପୃଥିବୀରେ ଶକ୍ତିର ପ୍ରଧାନ ତଥା ମୂଳ ଉତ୍ସ କିଏ?", options: { A: "କୋଇଲା", B: "ନଦୀ", C: "ସୂର୍ଯ୍ୟ", D: "ବାୟୁମଣ୍ଡଳ" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "କୋଚିନ୍ ବିମାନ ବନ୍ଦରରେ ବିଦ୍ୟୁତ୍ କେଉଁଥିରୁ ଉତ୍ପାଦନ ହୁଏ?", options: { A: "ପବନ", B: "ସୌର ପ୍ୟାନେଲରୁ", C: "କୋଇଲା", D: "ଜଳବିଦ୍ୟୁତ୍" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "'ବାସ୍ତୁଶାସ୍ତ୍ର' ନିୟମରେ ଘର କଲେ କେଉଁ ଦିଗରେ ଗୁରୁତ୍ବ ଦିଆଯାଏ?", options: { A: "ବାହ୍ୟ ରଙ୍ଗ", B: "ଏ.ସି.", C: "ସୂର୍ଯ୍ୟକିରଣ ଓ ପବନର ସର୍ବୋତ୍ତମ ବିନିଯୋଗ", D: "ବନ୍ଦ ଘର" }, answer: "C" },
+                    { id: 39, subject: "Science", text: "କାଗଜ ଚକ୍ରି ଖୋଲାରେ ଧରିଲେ କାହିଁକି ଘୂରେ?", options: { A: "ତାପ", B: "ପବନ ଶକ୍ତି", C: "ଚୁମ୍ବକୀୟ", D: "ରଙ୍ଗ" }, answer: "B" },
+                    { id: 40, subject: "Science", text: "କପଡ଼ାର ମଝିରୁ ସୂତା ଛିଣ୍ଡିଗଲେ କି ପ୍ରଭାବ ପକାଏ?", options: { A: "ଟାଣ ହୁଏ", B: "ବାକି ସିଲେଇ ଖୋଲିଯିବାର ଆଶଙ୍କା ଥାଏ", C: "କ୍ଷତି ନାହିଁ", D: "ରଙ୍ଗ" }, answer: "B" },
+                    { id: 41, subject: "Science", text: "'କାନ୍ଥା' ସିଲେଇ କଳା ମୁଖ୍ୟତଃ କେଉଁ ରାଜ୍ୟର?", options: { A: "ପଶ୍ଚିମବଙ୍ଗ ଏବଂ ଓଡ଼ିଶା", B: "ରାଜସ୍ଥାନ", C: "କାଶ୍ମୀର", D: "ତାମିଲନାଡୁ" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "କେଉଁ ପକ୍ଷୀ ଥଳି ଆକୃତିର ଝୁଲନ୍ତା ବସା କରେ?", options: { A: "ଦରଜୀ", B: "ହାଡ଼ଗିଳା", C: "ବାୟା ଚଢ଼େଇ", D: "ମାଛରଙ୍କା" }, answer: "C" },
+                    { id: 43, subject: "Science", text: "କାଶ୍ମୀରର ଛେଳି ଲୋମରୁ ବୁଣା ଶାଲ୍?", options: { A: "ପଟୋଲା", B: "ଇକତ", C: "କାନ୍ଥା", D: "ପଶ୍ମିନା ଶାଲ୍" }, answer: "D" },
+                    { id: 44, subject: "Science", text: "ଧାନ ବୁଣା ଆରମ୍ଭ ପାଇଁ କେଉଁ ପବିତ୍ର ଦିନ ବାଛନ୍ତି?", options: { A: "ଦଶହରା", B: "ଅକ୍ଷୟ ତୃତୀୟା", C: "ମକର", D: "ନୂଆଖାଇ" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ ଯୋଗୁଁ କ'ଣ ହୁଏ?", options: { A: "ଋତୁ", B: "ଜୁଆର", C: "ଦିନ ଏବଂ ରାତି", D: "ସୂର୍ଯ୍ୟଗ୍ରହଣ" }, answer: "C" },
+                    { id: 46, subject: "Social Science", text: "ଆରବ ସାଗରରେ ମିଶିଥିବା ପ୍ରମୁଖ ନଦୀ?", options: { A: "ଗୋଦାବରୀ", B: "ନର୍ମଦା ନଦୀ", C: "ମହାନଦୀ", D: "କାବେରୀ" }, answer: "B" },
+                    { id: 47, subject: "Social Science", text: "ନଦୀବନ୍ଧ ନିର୍ମାଣର ପ୍ରତିକୂଳ ପ୍ରଭାବ?", options: { A: "ଜଳ ଶୁଖେ", B: "ଉପର ମୁଣ୍ଡର ଗାଁଗୁଡ଼ିକ ଜଳମଗ୍ନ ହୋଇଯାଏ", C: "ପ୍ରଦୂଷଣ", D: "ଉର୍ବରତା" }, answer: "B" },
+                    { id: 48, subject: "Social Science", text: "ଓଦା ଆବର୍ଜନା କେଉଁ ରଙ୍ଗର ଡଷ୍ଟବିନ୍‌ରେ ପକାଇବା ଉଚିତ?", options: { A: "ନୀଳ", B: "ଲାଲ୍", C: "କଳା", D: "ସବୁଜ ରଙ୍ଗର ଡଷ୍ଟବିନ୍" }, answer: "D" },
+                    { id: 49, subject: "Social Science", text: "ଜାତୀୟ ପତାକାର କମଳା ରଙ୍ଗ କେଉଁ ବାର୍ତ୍ତା ଦିଏ?", options: { A: "ସତ୍ୟ", B: "ଶକ୍ତି ଓ ସାହସର", C: "ବିକାଶ", D: "କର୍ତ୍ତବ୍ୟ" }, answer: "B" },
+                    { id: 50, subject: "Social Science", text: "1950 ଜାନୁଆରୀ 26 ରେ କେଉଁ ଗ୍ରନ୍ଥ କାର୍ଯ୍ୟକାରୀ ହୋଇଥିଲା?", options: { A: "ଭାରତର ସମ୍ବିଧାନ", B: "ସଙ୍ଗୀତ", C: "ଇତିହାସ", D: "ଆଇନ୍" }, answer: "A" },
+                    { id: 51, subject: "Social Science", text: "ହିନ୍ଦୁସ୍ଥାନୀ ସଙ୍ଗୀତରେ କେଉଁ ବାଦ୍ୟଯନ୍ତ୍ର ବ୍ୟବହାର ହୁଏ?", options: { A: "ମୃଦଙ୍ଗ", B: "ସୀତାର ଓ ସେହେର୍ନାଇ", C: "ହାର୍‌ମୋନିୟମ୍", D: "ପିଆନୋ" }, answer: "B" },
+                    { id: 52, subject: "Social Science", text: "ଏସୀୟ ସିଂହଙ୍କ ଏକମାତ୍ର ମୁକ୍ତ ବିଚରଣ ସ୍ଥଳ?", options: { A: "ସୁନ୍ଦରବନ", B: "ଗିର୍ ଜଙ୍ଗଲ", C: "କାଜିରଙ୍ଗା", D: "ଶିମିଳିପାଳ" }, answer: "D" },
+                    { id: 53, subject: "Social Science", text: "ମେଘାଳୟରେ କେଉଁ ପ୍ରାକୃତିକ ସେତୁ ବ୍ୟବହାର କରନ୍ତି?", options: { A: "ବାଉଁଶ", B: "ଲୁହା", C: "ପଥର", D: "ଜୀବନ୍ତ ଗଛର ଚେରରୁ ନିର୍ମିତ ସେତୁ" }, answer: "D" },
+                    { id: 54, subject: "Social Science", text: "ଅପାତାନୀ ଜନଜାତି କେଉଁ ଚାଷ କରନ୍ତି?", options: { A: "ଗୋଟିଏ ଜମିରେ ଧାନ ଏବଂ ମାଛ ଚାଷ", B: "ସେଓ", C: "ସମୁଦ୍ର", D: "ପନିପରିବା" }, answer: "A" },
+                    { id: 55, subject: "Social Science", text: "ନୀରବ ଉପତ୍ୟକାକୁ କେଉଁ ନିର୍ମାଣରୁ ରକ୍ଷା କରାଗଲା?", options: { A: "ବିମାନବନ୍ଦର", B: "ଏକ ବିଶାଳ ନଦୀବନ୍ଧ ନିର୍ମାଣରୁ", C: "ତାପଜ", D: "ରାଜପଥ" }, answer: "B" },
+                    { id: 56, subject: "Social Science", text: "ପର୍ତ୍ତୁଗୀଜମାନେ ଦକ୍ଷିଣ ଆମେରିକାରୁ କ'ଣ ଆଣିଥିଲେ?", options: { A: "ଗୋଲମରିଚ", B: "ଗୁଜୁରାତି", C: "ଲଙ୍କା", D: "ଲବଙ୍ଗ" }, answer: "C" },
+                    { id: 57, subject: "Social Science", text: "ଆଖୁରସରୁ ଗୁଡ଼ ଓ ଚିନି କେଉଁ ଦେଶରେ ଆବିଷ୍କୃତ ହୋଇଥିଲା?", options: { A: "ମେକ୍ସିକୋ", B: "ଚୀନ୍", C: "ଇଂଲଣ୍ଡ", D: "ଭାରତ" }, answer: "D" },
+                    { id: 58, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ର ଅର୍ଥ?", options: { A: "ନିଜ ପରିବାର", B: "ପ୍ରତିଯୋଗିତା", C: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର", D: "ବର୍ଜନ" }, answer: "C" },
+                    { id: 59, subject: "Social Science", text: "'ଡିଜିପିନ୍' କେଉଁ ସେବା ପାଇଁ ଉଦ୍ଦିଷ୍ଟ?", options: { A: "ଟେଲିଫୋନ୍", B: "ସ୍ଥାନର ଏକ ଡିଜିଟାଲ୍ ଠିକଣା ପ୍ରଦାନ କରିବା", C: "ବ୍ୟାଙ୍କ୍", D: "ଭୋଟର୍" }, answer: "B" },
+                    { id: 60, subject: "Social Science", text: "କାମ୍ବୋଡ଼ିଆରେ ଥିବା ବିଶ୍ବର ସବୁଠୁ ବଡ଼ ମନ୍ଦିର?", options: { A: "ଏଲୋରା", B: "କୋଣାର୍କ", C: "ମୀନାକ୍ଷୀ", D: "ଅଙ୍ଗକୋରୱାଟ ମନ୍ଦିର" }, answer: "D" }
+                ]
+            },
+            {
+                setNumber: 9,
+                title: "SET-9",
+                passage: "The Great Wall of China is one of the most famous structures in the world. It was built thousands of years ago by Chinese emperors to protect their land and people from outside invaders. The wall is made of stone, brick, wood, and packed earth. It is incredibly long, stretching for more than 13,000 miles across deserts, mountains, and plains. Today, millions of tourists travel to China to walk on its ancient steps and admire its history.",
+                questions: [
+                    { id: 1, subject: "English", text: "Why was the Great Wall of China built?", options: { A: "Long road for traders", B: "Protect land from outside invaders", C: "Place for tourists", D: "Stop flooding" }, answer: "B" },
+                    { id: 2, subject: "English", text: "Which material was NOT used to build the wall?", options: { A: "Stone", B: "Brick", C: "Plastic", D: "Wood" }, answer: "C" },
+                    { id: 3, subject: "English", text: "How long does the Great Wall of China stretch?", options: { A: "1,000 miles", B: "5,000 miles", C: "More than 13,000 miles", D: "500 miles" }, answer: "C" },
+                    { id: 4, subject: "English", text: "What is the exact opposite of \"ancient\"?", options: { A: "Old", B: "Modern (or New)", C: "Beautiful", D: "Heavy" }, answer: "B" },
+                    { id: 5, subject: "English", text: "In \"The Frog and the Crow\", how did the frog's life end?", options: { A: "Fell in well", B: "Crow caught him in its beak and flew away", C: "Snake ate him", D: "Hopped away" }, answer: "B" },
+                    { id: 6, subject: "English", text: "In \"A Mug for Mahatma\", why was the aluminium mug kept in school?", options: { A: "Prize for best student", B: "Headmaster's tea", C: "For Mahatma Gandhi's use during Padayatra", D: "Water for birds" }, answer: "C" },
+                    { id: 7, subject: "English", text: "How many players make up a Kabaddi team on the field?", options: { A: "5 players", B: "7 players", C: "9 players", D: "11 players" }, answer: "B" },
+                    { id: 8, subject: "English", text: "In \"Raju and the Rooster\", what was the name of the biggest rooster?", options: { A: "Prince", B: "Boss", C: "King", D: "Jumbo" }, answer: "C" },
+                    { id: 9, subject: "English", text: "The children ___ football when it started raining.", options: { A: "is playing", B: "played", C: "was playing", D: "were playing" }, answer: "D" },
+                    { id: 10, subject: "English", text: "That big house belongs to my grandparents. It is ___.", options: { A: "theirs", B: "ours", C: "his", D: "mine" }, answer: "A" },
+                    { id: 11, subject: "English", text: "The swift boy ___ the ball easily.", options: { A: "catch", B: "catched", C: "caught", D: "catching" }, answer: "C" },
+                    { id: 12, subject: "English", text: "What time is it ___ your watch?", options: { A: "by", B: "in", C: "at", D: "with" }, answer: "A" },
+                    { id: 13, subject: "English", text: "Add prefix to \"understand\" to mean \"understand wrongly\":", options: { A: "ununderstand", B: "disunderstand", C: "misunderstand", D: "inunderstand" }, answer: "C" },
+                    { id: 14, subject: "English", text: "Which word rhymes with \"face\"?", options: { A: "Fast", B: "Pace", C: "Pass", D: "Fact" }, answer: "B" },
+                    { id: 15, subject: "English", text: "A person who makes ornaments out of gold is called a:", options: { A: "Blacksmith", B: "Mason", C: "Cobbler", D: "Goldsmith" }, answer: "D" },
+                    { id: 16, subject: "Mathematics", text: "50000 + 4000 + 20 + 9 କୁ ସଂଖ୍ୟାରେ ଲେଖିଲେ କେତେ ହେବ?", options: { A: "54209", B: "54029", C: "50429", D: "54290" }, answer: "B" },
+                    { id: 17, subject: "Mathematics", text: "ଗୋଟିଏ ଗଣିତ ବହିର ମୂଲ୍ୟ 120.50 ଟଙ୍କା । 4 ଟି ବହିର ମୂଲ୍ୟ କେତେ?", options: { A: "480", B: "482 ଟଙ୍କା", C: "481.50", D: "484" }, answer: "B" },
+                    { id: 18, subject: "Mathematics", text: "40 ର 3/5 ଅଂଶ, 30 ର 1/2 ଅଂଶ ଠାରୁ କେତେ ଅଧିକ?", options: { A: "5", B: "9", C: "12", D: "15" }, answer: "B" },
+                    { id: 19, subject: "Mathematics", text: "7.05, 7.50, 7.005, 7.55 ମଧ୍ୟରୁ ବୃହତ୍ତମ କେଉଁଟି?", options: { A: "7.05", B: "7.50", C: "7.005", D: "7.55" }, answer: "D" },
+                    { id: 20, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ କୋଣ BOC ('?' ଚିହ୍ନିତ) ର ପରିମାଣ କେତେ?", svgDiagram: SVGS.angle105, options: { A: "85°", B: "75°", C: "95°", D: "65°" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "କେଉଁ ଅକ୍ଷରର କୌଣସି ପ୍ରତିସମ ଅକ୍ଷ ନାହିଁ?", options: { A: "A", B: "F", C: "H", D: "O" }, answer: "B" },
+                    { id: 22, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ ଛାୟାଚିତ୍ରିତ ଅଂଶର କ୍ଷେତ୍ରଫଳ କେତେ ବର୍ଗ ସେ.ମି.?", svgDiagram: SVGS.rect15x10, options: { A: "150", B: "118", C: "32", D: "182" }, answer: "B" },
+                    { id: 23, subject: "Mathematics", text: "4 ଟି ଘଣ୍ଟି 2, 4, 6, 8 ସେକେଣ୍ଡ୍ ବ୍ୟବଧାନରେ ବାଜନ୍ତି । କେତେ ସେକେଣ୍ଡ୍ ପରେ ଏକାଠି ବାଜିବେ?", options: { A: "12", B: "24", C: "48", D: "16" }, answer: "B" },
+                    { id: 24, subject: "Mathematics", text: "ସମଦ୍ବିବାହୁ ତ୍ରିଭୁଜର ଦୁଇଟି ସମାନ କୋଣ 50° ହେଲେ ତୃତୀୟ କୋଣ କେତେ?", options: { A: "50°", B: "80°", C: "100°", D: "90°" }, answer: "B" },
+                    { id: 25, subject: "Mathematics", text: "2023 ଅଗଷ୍ଟ 15 ରୁ ଅକ୍ଟୋବର 2 ପର୍ଯ୍ୟନ୍ତ (ଉଭୟ ଦିନ ମିଶାଇ) କେତେ ଦିନ?", options: { A: "48", B: "49 ଦିନ", C: "50", D: "47" }, answer: "B" },
+                    { id: 26, subject: "Mathematics", text: "ଦୁଇଟି ସଂଖ୍ୟାର ଗୁଣଫଳ 864 । ଗୋଟିଏ 24 ହେଲେ ଅନ୍ୟଟି କେତେ?", options: { A: "46", B: "32", C: "36", D: "42" }, answer: "C" },
+                    { id: 27, subject: "Mathematics", text: "7/12 ରୁ କେଉଁ ଭଗ୍ନାଂଶ ବିୟୋଗ କଲେ 1/4 ହେବ?", options: { A: "1/3", B: "2/3", C: "1/6", D: "1/2" }, answer: "A" },
+                    { id: 28, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମ: 3, 8, 15, 24, ?", options: { A: "33", B: "35", C: "36", D: "40" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "ସମବାହୁ ତ୍ରିଭୁଜ ଓ ବର୍ଗକ୍ଷେତ୍ରର ପରିସୀମା ସମାନ । ବର୍ଗ ବାହୁ 6 ସେ.ମି. ହେଲେ ତ୍ରିଭୁଜ ବାହୁ?", options: { A: "6", B: "8 ସେ.ମି.", C: "12", D: "9" }, answer: "B" },
+                    { id: 30, subject: "Mathematics", text: "4 ଟଙ୍କା 5 ପଇସାକୁ ଦଶମିକରେ ଲେଖ ।", options: { A: "4.50", B: "4.05 ଟଙ୍କା", C: "4.005", D: "4.55" }, answer: "B" },
+                    { id: 31, subject: "Science", text: "ଗୋଳିଆ ପାଣିରୁ କାଦୁଅ ତଳେ ବସାଇବାକୁ କ'ଣ ପକାଯାଏ?", options: { A: "ଲୁଣ", B: "ଚିନି", C: "ଫିଟିକିରି ଗୁଣ୍ଡ", D: "ହଳଦୀ" }, answer: "C" },
+                    { id: 32, subject: "Science", text: "ବାୟୁମଣ୍ଡଳରେ ଜଳ କେଉଁ ଅବସ୍ଥାରେ ସର୍ବାଧିକ ଥାଏ?", options: { A: "କଠିନ", B: "ତରଳ", C: "ବରଫ", D: "ଜଳୀୟ ବାଷ୍ପ ବା ଗ୍ୟାସୀୟ ଅବସ୍ଥାରେ" }, answer: "A" },
+                    { id: 33, subject: "Science", text: "ଇଡ୍‌ଲି ପିଠଉ ଫୁଲାଇବାରେ କେଉଁ ଉପାଦାନ ମୁଖ୍ୟ ଭୂମିକା ନିଏ?", options: { A: "ଉତ୍ତାପ", B: "ବାୟୁମଣ୍ଡଳରେ ଥିବା ଉପକାରୀ ଅଣୁଜୀବ", C: "ଲୁଣିଆ ଅଂଶ", D: "ତେଲ" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "ଖାଦ୍ୟ ଖରାରେ ଶୁଖାଇଲେ ଅଣୁଜୀବ ବଢ଼ନ୍ତି ନାହିଁ କାହିଁକି?", options: { A: "ଜଳୀୟ ଅଂଶ ଦୂର ହୋଇଯାଏ", B: "ରଙ୍ଗ ବଦଳେ", C: "କଠିନ ହୁଏ", D: "ସ୍ବାଦ ବଢ଼େ" }, answer: "B" },
+                    { id: 35, subject: "Science", text: "ଖାଦ୍ୟକୁ ପ୍ରଥମେ 'କାଟିବା' ଓ 'ଚିରିବା' ପାଇଁ କେଉଁ ଦାନ୍ତ ବ୍ୟବହାର ହୁଏ?", options: { A: "ଚର୍ବଣ ଓ ପେଷଣ", B: "କର୍ତ୍ତନ ଦାନ୍ତ ଏବଂ ଶ୍ବାନ ଦାନ୍ତ", C: "ପେଷଣ ଓ କର୍ତ୍ତନ", D: "ଶ୍ବାନ ଓ ଚର୍ବଣ" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "କେଉଁଟି 'ସ୍ବଚ୍ଛ ଶକ୍ତି'?", options: { A: "କୋଇଲା", B: "ପେଟ୍ରୋଲ୍", C: "ପବନ କଳ ଓ ସୌର ପ୍ୟାନେଲ୍", D: "କାଠ" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "'ବାସ୍ତୁଶାସ୍ତ୍ର' ଘରେ ବିଦ୍ୟୁତ୍ ଖର୍ଚ୍ଚ କିପରି ହ୍ରାସ କରେ?", options: { A: "ଅନ୍ଧାର ରଖେ", B: "ପ୍ରାକୃତିକ ଆଲୋକ ଓ ବାୟୁ ଚଳାଚଳ ଯୋଗାଏ", C: "ବନ୍ଦ କରେ", D: "ମିଟର" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "ରବର ବ୍ୟାଣ୍ଡ ଟାଣି ବଢାଇଲେ କେଉଁ ଶକ୍ତି ନିର୍ଗତ ହୁଏ?", options: { A: "ରାସାୟନିକ", B: "ତାପ", C: "ଶବ୍ଦ ଶକ୍ତି", D: "ଆଲୋକ" }, answer: "C" },
+                    { id: 39, subject: "Science", text: "ହସ୍ତତନ୍ତ ଶିଳ୍ପରେ ସୂତାର ଦୁଇ ସେଟ୍‌କୁ କିପରି ସଜାଯାଏ?", options: { A: "ଲମ୍ବ ଓ ପ୍ରସ୍ଥ ଭାବେ ଛନ୍ଦାଛନ୍ଦି କରି", B: "ଅଠା ଲଗାଇ", C: "ଗଣ୍ଠି ପକାଇ", D: "କାଟି କରି" }, answer: "A" },
+                    { id: 40, subject: "Science", text: "ଗୁଜରାଟର 'କଳା କପା' ପରିବେଶ ପାଇଁ କାହିଁକି ଉପଯୋଗୀ?", options: { A: "ବିନା ପ୍ଲାଷ୍ଟିକ୍", B: "କଳା ରଙ୍ଗ", C: "ବିନା ରାସାୟନିକ ସାରରେ ଓ ଅତି କମ୍ ଜଳରେ ଚାଷ ହୁଏ", D: "ଅମ୍ଳଜାନ" }, answer: "B" },
+                    { id: 41, subject: "Science", text: "'ଫୁଲକରୀ' କେଉଁ ରାଜ୍ୟର ପରିଚୟ?", options: { A: "ତାମିଲନାଡୁ", B: "ମେଘାଳୟ", C: "ପଞ୍ଜାବ", D: "କାଶ୍ମୀର" }, answer: "C" },
+                    { id: 42, subject: "Science", text: "ରେଶମ ସୂତା ପାଇଁ କେଉଁ ଅବସ୍ଥାକୁ ଉଷୁମ ପାଣିରେ ପକାଯାଏ?", options: { A: "କୋଷା ବା ପ୍ୟୁପା ଅବସ୍ଥାକୁ", B: "ଲାର୍ଭା", C: "ପ୍ରଜାପତି", D: "ଅଣ୍ଡା" }, answer: "C" },
+                    { id: 43, subject: "Science", text: "ଚାଷୀମାନେ କେଉଁ ସଂକେତ ପାଇ ମଞ୍ଜି ବୁଣିବା ଆରମ୍ଭ କରନ୍ତି?", options: { A: "ବନ୍ୟାଜଳ", B: "ଇନ୍ଦ୍ରଧନୁ", C: "କୋଇଲି ଗୀତ ଗାଇବା ପରେ", D: "ଶୀତ" }, answer: "C" },
+                    { id: 44, subject: "Science", text: "ଦିନ ଓ ରାତି ପ୍ରକ୍ରିୟାରେ କିଏ ସ୍ଥିର ରହେ ও କିଏ ଘୂର୍ଣ୍ଣନ କରେ?", options: { A: "ପୃଥିବୀ ସ୍ଥିର", B: "ସୂର୍ଯ୍ୟ ସ୍ଥିର ଓ ପୃଥିବୀ ଘୂର୍ଣ୍ଣନ କରେ", C: "ଉଭୟ", D: "ଚନ୍ଦ୍ର ସ୍ଥିର" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "ସୂର୍ଯ୍ୟଙ୍କ ଉତ୍ତରାୟଣ ଗତି ସମୟରେ କେଉଁ ଅମଳ ଉତ୍ସବ ପାଳିତ ହୁଏ?", options: { A: "ଅକ୍ଷୟ ତୃତୀୟା", B: "ଦୀପାବଳି", C: "ରଥଯାତ୍ରା", D: "ମକର ସଂକ୍ରାନ୍ତି" }, answer: "D" },
+                    { id: 46, subject: "Social Science", text: "ମହାକାଶରୁ ପୃଥିବୀ କେଉଁ ରଙ୍ଗର ଦିଶେ?", options: { A: "ସବୁଜ", B: "ଲାଲ୍", C: "ନୀଳ ରଙ୍ଗର ପିଣ୍ଡ", D: "ଧଳା" }, answer: "C" },
+                    { id: 47, subject: "Social Science", text: "ଆମ୍ବୁଲାନ୍ସ ପାଇଁ 10 ଅଙ୍କ ବିଶିଷ୍ଟ କୋଡ୍?", options: { A: "ଭୋଟର୍", B: "ଡିଜିପିନ୍ କୋଡ୍", C: "ଆଧାର", D: "ପ୍ୟାନ୍" }, answer: "B" },
+                    { id: 48, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ର ଅର୍ଥ?", options: { A: "ନିଜ ପରିବାର", B: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର", C: "ଛିନ୍ନ", D: "ଯୁଦ୍ଧ" }, answer: "B" },
+                    { id: 49, subject: "Social Science", text: "ଲଙ୍କା ଆସିବା ପୂର୍ବରୁ ରାଗ ପାଇଁ କ'ଣ ବ୍ୟବହାର କରୁଥିଲେ?", options: { A: "କଳା ଗୋଲମରିଚ", B: "ଲବଙ୍ଗ", C: "ଗୁଜୁରାତି", D: "ଡାଲଚିନି" }, answer: "A" },
+                    { id: 50, subject: "Social Science", text: "ସଡ଼କରେ ସୁରକ୍ଷା ପାଇଁ କି ଆଚରଣ ଗ୍ରହଣୀୟ?", options: { A: "ଦ୍ରୁତ", B: "ଟ୍ରାଫିକ୍ ନିୟମ ପାଳନ କରି ଗାଡ଼ି ଚଳାଇବା", C: "ମୋବାଇଲ୍", D: "ହେଲମେଟ୍" }, answer: "B" },
+                    { id: 51, subject: "Social Science", text: "ଧଳା ରଙ୍ଗ ଓ ଅଶୋକ ଚକ୍ର କେଉଁ ଆଦର୍ଶର ବାର୍ତ୍ତା ଦିଏ?", options: { A: "ଶକ୍ତି", B: "ସତ୍ୟ, ଶାନ୍ତି ଏବଂ କର୍ତ୍ତବ୍ୟପରାୟଣତା", C: "ବିକାଶ", D: "ଧର୍ମ" }, answer: "B" },
+                    { id: 52, subject: "Social Science", text: "କର୍ଣ୍ଣାଟକୀ ସଙ୍ଗୀତରେ କେଉଁ ବାଦ୍ୟଯନ୍ତ୍ର ବ୍ୟବହାର ହୁଏ?", options: { A: "ସୀତାର", B: "ଖୋଳ", C: "ସେହେର୍ନାଇ", D: "ମୃଦଙ୍ଗ" }, answer: "D" },
+                    { id: 53, subject: "Social Science", text: "ଅପାତାନୀ ଜନଜାତି କେଉଁ ଚାଷ କରନ୍ତି?", options: { A: "ଲୁଣ", B: "ଗୋଟିଏ ଜମିରେ ଧାନ ଏବଂ ମାଛ ଚାଷ", C: "ଫୁଲ", D: "ଗହମ" }, answer: "B" },
+                    { id: 54, subject: "Social Science", text: "ନୀରବ ଉପତ୍ୟକା କାହିଁକି ଏପରି ନାମିତ?", options: { A: "ଗଛ ନାହିଁ", B: "ଏହି ଜଙ୍ଗଲରେ ଝିଙ୍କାରୀ ବା କୀଟପତଙ୍ଗର ଶବ୍ଦ ଶୁଣାଯାଏ ନାହିଁ", C: "ବାରଣ", D: "ବରଫ" }, answer: "B" },
+                    { id: 55, subject: "Social Science", text: "ତ୍ରୟମ୍ବକେଶ୍ବରରୁ ଉତ୍ପନ୍ନ ନଦୀ?", options: { A: "ଗଙ୍ଗା", B: "ଯମୁନା", C: "ଗୋଦାବରୀ ନଦୀ", D: "ନର୍ମଦା" }, answer: "C" },
+                    { id: 56, subject: "Social Science", text: "ନଦୀବନ୍ଧର ପ୍ରତିକୂଳ ପ୍ରଭାବ?", options: { A: "ଜଙ୍ଗଲ ଓ ବାସସ୍ଥାନ ଜଳମଗ୍ନ ହୁଏ", B: "ଉର୍ବରତା", C: "ଶୁଖେ", D: "ବାୟୁ" }, answer: "A" },
+                    { id: 57, subject: "Social Science", text: "ନିଆଁ ଲାଗିଗଲେ କ'ଣ କରିବା ଉଚିତ?", options: { A: "ଦୌଡ଼ିବା", B: "ଲୁଚିଯିବା", C: "ତଳେ ମୁହଁକୁ ଘୋଡ଼ାଇ ଗୁରୁଣ୍ଡି ବାହାରିବା", D: "ପାଣି ଖୋଜିବା" }, answer: "C" },
+                    { id: 58, subject: "Social Science", text: "ଗେଣ୍ଡୁ ଫୁଲ କେଉଁ ଦେଶରୁ ଭାରତ ଆସିଥିଲା?", options: { A: "ମେକ୍ସିକୋରୁ", B: "ଇଂଲଣ୍ଡ", C: "ଜାପାନ", D: "ଚୀନ୍" }, answer: "A" },
+                    { id: 59, subject: "Social Science", text: "କାମ୍ବୋଡ଼ିଆର ବିଶ୍ବର ସବୁଠୁ ବଡ଼ ମନ୍ଦିର?", options: { A: "ଏଲୋରା", B: "ଅଙ୍ଗକୋରୱାଟ", C: "କୋଣାର୍କ", D: "ମୀନାକ୍ଷୀ" }, answer: "B" },
+                    { id: 60, subject: "Social Science", text: "1950 ଜାନୁଆରୀ 26 ରେ କ'ଣ କାର୍ଯ୍ୟକାରୀ ହୋଇଥିଲା?", options: { A: "ଭାରତର ସମ୍ବିଧାନ", B: "ଆନ୍ଦୋଳନ", C: "ପତାକା", D: "ଘୋଷଣା" }, answer: "A" }
+                ]
+            },
+            {
+                setNumber: 10,
+                title: "SET-10",
+                passage: "The first successful flying machine was invented by two brothers, Orville and Wilbur Wright. They were commonly known as the Wright brothers. On December 17, 1903, they flew their first motor-powered aeroplane in Kitty Hawk, North Carolina. The very first flight lasted for only 12 seconds and covered a short distance, but it changed the world forever. Before they started building aeroplanes, the brothers used to design and repair bicycles in their own small shop.",
+                questions: [
+                    { id: 1, subject: "English", text: "Who invented the first successful flying machine?", options: { A: "Thomas Edison", B: "The Wright brothers", C: "Albert Einstein", D: "Louis Braille" }, answer: "B" },
+                    { id: 2, subject: "English", text: "In which year did the first motor-powered aeroplane fly?", options: { A: "1896", B: "1903", C: "1945", D: "1969" }, answer: "B" },
+                    { id: 3, subject: "English", text: "What did the brothers do before building aeroplanes?", options: { A: "Designed and repaired bicycles", B: "Drove trains", C: "Blacksmiths", D: "Farmers" }, answer: "A" },
+                    { id: 4, subject: "English", text: "What does \"repair\" mean?", options: { A: "Break into pieces", B: "Paint", C: "Fix something that is broken", D: "Sell" }, answer: "C" },
+                    { id: 5, subject: "English", text: "In \"Grandpa's Glasses\", why couldn't Grandpa read his newspaper?", options: { A: "Too sleepy", B: "He had lost his spectacles", C: "Newspaper torn", D: "Couldn't read" }, answer: "B" },
+                    { id: 6, subject: "English", text: "Which sense is used to read Braille?", options: { A: "Hearing", B: "Smelling", C: "Touch", D: "Taste" }, answer: "C" },
+                    { id: 7, subject: "English", text: "In \"The Old Stag\", what did the sick stag eat?", options: { A: "Dry leaves", B: "Small insects", C: "Rich, green grass", D: "Sweet fruits" }, answer: "C" },
+                    { id: 8, subject: "English", text: "In \"Gone with the Scooter\", what must the pillion rider do?", options: { A: "Stand up", B: "Close eyes", C: "Hold on tightly to the rider", D: "Jump off" }, answer: "C" },
+                    { id: 9, subject: "English", text: "I saw ___ ostrich at the zoo yesterday.", options: { A: "a", B: "an", C: "the", D: "any" }, answer: "B" },
+                    { id: 10, subject: "English", text: "The hunter crept ___ through the dark bushes.", options: { A: "silent", B: "silents", C: "silently", D: "silence" }, answer: "C" },
+                    { id: 11, subject: "English", text: "My uncle has ___ the Taj Mahal twice.", options: { A: "see", B: "saw", C: "seeing", D: "seen" }, answer: "D" },
+                    { id: 12, subject: "English", text: "Rearrange: is / time / what / it / ?", options: { A: "What is it time?", B: "Is it what time?", C: "What time is it?", D: "Time what is it?" }, answer: "C" },
+                    { id: 13, subject: "English", text: "Add suffix to \"power\" to mean \"without power\":", options: { A: "powerfully", B: "powerless", C: "unpower", D: "overpower" }, answer: "B" },
+                    { id: 14, subject: "English", text: "What sound does a duck make?", options: { A: "Quacks", B: "Bleats", C: "Coos", D: "Whoops" }, answer: "A" },
+                    { id: 15, subject: "English", text: "What is the opposite of \"reward\"?", options: { A: "Gift", B: "Punish", C: "Money", D: "Prize" }, answer: "B" },
+                    { id: 16, subject: "Mathematics", text: "85450 ରେ ଥିବା ଦୁଇଟି 5 ର ସ୍ଥାନୀୟ ମାନ ମଧ୍ୟରେ ଅନ୍ତର କେତେ?", options: { A: "4900", B: "4950", C: "4500", D: "4050" }, answer: "B" },
+                    { id: 17, subject: "Mathematics", text: "3 କି.ଗ୍ରା. ଆଳୁର ମୂଲ୍ୟ 75 ଟଙ୍କା ହେଲେ 7 କି.ଗ୍ରା. ର ମୂଲ୍ୟ କେତେ?", options: { A: "150", B: "175 ଟଙ୍କା", C: "200", D: "225" }, answer: "B" },
+                    { id: 18, subject: "Mathematics", text: "ଟ୍ରେନ୍ 10:30 pm ରୁ 4:15 am ପର୍ଯ୍ୟନ୍ତ ଯାତ୍ରା କଲା । ମୋଟ ସମୟ କେତେ?", options: { A: "5 ଘଣ୍ଟା 45 ମିନିଟ୍", B: "6 ଘଣ୍ଟା 45 ମିନିଟ୍", C: "5 ଘଣ୍ଟା 15 ମିନିଟ୍", D: "6 ଘଣ୍ଟା 15 ମିନିଟ୍" }, answer: "A" },
+                    { id: 19, subject: "Mathematics", text: "1/2 + 1/4 + 1/8 = ?", options: { A: "3/14", B: "7/8", C: "5/8", D: "3/8" }, answer: "B" },
+                    { id: 20, subject: "Mathematics", text: "ଦତ୍ତ ଚିତ୍ରରେ ଛାୟାଚିତ୍ରିତ ତ୍ରିଭୁଜଟିର କ୍ଷେତ୍ରଫଳ କେତେ?", svgDiagram: SVGS.shadedTri, options: { A: "48 ବର୍ଗ ସେ.ମି.", B: "24 ବର୍ଗ ସେ.ମି.", C: "14", D: "28" }, answer: "B" },
+                    { id: 21, subject: "Mathematics", text: "ଗୋଟିଏ ଆୟତକ୍ଷେତ୍ରର କେତୋଟି ପ୍ରତିସମ ଅକ୍ଷ ଅଛି?", options: { A: "1", B: "2 ଟି", C: "4", D: "0" }, answer: "B" },
+                    { id: 22, subject: "Mathematics", text: "16, 24, 32 ର ଗ.ସା.ଗୁ. କେତେ?", options: { A: "4", B: "6", C: "8", D: "16" }, answer: "C" },
+                    { id: 23, subject: "Mathematics", text: "0.05 କୁ ଲଘିଷ୍ଠ ସାଧାରଣ ଭଗ୍ନାଂଶରେ ପ୍ରକାଶ କର ।", options: { A: "1/20", B: "1/5", C: "5/10", D: "1/50" }, answer: "A" },
+                    { id: 24, subject: "Mathematics", text: "ଦତ୍ତ ତ୍ରିଭୁଜ କେଉଁ ପ୍ରକାରର ତ୍ରିଭୁଜ ଅଟେ?", svgDiagram: SVGS.equilateral7, options: { A: "ସମଦ୍ବିବାହୁ", B: "ବିଷମବାହୁ", C: "ସମବାହୁ", D: "ସମକୋଣୀ" }, answer: "C" },
+                    { id: 25, subject: "Mathematics", text: "45 ରେ କେଉଁ କ୍ଷୁଦ୍ରତମ ସଂଖ୍ୟା ଯୋଗ କଲେ 7 ଦ୍ବାରା ବିଭାଜ୍ୟ ହେବ?", options: { A: "2", B: "3", C: "4", D: "5" }, answer: "C" },
+                    { id: 26, subject: "Mathematics", text: "ସଂଖ୍ୟା ଅନୁକ୍ରମ: 100, 81, 64, 49, ?", options: { A: "36", B: "25", C: "40", D: "30" }, answer: "A" },
+                    { id: 27, subject: "Mathematics", text: "ବର୍ଗକ୍ଷେତ୍ରର ପରିସୀମା 36 ମିଟର ହେଲେ କ୍ଷେତ୍ରଫଳ କେତେ?", options: { A: "144", B: "81 ବର୍ଗ ମିଟର", C: "36", D: "72" }, answer: "B" },
+                    { id: 28, subject: "Mathematics", text: "ଗୋଟିଏ ସରଳରେଖା ଉପରେ କେତେ ଡିଗ୍ରୀର କୋଣ ସୃଷ୍ଟି ହୁଏ?", options: { A: "90°", B: "180°", C: "360°", D: "120°" }, answer: "B" },
+                    { id: 29, subject: "Mathematics", text: "12 ଡଜନ୍ କଦଳୀରୁ 84 ଟି ବିକ୍ରି କଲେ ଆଉ କେତୋଟି ବଳିବ?", options: { A: "40", B: "60", C: "48", D: "72" }, answer: "B" },
+                    { id: 30, subject: "Mathematics", text: "ଗ୍ରାମର ମୋଟ ଲୋକସଂଖ୍ୟା 45680, ପୁରୁଷ 21350, ମହିଳା 18400 । ଶିଶୁଙ୍କ ସଂଖ୍ୟା କେତେ?", options: { A: "5930", B: "6930", C: "5830", D: "5030" }, answer: "A" },
+                    { id: 31, subject: "Science", text: "ଜଳୀୟ ବାଷ୍ପ ଥଣ୍ଡା ହୋଇ ଜଳବିନ୍ଦୁରେ ପରିଣତ ହେବାକୁ କ'ଣ କୁହାଯାଏ?", options: { A: "ବାଷ୍ପୀକରଣ", B: "ଘନୀଭବନ", C: "ତରଳୀକରଣ", D: "କଠିନୀକରଣ" }, answer: "B" },
+                    { id: 32, subject: "Science", text: "ଫ୍ରିଜ୍‌ରେ ଖାଦ୍ୟ ନଷ୍ଟ ନହେବାର କାରଣ?", options: { A: "ତାପମାତ୍ରା କମିଯିବାରୁ ଅଣୁଜୀବ ବୃଦ୍ଧି ପାଇପାରନ୍ତି ନାହିଁ", B: "ଜଳୀୟ ଅଂଶ", C: "ଆଲୋକ", D: "ବରଫ" }, answer: "A" },
+                    { id: 33, subject: "Science", text: "ଖାଦ୍ୟକୁ 'କାଟିବାରେ' କେଉଁ ଦାନ୍ତ ମୁଖ୍ୟ ଭୂମିକା ନିଏ?", options: { A: "ଚର୍ବଣ", B: "ପେଷଣ", C: "କର୍ତ୍ତନ ଦାନ୍ତ", D: "ଶ୍ବାନ" }, answer: "C" },
+                    { id: 34, subject: "Science", text: "କେଉଁଟି ଏକ 'ସ୍ବଚ୍ଛ ଶକ୍ତି'?", options: { A: "କୋଇଲା", B: "ପେଟ୍ରୋଲ୍", C: "ପବନ କଳ", D: "କାଠ" }, answer: "C" },
+                    { id: 35, subject: "Science", text: "'ବାସ୍ତୁଶାସ୍ତ୍ର' ନିୟମରେ ଘରେ ଝରକା ଓ ଅଗଣା ରଖିଲେ କି ଲାଭ?", options: { A: "ସୌନ୍ଦର୍ଯ୍ୟ", B: "ପ୍ରାକୃତିକ ପବନ ଓ ଆଲୋକ ମିଳି ବିଦ୍ୟୁତ୍ ଖର୍ଚ୍ଚ କମେ", C: "ଚୋର ପଶିପାରନ୍ତି ନାହିଁ", D: "ବଡ଼ ଦିଶେ" }, answer: "B" },
+                    { id: 36, subject: "Science", text: "ରେଶମ ପୋକର ଲାର୍ଭା କେଉଁ ଗଛର ପତ୍ର ଖାଆନ୍ତି?", options: { A: "ନିମ୍ବ", B: "ଶାଳ", C: "ତୁତ ଗଛର ପତ୍ର", D: "ଆମ୍ବ" }, answer: "C" },
+                    { id: 37, subject: "Science", text: "ମଣିଷ ଦ୍ବାରା କାରଖାନାରେ ପ୍ରସ୍ତୁତ କୃତ୍ରିମ ତନ୍ତୁ?", options: { A: "ଛଣପଟ", B: "ନାଇଲନ୍", C: "ରେଶମ", D: "ପଶମ" }, answer: "B" },
+                    { id: 38, subject: "Science", text: "କପା ଚାଷ ଓ ବସ୍ତ୍ର ଉତ୍ପାଦନରେ ବିଶ୍ବରେ କେଉଁ ଦେଶ ପ୍ରଥମ?", options: { A: "ଚୀନ୍", B: "ଆମେରିକା", C: "ଭାରତ", D: "ଜାପାନ" }, answer: "C" },
+                    { id: 39, subject: "Science", text: "ଲଦାଖର ଛେଳି ଲୋମରୁ ବୁଣା ପ୍ରସିଦ୍ଧ ଶାଲ୍?", options: { A: "ପଟୋଲା", B: "ଇକତ", C: "ପଶ୍ମିନା ଶାଲ୍", D: "କାନ୍ଥା" }, answer: "C" },
+                    { id: 40, subject: "Science", text: "ଦିନ ଓ ରାତି ହେବାର ପ୍ରକୃତ କାରଣ?", options: { A: "ସୂର୍ଯ୍ୟ ଘୂର୍ଣ୍ଣନ", B: "ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଘୂର୍ଣ୍ଣନ", C: "ଆକାର", D: "ମେଘମାଳା" }, answer: "B" },
+                    { id: 41, subject: "Science", text: "ଦରଜୀ ପକ୍ଷୀ ନିଜ ବସା କେଉଁ କୌଶଳରେ ତିଆରି କରେ?", options: { A: "ଥଣ୍ଟକୁ ଛୁଞ୍ଚି ପରି ବ୍ୟବହାର କରି ପତ୍ରର ଧାରକୁ ସିଲେଇ କରେ", B: "ଛନ୍ଦାଛନ୍ଦି", C: "କଣା କରି", D: "ମାଟି ଓ ଲାଳ" }, answer: "A" },
+                    { id: 42, subject: "Science", text: "'ସ୍ବଚ୍ଛ ଭାରତ ଅଭିଯାନ' ର ପ୍ରତୀକ କାହା ଉପରେ ଆଧାରିତ?", options: { A: "ଅଶୋକ ଚକ୍ର", B: "ମହାତ୍ମାଗାନ୍ଧୀଙ୍କ ଗୋଲ୍ ଚଷମା", C: "ସିଂହ", D: "ଟୋପି" }, answer: "B" },
+                    { id: 43, subject: "Science", text: "ସମ୍ପୂର୍ଣ୍ଣ ସୌରଶକ୍ତିରେ ଚାଳିତ ବିଶ୍ବର ପ୍ରଥମ ବିମାନ ବନ୍ଦର?", options: { A: "କେରଳର କୋଚିନ୍ ଠାରେ", B: "ଦିଲ୍ଲୀ", C: "ଭୁବନେଶ୍ବର", D: "ଅହମ୍ମଦାବାଦ" }, answer: "A" },
+                    { id: 44, subject: "Science", text: "ଗୋଲାପୀ ଷ୍ଟାର୍‌ଲିଙ୍ଗ୍ ପକ୍ଷୀ କୃଷକଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରନ୍ତି?", options: { A: "ବିହନ ବୁଣିବା", B: "ପଙ୍ଗପାଳ ଓ ଝିଣ୍ଟିକା ଆଦି କୀଟମାନଙ୍କୁ ଖାଇଯାଆନ୍ତି", C: "ଜଳସେଚନ", D: "ବର୍ଷା ସୂଚନା" }, answer: "B" },
+                    { id: 45, subject: "Science", text: "ଦୃଷ୍ଟିହୀନଙ୍କ ପାଇଁ ନୋଟ୍ ଚିହ୍ନିବା ଆପ୍‌ର ନାମ?", options: { A: "ଡିଜିପିନ୍", B: "ମନି ଆପ୍", C: "ଆଧାର ଆପ୍", D: "ୟୁପିଆଇ" }, answer: "B" },
+                    { id: 46, subject: "Social Science", text: "ଜଙ୍ଗଲ ବନ୍ୟା ନିୟନ୍ତ୍ରଣରେ କିପରି ସାହାଯ୍ୟ କରେ?", options: { A: "ବର୍ଷାଜଳ ମାଟି ଦ୍ବାରା ଶୋଷି ହୋଇ ଧୀରେ ଧୀରେ ପ୍ରବାହିତ ହୁଏ", B: "ବାଷ୍ପୀଭୂତ", C: "ମେଘ ଘଉଡ଼ାଏ", D: "ଶୁଖାଇ ଦିଏ" }, answer: "A" },
+                    { id: 47, subject: "Social Science", text: "1950 ଜାନୁଆରୀ 26 ର ଐତିହାସିକ ଗୁରୁତ୍ବ?", options: { A: "ସ୍ବାଧୀନ", B: "ଦେଶର 'ସମ୍ବିଧାନ' ଲାଗୁ କରାଯାଇଥିଲା", C: "ସ୍ବଚ୍ଛ ଭାରତ", D: "ଗାନ୍ଧୀ ଜନ୍ମ" }, answer: "B" },
+                    { id: 48, subject: "Social Science", text: "ଅଶୋକ ଚକ୍ର କେଉଁ ଆଦର୍ଶର ବାର୍ତ୍ତା ଦିଏ?", options: { A: "ଶକ୍ତି", B: "ବିକାଶ", C: "ନାଗରିକମାନଙ୍କର କର୍ତ୍ତବ୍ୟ ଓ ନିଷ୍ଠା", D: "ସତ୍ୟ" }, answer: "C" },
+                    { id: 49, subject: "Social Science", text: "ଅପାତାନୀ ଜନଜାତି କେଉଁ ଚାଷ କରନ୍ତି?", options: { A: "ଗୋଟିଏ ଜମିରେ ଧାନ ଏବଂ ମାଛ ଚାଷ", B: "ଲୁଣ", C: "ଫୁଲ", D: "ଗହମ" }, answer: "A" },
+                    { id: 50, subject: "Social Science", text: "ନୀରବ ଉପତ୍ୟକାକୁ କେଉଁ ନିର୍ମାଣରୁ ରକ୍ଷା କରାଗଲା?", options: { A: "ତାପଜ", B: "ଏକ ବିଶାଳ ନଦୀବନ୍ଧ ନିର୍ମାଣରୁ", C: "ବିମାନବନ୍ଦର", D: "ରେଳପଥ" }, answer: "B" },
+                    { id: 51, subject: "Social Science", text: "ମେଘାଳୟରେ କେଉଁ ପ୍ରାକୃତିକ ସେତୁ ବ୍ୟବହାର କରନ୍ତି?", options: { A: "ଜୀବନ୍ତ ଗଛର ଚେରରୁ ନିର୍ମିତ ସେତୁ", B: "ଲୁହା", C: "ସିମେଣ୍ଟ", D: "ବାଉଁଶ" }, answer: "A" },
+                    { id: 52, subject: "Social Science", text: "ପର୍ତ୍ତୁଗୀଜମାନେ ଦକ୍ଷିଣ ଆମେରିକାରୁ କ'ଣ ଆଣିଥିଲେ?", options: { A: "ଗୁଜୁରାତି", B: "ଗୋଲମରିଚ", C: "ଲଙ୍କା", D: "ଲବଙ୍ଗ" }, answer: "C" },
+                    { id: 53, subject: "Social Science", text: "'ବସୁଧୈବ କୁଟୁମ୍ବକମ୍' ର ଅର୍ଥ?", options: { A: "ନିଜ ଦେଶ", B: "ସୀମା", C: "ବର୍ଜନ", D: "ସାରା ବିଶ୍ବ ଏକ ବିଶାଳ ପରିବାର" }, answer: "D" },
+                    { id: 54, subject: "Social Science", text: "କାମ୍ବୋଡ଼ିଆର ବିଶ୍ବର ସବୁଠୁ ବଡ଼ ମନ୍ଦିର?", options: { A: "ଅଙ୍ଗକୋରୱାଟ ମନ୍ଦିର", B: "ଏଲୋରା", C: "କୋଣାର୍କ", D: "ମୀନାକ୍ଷୀ" }, answer: "A" },
+                    { id: 55, subject: "Social Science", text: "'ଡିଜିପିନ୍' କେତେ ଅଙ୍କ ବିଶିଷ୍ଟ?", options: { A: "4", B: "6", C: "10 ଅଙ୍କ ବିଶିଷ୍ଟ", D: "12" }, answer: "C" },
+                    { id: 56, subject: "Social Science", text: "ଏସୀୟ ସିଂହଙ୍କ ଏକମାତ୍ର ମୁକ୍ତ ବିଚରଣ ସ୍ଥଳ?", options: { A: "କାଜିରଙ୍ଗା", B: "ସୁନ୍ଦରବନ", C: "ଶିମିଳିପାଳ", D: "ଗିର୍ ଜଙ୍ଗଲ" }, answer: "D" },
+                    { id: 57, subject: "Social Science", text: "ସିପାହୀ ବିଦ୍ରୋହ କେଉଁ ମସିହାରେ ଆରମ୍ଭ ହୋଇଥିଲା?", options: { A: "1837", B: "1857", C: "1887", D: "1873" }, answer: "B" },
+                    { id: 58, subject: "Social Science", text: "ଭାରତୀୟ ସମ୍ବିଧାନର ଜନକ କିଏ?", options: { A: "ଡଃ ବି. ଆର୍. ଆମ୍ବେଦକର", B: "ମହାତ୍ମା ଗାନ୍ଧୀ", C: "ସୁଭାଷ ବୋଷ", D: "ନେହେରୁ" }, answer: "A" },
+                    { id: 59, subject: "Social Science", text: "'ଆଜାଦ ହିନ୍ଦ୍ ଫୌଜ' ର ଗଠନ କିଏ କରିଥିଲେ?", options: { A: "ନେହେରୁ", B: "ଲାଜପତ ରାୟ", C: "ସୁଭାଷ ଚନ୍ଦ୍ର ବୋଷ", D: "ବିପିନ ଚନ୍ଦ୍ର" }, answer: "C" },
+                    { id: 60, subject: "Social Science", text: "ଭାରତଛାଡ଼ ଆନ୍ଦୋଳନ କେଉଁ ମସିହାରେ ଆରମ୍ଭ ହୋଇଥିଲା?", options: { A: "1940", B: "1941", C: "1942", D: "1943" }, answer: "C" }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // Application State
+        // ============================================================
+        let currentSetIndex = 0;
+        let currentSubjectFilter = "ALL";
+        let isPracticeMode = true; // true = instant feedback, false = exam mode
+        let userAnswers = {};      // { setIndex: { qId: 'A'|'B'|'C'|'D' } }
+        let submittedSets = {};    // { setIndex: boolean }
+
+        // Timer state (2 Hours = 7200 seconds)
+        let secondsLeft = 7200;
+        let timerInterval = null;
+        let timerRunning = true;
+
+        // DOM Elements
+        const setTabsEl = document.getElementById("set-tabs");
+        const currentSetTitleEl = document.getElementById("current-set-title");
+        const questionsContainerEl = document.getElementById("questions-container");
+        const navigatorGridEl = document.getElementById("navigator-grid");
+        const navProgressEl = document.getElementById("nav-progress");
+        const resultPanelEl = document.getElementById("result-panel");
+        const modeToggleBtn = document.getElementById("mode-toggle-btn");
+        const timerDisplayEl = document.getElementById("timer-display");
+        const timerToggleBtn = document.getElementById("timer-toggle-btn");
+        const timerResetBtn = document.getElementById("timer-reset-btn");
+        const viewKeyBtn = document.getElementById("view-key-btn");
+        const resetSetBtn = document.getElementById("reset-set-btn");
+        const submitSetBtn = document.getElementById("submit-set-btn");
+        const answerKeyModal = document.getElementById("answer-key-modal");
+        const closeKeyModal = document.getElementById("close-key-modal");
+        const modalKeyTitle = document.getElementById("modal-key-title");
+        const answerKeyGrid = document.getElementById("answer-key-grid");
+        const toastEl = document.getElementById("toast");
+
+        // ============================================================
+        // Utility Functions
+        // ============================================================
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2500);
+        }
+
+        function formatTime(secs) {
+            const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+            const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+            const s = String(secs % 60).padStart(2, "0");
+            return `${h}:${m}:${s}`;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timerRunning && secondsLeft > 0) {
+                    secondsLeft--;
+                    timerDisplayEl.textContent = formatTime(secondsLeft);
+                    if (secondsLeft === 0) {
+                        clearInterval(timerInterval);
+                        showToast("Time is up! Submitting set...");
+                        submitCurrentSet();
+                    }
+                }
+            }, 1000);
+        }
+
+        function getSetAnswers() {
+            if (!userAnswers[currentSetIndex]) userAnswers[currentSetIndex] = {};
+            return userAnswers[currentSetIndex];
+        }
+
+        // ============================================================
+        // Render Functions
+        // ============================================================
+        function renderSetTabs() {
+            setTabsEl.innerHTML = "";
+            EXAM_SETS.forEach((s, idx) => {
+                const btn = document.createElement("button");
+                const isActive = idx === currentSetIndex;
+                btn.className = `px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
+                    isActive
+                        ? "bg-indigo-600 text-white shadow-sm"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`;
+                btn.textContent = s.title;
+                btn.onclick = () => switchSet(idx);
+                setTabsEl.appendChild(btn);
+            });
+        }
+
+        function switchSet(idx) {
+            currentSetIndex = idx;
+            currentSetTitleEl.textContent = EXAM_SETS[idx].title;
+            renderSetTabs();
+            renderQuestions();
+            renderNavigator();
+            updateResultPanel();
+        }
+
+        function renderQuestions() {
+            const setObj = EXAM_SETS[currentSetIndex];
+            const answers = getSetAnswers();
+            const isSubmitted = !!submittedSets[currentSetIndex];
+            const filtered = currentSubjectFilter === "ALL"
+                ? setObj.questions
+                : setObj.questions.filter(q => q.subject === currentSubjectFilter);
+
+            questionsContainerEl.innerHTML = "";
+
+            // Show reading comprehension passage before Q1 if English or All
+            if (currentSubjectFilter === "ALL" || currentSubjectFilter === "English") {
+                const passageCard = document.createElement("div");
+                passageCard.className = "bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 sm:p-5";
+                passageCard.innerHTML = `
+                    <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1.5">
+                        English Reading Comprehension (Questions 1 to 4)
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${setObj.passage}</p>
+                `;
+                questionsContainerEl.appendChild(passageCard);
+            }
+
+            filtered.forEach(q => {
+                const selected = answers[q.id];
+                const showFeedback = (isPracticeMode && selected) || isSubmitted;
+                const card = document.createElement("div");
+                card.id = `question-card-${q.id}`;
+                card.className = "bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm scroll-mt-36";
+
+                let badgeColor = "bg-slate-100 text-slate-700";
+                if (q.subject === "English") badgeColor = "bg-blue-50 text-blue-700";
+                if (q.subject === "Mathematics") badgeColor = "bg-purple-50 text-purple-700";
+                if (q.subject === "Science") badgeColor = "bg-emerald-50 text-emerald-700";
+                if (q.subject === "Social Science") badgeColor = "bg-amber-50 text-amber-800";
+
+                const diagramHTML = q.svgDiagram
+                    ? `<div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-2">${q.svgDiagram}</div>`
+                    : "";
+
+                let optionsHTML = "";
+                ["A", "B", "C", "D"].forEach(optKey => {
+                    const optText = q.options[optKey];
+                    let btnClass = "border-slate-200 bg-white text-slate-800 hover:bg-slate-50";
+                    let statusIcon = "";
+
+                    if (showFeedback) {
+                        if (optKey === q.answer) {
+                            btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                            statusIcon = `<span class="ml-auto text-emerald-600 font-bold">✓</span>`;
+                        } else if (selected === optKey && optKey !== q.answer) {
+                            btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-semibold";
+                            statusIcon = `<span class="ml-auto text-rose-600 font-bold">✕</span>`;
+                        }
+                    } else if (selected === optKey) {
+                        btnClass = "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold";
+                    }
+
+                    optionsHTML += `
+                        <button
+                            data-qid="${q.id}"
+                            data-opt="${optKey}"
+                            class="option-btn w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl border ${btnClass} text-sm sm:text-base odia-text"
+                            ${isSubmitted ? "disabled" : ""}
+                        >
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border border-current/20 shrink-0">${optKey}</span>
+                            <span class="flex-1">${optText}</span>
+                            ${statusIcon}
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="text-xs font-bold text-slate-500">Question ${q.id}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeColor}">${q.subject}</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-semibold text-slate-900 odia-text mb-3">${q.text}</p>
+                    ${diagramHTML}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${optionsHTML}
+                    </div>
+                `;
+
+                card.querySelectorAll(".option-btn").forEach(btn => {
+                    btn.onclick = () => selectOption(q.id, btn.dataset.opt);
+                });
+
+                questionsContainerEl.appendChild(card);
+            });
+        }
+
+        function selectOption(qId, optKey) {
+            if (submittedSets[currentSetIndex]) return;
+            const answers = getSetAnswers();
+            answers[qId] = optKey;
+            renderQuestions();
+            renderNavigator();
+        }
+
+        function renderNavigator() {
+            const setObj = EXAM_SETS[currentSetIndex];
+            const answers = getSetAnswers();
+            const isSubmitted = !!submittedSets[currentSetIndex];
+            const answeredCount = Object.keys(answers).length;
+            navProgressEl.textContent = `${answeredCount}/60`;
+
+            navigatorGridEl.innerHTML = "";
+            setObj.questions.forEach(q => {
+                const btn = document.createElement("button");
+                const selected = answers[q.id];
+                let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+
+                if (isSubmitted || (isPracticeMode && selected)) {
+                    if (!selected) {
+                        cls = "bg-slate-100 text-slate-400 border-slate-200";
+                    } else if (selected === q.answer) {
+                        cls = "bg-emerald-500 text-white border-emerald-600";
+                    } else {
+                        cls = "bg-rose-500 text-white border-rose-600";
+                    }
+                } else if (selected) {
+                    cls = "bg-indigo-600 text-white border-indigo-700";
+                }
+
+                btn.className = `h-8 rounded-lg text-xs font-bold border transition-colors ${cls}`;
+                btn.textContent = q.id;
+                btn.onclick = () => {
+                    if (currentSubjectFilter !== "ALL" && currentSubjectFilter !== q.subject) {
+                        currentSubjectFilter = "ALL";
+                        updateSubjectTabStyles();
+                        renderQuestions();
+                    }
+                    setTimeout(() => {
+                        const target = document.getElementById(`question-card-${q.id}`);
+                        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }, 50);
+                };
+                navigatorGridEl.appendChild(btn);
+            });
+        }
+
+        function updateSubjectTabStyles() {
+            document.querySelectorAll(".subject-tab").forEach(tab => {
+                const isActive = tab.dataset.subject === currentSubjectFilter;
+                tab.className = isActive
+                    ? "subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm"
+                    : "subject-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+            });
+        }
+
+        function submitCurrentSet() {
+            submittedSets[currentSetIndex] = true;
+            renderQuestions();
+            renderNavigator();
+            updateResultPanel();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast(`${EXAM_SETS[currentSetIndex].title} submitted!`);
+        }
+
+        function updateResultPanel() {
+            if (!submittedSets[currentSetIndex]) {
+                resultPanelEl.classList.add("hidden");
+                return;
+            }
+            const setObj = EXAM_SETS[currentSetIndex];
+            const answers = getSetAnswers();
+            let total = 0, eng = 0, math = 0, sci = 0, ssc = 0;
+            const answered = Object.keys(answers).length;
+
+            setObj.questions.forEach(q => {
+                if (answers[q.id] === q.answer) {
+                    total++;
+                    if (q.subject === "English") eng++;
+                    if (q.subject === "Mathematics") math++;
+                    if (q.subject === "Science") sci++;
+                    if (q.subject === "Social Science") ssc++;
+                }
+            });
+
+            document.getElementById("score-total").textContent = total;
+            document.getElementById("score-accuracy").textContent = `${Math.round((total / 60) * 100)}%`;
+            document.getElementById("score-answered").textContent = answered;
+            document.getElementById("score-eng").textContent = `${eng}/15`;
+            document.getElementById("score-math").textContent = `${math}/15`;
+            document.getElementById("score-sci").textContent = `${sci}/15`;
+            document.getElementById("score-ssc").textContent = `${ssc}/15`;
+            resultPanelEl.classList.remove("hidden");
+        }
+
+        function openAnswerKeyModal() {
+            const setObj = EXAM_SETS[currentSetIndex];
+            modalKeyTitle.textContent = `Answer Key – ${setObj.title}`;
+            answerKeyGrid.innerHTML = "";
+            setObj.questions.forEach(q => {
+                const cell = document.createElement("div");
+                cell.className = "flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm";
+                cell.innerHTML = `<span class="text-slate-500 font-semibold">${q.id}.</span><span class="font-bold text-indigo-700">${q.answer}</span>`;
+                answerKeyGrid.appendChild(cell);
+            });
+            answerKeyModal.classList.remove("hidden");
+        }
+
+        // ============================================================
+        // Event Listeners
+        // ============================================================
+        document.querySelectorAll(".subject-tab").forEach(tab => {
+            tab.onclick = () => {
+                currentSubjectFilter = tab.dataset.subject;
+                updateSubjectTabStyles();
+                renderQuestions();
+            };
+        });
+
+        modeToggleBtn.onclick = () => {
+            isPracticeMode = !isPracticeMode;
+            if (isPracticeMode) {
+                modeToggleBtn.textContent = "Mode: Practice (Instant)";
+                modeToggleBtn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100";
+            } else {
+                modeToggleBtn.textContent = "Mode: Exam (Submit to Check)";
+                modeToggleBtn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100";
+            }
+            renderQuestions();
+            renderNavigator();
+        };
+
+        timerToggleBtn.onclick = () => {
+            timerRunning = !timerRunning;
+            timerToggleBtn.textContent = timerRunning ? "Pause" : "Resume";
+        };
+
+        timerResetBtn.onclick = () => {
+            secondsLeft = 7200;
+            timerRunning = true;
+            timerToggleBtn.textContent = "Pause";
+            timerDisplayEl.textContent = formatTime(secondsLeft);
+            showToast("Timer reset to 2 Hours");
+        };
+
+        viewKeyBtn.onclick = openAnswerKeyModal;
+        closeKeyModal.onclick = () => answerKeyModal.classList.add("hidden");
+        answerKeyModal.onclick = (e) => {
+            if (e.target === answerKeyModal) answerKeyModal.classList.add("hidden");
+        };
+
+        resetSetBtn.onclick = () => {
+            userAnswers[currentSetIndex] = {};
+            submittedSets[currentSetIndex] = false;
+            renderQuestions();
+            renderNavigator();
+            updateResultPanel();
+            showToast(`${EXAM_SETS[currentSetIndex].title} cleared!`);
+        };
+
+        submitSetBtn.onclick = submitCurrentSet;
+
+        // ============================================================
+        // Initialize App
+        // ============================================================
+        window.onload = function () {
+            renderSetTabs();
+            renderQuestions();
+            renderNavigator();
+            startTimer();
+        };
+    </script>
+</body>
+</html>
